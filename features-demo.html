@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080506">
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Watch the 9:16 A-to-Z animated walkthrough of SRH Web Studio's Ordering App & Owner Admin Panel — 1-Tap Install, + Add Items, Auto GPS, 3x Ring & Live Editor.">
+  <meta name="description" content="Watch the Fullscreen 9:16 interactive A-to-Z walkthrough of SRH Web Studio's Ordering App & Owner Admin Panel.">
   <link rel="canonical" href="https://srhwebstudio.pages.dev/features-demo.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2724%27 fill=%27%23080506%27%3ESRH%3C/text%3E%3C/svg%3E">
-  <title>Live Demo Features — Animated App Video Tour | SRH Web Studio</title>
+  <title>Live Demo Features — Fullscreen App Video Tour | SRH Web Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="./site-config.js"></script>
   <style>
     :root {
       --bg: #070405; --amber: #f59e0b; --amber-l: #fde68a; --green: #25d366; --ivory: #fdfaf5; --muted: #cabba9;
@@ -28,11 +29,12 @@
       padding-bottom: 52px;
       overflow-wrap: break-word; word-wrap: break-word;
     }
+    body.fs-lock { overflow: hidden !important; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; max-width: 100%; }
     h1, h2, h3, p, span, div { overflow-wrap: break-word; word-break: break-word; }
 
-    /* MOBILE-SAFE TOP BAR */
+    /* TOP BAR */
     .top-bar {
       position: sticky; top: 0; z-index: 90; width: 100%;
       background: rgba(14, 9, 10, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
@@ -65,23 +67,40 @@
     }
     .sub { font-size: 13px; color: var(--muted); max-width: 580px; margin: 6px auto 0; }
 
-    /* CINEMA VIDEO PLAYER SHELL */
+    /* CINEMA PLAYER CARD (NORMAL + TRUE FULLSCREEN MODE!) */
     .cinema-card {
       border-radius: 24px; overflow: hidden; width: 100%;
-      background: linear-gradient(155deg, rgba(255, 248, 235, 0.08), rgba(14, 9, 10, 0.95));
+      background: linear-gradient(155deg, rgba(255, 248, 235, 0.08), rgba(14, 9, 10, 0.96));
       border: 1.5px solid rgba(253, 230, 138, 0.5);
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(245, 158, 11, 0.15), inset 0 1px 0 rgba(255,250,235,0.28);
+      display: flex; flex-direction: column;
+    }
+    .cinema-card.is-fullscreen {
+      position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100dvh;
+      border-radius: 0; border: none; background: #050304;
+      justify-content: space-between;
+    }
+    .cinema-card.is-fullscreen .cin-stage {
+      flex: 1; min-height: 0; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .cinema-card.is-fullscreen .story-col { display: none; }
+    .cinema-card.is-fullscreen .phone-col {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    }
+    .cinema-card.is-fullscreen .ratio-stage-box {
+      max-width: none; width: auto; height: 100%;
+      aspect-ratio: 9 / 16; max-height: 100%;
     }
 
     .cin-top {
-      padding: 11px 14px; background: rgba(18, 11, 12, 0.96);
+      padding: 10px 14px; background: rgba(18, 11, 12, 0.97);
       border-bottom: 1px solid rgba(253, 230, 138, 0.18);
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      flex-shrink: 0;
     }
-    .cin-badge {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 11.5px; font-weight: 800; color: var(--amber-l);
-    }
+    .cin-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; color: var(--amber-l); }
     .ratio-pill {
       padding: 2px 7px; border-radius: 6px; font-size: 9.5px; font-weight: 900;
       background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(253,230,138,0.45); color: #fef08a;
@@ -89,15 +108,16 @@
     .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; animation: pulseDot 1.2s infinite; flex-shrink: 0; }
     @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.2); } }
 
-    .cin-top-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .sound-btn {
+    .cin-top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-ctrl {
       height: 30px; padding: 0 11px; border-radius: 999px; cursor: pointer;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(253,230,138,0.38);
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(253,230,138,0.42);
       color: var(--amber-l); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
     }
-    .sound-btn.on { background: rgba(37,211,102,0.2); border-color: #25d366; color: #86efac; }
+    .pill-ctrl.on { background: rgba(37,211,102,0.22); border-color: #25d366; color: #86efac; }
+    .pill-ctrl.fs { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #0a0605; border-color: #fef08a; font-weight: 900; }
 
-    /* STAGE — MOBILE-FIRST: VIDEO PHONE ON TOP, STORY BELOW; DESKTOP: 16:9 THEATRE SIDE-BY-SIDE */
+    /* STAGE */
     .cin-stage {
       padding: 18px 12px 20px; position: relative;
       background:
@@ -110,11 +130,7 @@
       .cin-stage { grid-template-columns: minmax(0, 1fr) 320px; padding: 28px 30px; gap: 28px; }
     }
 
-    /* STORY COLUMN */
-    .story-col {
-      display: flex; flex-direction: column; gap: 11px; align-items: center; text-align: center; min-width: 0;
-      order: 2;
-    }
+    .story-col { display: flex; flex-direction: column; gap: 11px; align-items: center; text-align: center; min-width: 0; order: 2; }
     @media (min-width: 800px) { .story-col { align-items: flex-start; text-align: left; order: 1; } }
 
     .st-pill {
@@ -134,9 +150,7 @@
     }
     @media (min-width: 800px) { .live-caption { justify-content: flex-start; } }
 
-    .chapter-grid {
-      width: 100%; max-width: 460px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 2px;
-    }
+    .chapter-grid { width: 100%; max-width: 460px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 2px; }
     .ch-btn {
       padding: 8px 9px; border-radius: 12px; text-align: left; cursor: pointer; min-width: 0;
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
@@ -149,22 +163,13 @@
       background: rgba(255,255,255,0.08); color: var(--amber-l); font-size: 10px; font-weight: 900;
       display: flex; align-items: center; justify-content: center;
     }
-    .ch-btn.active {
-      background: rgba(245, 158, 11, 0.2); border-color: #fde68a; color: #fde68a; font-weight: 900;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16);
-    }
+    .ch-btn.active { background: rgba(245, 158, 11, 0.2); border-color: #fde68a; color: #fde68a; font-weight: 900; }
     .ch-btn.active .ch-num { background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605; }
     .ch-btn.done { border-color: rgba(37,211,102,0.35); color: #a7f3d0; }
     .ch-btn.done .ch-num { background: rgba(37,211,102,0.25); color: #86efac; }
 
-    /* ===================================================================== */
-    /* EXACT 9:16 RESPONSIVE SCALED VIDEO PHONE (NEVER OVERFLOWS ANY SCREEN!) */
-    /* Logical size: 300px × 534px (Exact 9:16 Reel / Smartphone Ratio!)     */
-    /* ===================================================================== */
-    .phone-col {
-      display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0;
-      order: 1;
-    }
+    /* EXACT 9:16 RESPONSIVE SCALED PHONE (300x534 LOGICAL CANVAS) */
+    .phone-col { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; order: 1; }
     @media (min-width: 800px) { .phone-col { order: 2; } }
 
     .ratio-stage-box {
@@ -183,9 +188,9 @@
     }
     .v-phone {
       width: 300px; height: 534px; border-radius: 34px; padding: 9px;
-      background: linear-gradient(145deg, rgba(254, 240, 138, 0.5), rgba(26, 16, 15, 0.97) 52%, rgba(245, 158, 11, 0.3));
-      border: 1.5px solid rgba(253, 230, 138, 0.68);
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.9), inset 0 1px 2px rgba(255,255,255,0.45);
+      background: linear-gradient(145deg, rgba(254, 240, 138, 0.52), rgba(26, 16, 15, 0.97) 52%, rgba(245, 158, 11, 0.32));
+      border: 1.5px solid rgba(253, 230, 138, 0.7);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.92), inset 0 1px 2px rgba(255,255,255,0.45);
       display: flex; flex-direction: column;
     }
     .v-screen {
@@ -200,7 +205,7 @@
     }
     .v-notch { width: 64px; height: 13px; border-radius: 999px; background: #040203; }
 
-    /* IN-VIDEO STORY SEGMENT PROGRESS BAR (6 CHAPTER BARS LIKE REELS/STORIES) */
+    /* 6-SEGMENT STORY PROGRESS BARS */
     .story-bars {
       display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px;
       padding: 4px 10px 6px; background: #140c0e; flex-shrink: 0;
@@ -209,27 +214,62 @@
     .sb-track { height: 3px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
     .sb-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fef08a); }
 
-    /* VIRTUAL FINGER POINTER + BURST RIPPLE */
+    /* STAGE AREA INSIDE PHONE */
+    .vs-stage-area { flex: 1; position: relative; overflow: hidden; }
+
+    /* REALISTIC HAND-TOUCH CURSOR + RIPPLE + FLOATING ACTION TAG */
     .v-cursor {
-      position: absolute; top: 0; left: 0; z-index: 50; pointer-events: none;
-      width: 34px; height: 34px; margin-left: -17px; margin-top: -17px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.98) 0%, rgba(245, 158, 11, 0.52) 55%, transparent 74%);
-      border: 2.5px solid #fff;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.78);
+      position: absolute; top: 0; left: 0; z-index: 60; pointer-events: none;
+      width: 34px; height: 34px; margin-left: -10px; margin-top: -6px;
       transform: translate3d(140px, 240px, 0) scale(1);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.85));
     }
     .v-cursor.tap {
-      transform: translate3d(var(--cx, 140px), var(--cy, 240px), 0) scale(0.72) !important;
-      background: radial-gradient(circle, #34e075 0%, rgba(37, 211, 102, 0.65) 58%, transparent 76%);
-      box-shadow: 0 0 0 15px rgba(254, 240, 138, 0.42);
+      transform: translate3d(var(--cx, 140px), var(--cy, 240px), 0) scale(0.8) !important;
+    }
+    .v-cursor-dot {
+      position: absolute; left: 5px; top: 1px; width: 12px; height: 12px; border-radius: 50%;
+      background: #25d366; border: 2px solid #fff; opacity: 0; transition: opacity 0.15s;
+    }
+    .v-cursor.tap .v-cursor-dot { opacity: 1; }
+
+    .tap-ripple {
+      position: absolute; z-index: 55; pointer-events: none;
+      width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 50%;
+      border: 3px solid #fef08a; background: rgba(37, 211, 102, 0.35);
+      animation: rippleOut 0.65s ease-out forwards;
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(2.8); opacity: 0; }
     }
 
-    /* INNER ANIMATED SCREENS (BELOW STATUS + STORY BARS, ABOVE IN-VIDEO SUBTITLE) */
-    .vs-stage-area { flex: 1; position: relative; overflow: hidden; }
+    .tap-pop {
+      position: absolute; z-index: 58; pointer-events: none;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+      background: #25d366; color: #042512; font-size: 10px; font-weight: 900;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.75);
+      transform: translate(-50%, -100%);
+      animation: popFloat 0.95s ease-out forwards;
+    }
+    @keyframes popFloat {
+      0% { opacity: 0; transform: translate(-50%, -70%) scale(0.8); }
+      20% { opacity: 1; transform: translate(-50%, -115%) scale(1.04); }
+      80% { opacity: 1; transform: translate(-50%, -165%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -200%) scale(0.95); }
+    }
+
+    /* PHYSICAL BUTTON PRESS FEEDBACK INSIDE SIMULATED PHONE */
+    .v-pressed {
+      transform: scale(0.91) !important;
+      box-shadow: 0 0 0 3px #fef08a, 0 0 18px rgba(37, 211, 102, 0.75) !important;
+      filter: brightness(1.18);
+    }
+
     .vs-pane {
-      position: absolute; inset: 0; padding: 11px 11px 44px;
+      position: absolute; inset: 0; padding: 10px 10px 44px;
       display: flex; flex-direction: column; gap: 8px;
       opacity: 0; transform: translate3d(18px, 0, 0); pointer-events: none;
       transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
@@ -237,76 +277,77 @@
     }
     .vs-pane.active { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
 
-    /* IN-VIDEO CINEMATIC SUBTITLE OVERLAY */
+    /* IN-VIDEO SUBTITLE */
     .v-sub-overlay {
       position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 35;
       padding: 6px 10px; border-radius: 10px; text-align: center;
-      background: rgba(8, 5, 6, 0.88); border: 1px solid rgba(253, 230, 138, 0.42);
+      background: rgba(8, 5, 6, 0.9); border: 1px solid rgba(253, 230, 138, 0.45);
       font-size: 10px; font-weight: 800; color: #fef08a;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.78);
     }
 
-    /* CUSTOMER MENU CARDS IN VIDEO */
+    /* SIMULATED CUSTOMER MENU CARDS */
     .vm-head {
-      padding: 10px 8px; border-radius: 13px; text-align: center;
+      padding: 9px 8px; border-radius: 13px; text-align: center;
       background: radial-gradient(ellipse at top, rgba(220,38,38,0.48), #160a0c 76%);
-      border: 1px solid rgba(253,230,138,0.28);
-      transition: background 0.35s ease;
+      border: 1px solid rgba(253,230,138,0.28); transition: background 0.35s ease;
     }
     .vm-head.em { background: radial-gradient(ellipse at top, rgba(16,185,129,0.48), #081811 76%); }
+    .vm-pills { display: flex; gap: 5px; justify-content: center; }
+    .vm-pill { font-size: 8.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.06); color: #ddd; }
+    .vm-pill.on { background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605; }
     .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .vm-card {
       background: #170f11; border: 1px solid rgba(253,230,138,0.24); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column;
-      transition: border-color 0.24s, box-shadow 0.24s, transform 0.24s;
+      overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.22s, box-shadow 0.22s;
     }
-    .vm-card.hl { border-color: #fef08a; box-shadow: 0 0 18px rgba(245,158,11,0.4); transform: translateY(-2px); }
-    .vm-img { height: 78px; width: 100%; object-fit: cover; display: block; }
+    .vm-card.hl { border-color: #fef08a; box-shadow: 0 0 16px rgba(245,158,11,0.35); }
+    .vm-img { height: 74px; width: 100%; object-fit: cover; display: block; }
     .vm-b { padding: 7px; display: flex; flex-direction: column; gap: 4px; }
     .vm-n { font-family: var(--font-serif); font-size: 11px; font-weight: 800; color: #fff; line-height: 1.15; }
     .vm-p { font-size: 12px; font-weight: 900; color: #fde68a; }
     .vm-btn {
-      height: 26px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
+      height: 27px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
       display: flex; align-items: center; justify-content: center;
       background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605;
-      transition: all 0.22s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
     .vm-btn.qty {
       background: linear-gradient(135deg,#dc2626,#991b1b); color: #fde68a;
-      border: 1px solid #f59e0b; justify-content: space-between; padding: 0 11px;
+      border: 1px solid #f59e0b; justify-content: space-between; padding: 0 9px;
     }
     .vm-cart {
-      margin-top: auto; padding: 9px 11px; border-radius: 13px;
+      margin-top: auto; padding: 9px 10px; border-radius: 13px;
       background: linear-gradient(135deg,#102a1d,#08170f); border: 1.5px solid #25d366;
       display: flex; align-items: center; justify-content: space-between;
-      transform: translate3d(0, 70px, 0); opacity: 0;
+      transform: translate3d(0, 74px, 0); opacity: 0;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
     .vm-cart.show { transform: translate3d(0, 0, 0); opacity: 1; }
 
-    @keyframes ringShake { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-15deg); } 40% { transform: rotate(15deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(10deg); } }
-    .ring-bell { display: inline-block; animation: ringShake 0.7s ease-in-out infinite; }
-    @keyframes ringWave { 0% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.75); } 100% { box-shadow: 0 0 0 14px rgba(254, 240, 138, 0); } }
-    .ring-pulse { animation: ringWave 1.1s infinite; }
+    @keyframes ringShake { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-16deg); } 40% { transform: rotate(16deg); } 60% { transform: rotate(-12deg); } 80% { transform: rotate(12deg); } }
+    .ring-bell { display: inline-block; animation: ringShake 0.65s ease-in-out infinite; }
+    @keyframes ringWave { 0% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.8); } 100% { box-shadow: 0 0 0 14px rgba(254, 240, 138, 0); } }
+    .ring-pulse { animation: ringWave 1.05s infinite; }
 
-    /* TIMELINE & PLAYER BAR */
+    /* TIMELINE & CONTROLS */
     .cin-foot {
-      padding: 13px 14px; background: #130b0c; border-top: 1px solid rgba(253, 230, 138, 0.2);
-      display: flex; flex-direction: column; gap: 11px;
+      padding: 12px 14px; background: #130b0c; border-top: 1px solid rgba(253, 230, 138, 0.2);
+      display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;
     }
-    .prog-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; cursor: pointer; position: relative; }
+    .prog-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; cursor: pointer; }
     .prog-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b 0%, #fde68a 52%, #25d366 100%); will-change: width; }
-    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
     .ctrl-grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .c-btn {
-      height: 34px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+      height: 34px; padding: 0 11px; border-radius: 999px; cursor: pointer;
       background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(253,230,138,0.48);
       color: var(--amber-l); font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
     }
-    .c-btn:hover { background: rgba(245, 158, 11, 0.28); }
+    .c-btn.fs-btn { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #0a0605; border-color: #fef08a; font-weight: 900; }
     .time-txt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 800; color: var(--muted); }
 
-    /* NEXT ACTION BAR BELOW VIDEO */
+    /* NEXT CTA CARD */
     .next-cta-card {
       margin-top: 20px; border-radius: 22px; padding: 18px 16px; text-align: center;
       background: linear-gradient(145deg, rgba(255, 248, 235, 0.07), rgba(16, 10, 10, 0.86));
@@ -335,29 +376,30 @@
       <a href="./index.html" class="back-btn">← SRH Studio</a>
       <div class="top-acts">
         <a href="./demos.html" class="back-btn" style="color:#fff;">▶ Live Demos</a>
-        <button type="button" class="wa-sm" onclick="directWa('Hello SRH Web Studio! I watched your Live Demo Features walkthrough and want the ₹1,999 Lifetime Store App.')">💬 ₹1,999 Offer</button>
+        <button type="button" class="wa-sm" onclick="directWa('Hello SRH Web Studio! I watched your Fullscreen App Feature Video and want the ₹1,999 Lifetime Store App.')">💬 ₹1,999 Offer</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <div class="head">
-      <div class="kicker">SRH WEB STUDIO • 9:16 INTERACTIVE VIDEO TOUR</div>
+      <div class="kicker">SRH WEB STUDIO • INTERACTIVE 9:16 VIDEO TOUR</div>
       <h1 class="title">How Your Ordering App Works (A to Z)</h1>
-      <p class="sub">Smooth 60fps walkthrough in exact 9:16 smartphone ratio — turn Sound ON to hear the real 3x Owner Admin Order Ring.</p>
+      <p class="sub">Tap <strong>⛶ Fullscreen</strong> to watch full-screen with exact live button clicks &amp; ripples, or tap <strong>Sound ON</strong> for the 3x Owner Admin ring.</p>
     </div>
 
-    <div class="cinema-card">
+    <div class="cinema-card" id="cinema-card">
       <div class="cin-top">
-        <div class="cin-badge"><span class="rec-dot"></span><span>Live Feature Video</span><span class="ratio-pill">9:16 HD</span></div>
+        <div class="cin-badge"><span class="rec-dot"></span><span id="top-step-lbl">Live Feature Video</span><span class="ratio-pill">9:16 HD</span></div>
         <div class="cin-top-right">
-          <button type="button" id="sound-btn" class="sound-btn" onclick="toggleSound()">🔇 Sound: OFF</button>
-          <span class="time-txt" id="vid-time">0:00 / 0:30</span>
+          <button type="button" id="sound-btn" class="pill-ctrl" onclick="toggleSound()">🔇 Sound</button>
+          <button type="button" id="fs-top-btn" class="pill-ctrl fs" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+          <span class="time-txt" id="vid-time">0:00 / 0:36</span>
         </div>
       </div>
 
       <div class="cin-stage">
-        <!-- STORY & CHAPTERS -->
+        <!-- STORY & CHAPTER JUMP PANEL -->
         <div class="story-col">
           <span class="st-pill" id="vn-pill">Step 1 of 6 • 1-Tap Install</span>
           <h2 class="st-title" id="vn-title">Install Straight to Home Screen</h2>
@@ -365,7 +407,7 @@
 
           <div class="live-caption">
             <span>👆</span>
-            <span id="vn-action">Scanning shop QR &amp; pointing to Install App...</span>
+            <span id="vn-action">Scanning shop QR &amp; moving to Install App...</span>
           </div>
 
           <div class="chapter-grid">
@@ -391,7 +433,7 @@
                     <span>5G • 100%</span>
                   </div>
 
-                  <!-- 6-SEGMENT STORY PROGRESS BAR -->
+                  <!-- 6-SEGMENT STORY PROGRESS BARS -->
                   <div class="story-bars">
                     <div class="sb-track"><div class="sb-fill" id="sb-0"></div></div>
                     <div class="sb-track"><div class="sb-fill" id="sb-1"></div></div>
@@ -401,14 +443,19 @@
                     <div class="sb-track"><div class="sb-fill" id="sb-5"></div></div>
                   </div>
 
-                  <div class="vs-stage-area">
-                    <!-- SMOOTH VIRTUAL TOUCH POINTER -->
-                    <div id="v-cursor" class="v-cursor"></div>
+                  <div class="vs-stage-area" id="vs-stage-area">
+                    <!-- REALISTIC SVG HAND POINTER CURSOR (DOM-LOCKED TO EXACT BUTTON CENTER!) -->
+                    <div id="v-cursor" class="v-cursor">
+                      <span class="v-cursor-dot"></span>
+                      <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                        <path d="M13 4.5C13 3.1 14.1 2 15.5 2C16.9 2 18 3.1 18 4.5V14.5H19.5C20.9 14.5 22 15.6 22 17V17.5H23.5C24.9 17.5 26 18.6 26 20V20.5H27C28.4 20.5 29.5 21.6 29.5 23V26.5C29.5 30.6 26.1 34 22 34H15.5C12.5 34 10 32.1 8.8 29.4L5.6 22.2C5 20.9 5.6 19.3 6.9 18.7C8.2 18.1 9.7 18.6 10.4 19.9L13 24.5V4.5Z" fill="#FFFDF7" stroke="#080506" stroke-width="2.2" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
 
                     <!-- SCENE 0: 1-TAP APP INSTALL -->
                     <div id="vp-0" class="vs-pane active" style="justify-content:center;text-align:center;">
                       <div style="font-size:10px;font-weight:900;letter-spacing:0.15em;color:#fde68a;">COUNTER QR • 1-TAP INSTALL</div>
-                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;">
                         <div style="padding:15px 6px;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(253,230,138,0.34);display:flex;flex-direction:column;align-items:center;gap:6px;">
                           <div style="width:54px;height:54px;border-radius:15px;background:radial-gradient(circle,#361419,#110709);border:2px solid #fde68a;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-weight:900;color:#fde68a;font-size:18px;">RS</div>
                           <strong style="font-size:11px;color:#fff;">Customer App</strong>
@@ -418,15 +465,24 @@
                           <strong style="font-size:11px;color:#fff;">Owner Admin</strong>
                         </div>
                       </div>
-                      <div id="vi-inst-btn" style="padding:11px;border-radius:999px;background:linear-gradient(135deg,#25d366,#128c7e);color:#042512;font-size:12.5px;font-weight:900;transition:all 0.25s;">📲 Tap to Install App</div>
+                      <div id="vi-inst-btn" style="padding:12px;border-radius:999px;background:linear-gradient(135deg,#25d366,#128c7e);color:#042512;font-size:12.5px;font-weight:900;transition:all 0.2s;">📲 Tap to Install App</div>
+                      <div style="width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;margin-top:4px;">
+                        <div id="vi-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#25d366,#fef08a);transition:width 0.35s ease;"></div>
+                      </div>
                       <div id="vi-inst-msg" style="font-size:11px;color:#c8b8a6;font-weight:700;min-height:18px;">No Play Store • Installs in 2 Seconds</div>
                     </div>
 
-                    <!-- SCENE 1: CUSTOMER MENU + TAPPING + ADD ON ITEMS -->
+                    <!-- SCENE 1: CUSTOMER MENU + EXACT CLICK ON + ADD & + BUTTONS -->
                     <div id="vp-1" class="vs-pane">
                       <div class="vm-head">
                         <div style="font-family:var(--font-serif);font-size:15px;font-weight:900;color:#fde68a;">Royal Spice Biryani &amp; Cafe</div>
                         <div style="font-size:9.5px;color:#fef3c7;">🛵 FREE Delivery within 3 km • ₹10/km beyond</div>
+                      </div>
+                      <div class="vm-pills">
+                        <span class="vm-pill on">All</span>
+                        <span class="vm-pill">Biryani</span>
+                        <span class="vm-pill">Starters</span>
+                        <span class="vm-pill">Drinks</span>
                       </div>
                       <div class="vm-grid">
                         <div class="vm-card" id="vm-c1">
@@ -451,25 +507,26 @@
                           <div style="font-size:10px;color:#86efac;font-weight:700;" id="vm-ccnt">0 items in bag</div>
                           <div style="font-size:15px;font-weight:900;color:#fff;" id="vm-ctot">₹0</div>
                         </div>
-                        <div style="padding:6px 11px;border-radius:999px;background:#25d366;color:#042512;font-size:10.5px;font-weight:900;">Order &amp; Pay →</div>
+                        <div id="vm-cart-cta" style="padding:6px 11px;border-radius:999px;background:#25d366;color:#042512;font-size:10.5px;font-weight:900;transition:transform 0.16s;">Order &amp; Pay →</div>
                       </div>
                     </div>
 
-                    <!-- SCENE 2: AUTO GPS DISTANCE + DIRECT CHECKOUT -->
+                    <!-- SCENE 2: AUTO GPS DISTANCE + DIRECT UPI CHECKOUT -->
                     <div id="vp-2" class="vs-pane">
-                      <div style="font-family:var(--font-serif);font-size:16px;font-weight:900;color:#fde68a;text-align:center;">🛒 Direct App Checkout</div>
-                      <div style="background:#150d0f;border:1px solid rgba(253,230,138,0.28);border-radius:12px;padding:10px;font-size:11px;display:flex;flex-direction:column;gap:5px;">
+                      <div style="font-family:var(--font-serif);font-size:15.5px;font-weight:900;color:#fde68a;text-align:center;">🛒 Direct App Checkout</div>
+                      <div style="background:#150d0f;border:1px solid rgba(253,230,138,0.28);border-radius:12px;padding:9px;font-size:10.5px;display:flex;flex-direction:column;gap:4px;">
                         <div style="display:flex;justify-content:space-between;"><span>• Chicken Biryani × 2</span><strong>₹240</strong></div>
                         <div style="display:flex;justify-content:space-between;"><span>• Cold Coffee × 1</span><strong>₹65</strong></div>
                         <div style="display:flex;justify-content:space-between;color:#86efac;padding-top:4px;border-top:1px dashed rgba(255,255,255,0.14);"><span>📍 Auto GPS (2.1 km)</span><strong>FREE</strong></div>
-                        <div style="display:flex;justify-content:space-between;color:#fde68a;font-size:14.5px;font-weight:900;padding-top:3px;"><span>Total Payable</span><span>₹305</span></div>
+                        <div style="display:flex;justify-content:space-between;color:#fde68a;font-size:14px;font-weight:900;padding-top:3px;"><span>Total Payable</span><span>₹305</span></div>
                       </div>
                       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                        <div id="vc-cod" style="padding:8px 4px;border-radius:10px;text-align:center;font-size:10.5px;font-weight:800;background:rgba(245,158,11,0.24);border:1px solid #fde68a;color:#fde68a;">💵 Cash on Delivery</div>
-                        <div id="vc-upi" style="padding:8px 4px;border-radius:10px;text-align:center;font-size:10.5px;font-weight:800;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#ddd;">💳 Direct UPI QR</div>
+                        <div id="vc-cod" style="padding:8px 4px;border-radius:10px;text-align:center;font-size:10px;font-weight:800;background:rgba(245,158,11,0.24);border:1px solid #fde68a;color:#fde68a;transition:all 0.2s;">💵 Cash on Delivery</div>
+                        <div id="vc-upi" style="padding:8px 4px;border-radius:10px;text-align:center;font-size:10px;font-weight:800;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#ddd;transition:all 0.2s;">💳 Direct UPI QR</div>
                       </div>
-                      <div style="font-size:10.5px;color:#c8b8a6;background:#140c0e;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">👤 Rahul Sharma • 📞 9876543210<br>📍 24 Park Street, City Center</div>
-                      <div id="vc-place" style="margin-top:auto;padding:11px;border-radius:12px;background:linear-gradient(135deg,#25d366,#128c7e);color:#042512;font-size:12px;font-weight:900;text-align:center;transition:all 0.22s;">✅ Place 1-Click Direct Order</div>
+                      <div id="vc-upi-info" style="display:none;padding:7px 9px;border-radius:10px;background:rgba(37,211,102,0.14);border:1px solid #25d366;font-size:10px;font-weight:800;color:#86efac;text-align:center;">⚡ Direct Bank UPI QR Ready • 0% Fee</div>
+                      <div style="font-size:10px;color:#c8b8a6;background:#140c0e;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">👤 Rahul Sharma • 📍 24 Park Street, City Center</div>
+                      <div id="vc-place" style="margin-top:auto;padding:11px;border-radius:12px;background:linear-gradient(135deg,#25d366,#128c7e);color:#042512;font-size:12px;font-weight:900;text-align:center;transition:all 0.2s;">✅ Place 1-Click Direct Order</div>
                     </div>
 
                     <!-- SCENE 3: OWNER ADMIN PANEL 3x RING & ACCEPT -->
@@ -481,14 +538,19 @@
                       <div class="ring-pulse" style="padding:9px 10px;border-radius:11px;background:linear-gradient(135deg,#b91c1c,#7f1d1d);border:1.5px solid #fde047;color:#fef08a;font-size:11px;font-weight:900;text-align:center;">
                         <span class="ring-bell">🔔</span> 3x ALERT RING • NEW ORDER #RS-4821
                       </div>
-                      <div style="background:#150d0f;border:1.5px solid #f59e0b;border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:7px;font-size:11px;" id="va-ord-card">
+                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;">
+                        <div style="background:#160e10;border:1px solid rgba(253,230,138,0.22);border-radius:9px;padding:5px;"><strong style="color:#fcd34d;font-size:13px;" id="va-c-new">1</strong><div style="font-size:8.5px;color:#cabba9;">New</div></div>
+                        <div style="background:#160e10;border:1px solid rgba(253,230,138,0.22);border-radius:9px;padding:5px;"><strong style="color:#86efac;font-size:13px;" id="va-c-acc">0</strong><div style="font-size:8.5px;color:#cabba9;">Accepted</div></div>
+                        <div style="background:#160e10;border:1px solid rgba(253,230,138,0.22);border-radius:9px;padding:5px;"><strong style="color:#fde68a;font-size:13px;">₹305</strong><div style="font-size:8.5px;color:#cabba9;">Sales</div></div>
+                      </div>
+                      <div style="background:#150d0f;border:1.5px solid #f59e0b;border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:10.5px;" id="va-ord-card">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
-                          <strong style="color:#fde68a;font-size:13.5px;">#RS-4821 • ₹305</strong>
+                          <strong style="color:#fde68a;font-size:13px;">#RS-4821 • ₹305</strong>
                           <span id="va-st-pill" style="padding:2px 9px;border-radius:999px;font-size:9px;font-weight:900;background:rgba(245,158,11,0.24);color:#fcd34d;border:1px solid #f59e0b;">PENDING</span>
                         </div>
                         <div style="color:#eee;">• Chicken Biryani × 2 (₹240)<br>• Cold Coffee × 1 (₹65)</div>
-                        <div style="color:#c8b8a6;font-size:10px;">👤 Rahul Sharma • 📍 24 Park St (2.1 km FREE)</div>
-                        <div id="va-acc-btn" style="margin-top:4px;padding:10px;border-radius:11px;background:linear-gradient(135deg,#25d366,#128c7e);color:#042512;font-size:12px;font-weight:900;text-align:center;transition:all 0.25s;">✅ Accept Order</div>
+                        <div style="color:#c8b8a6;font-size:9.5px;">👤 Rahul Sharma • 📍 24 Park St (2.1 km FREE)</div>
+                        <div id="va-acc-btn" style="margin-top:4px;padding:10px;border-radius:11px;background:linear-gradient(135deg,#25d366,#128c7e);color:#042512;font-size:12px;font-weight:900;text-align:center;transition:all 0.2s;">✅ Accept Order</div>
                       </div>
                     </div>
 
@@ -502,7 +564,7 @@
                           <div style="font-size:26px;font-weight:900;color:#fde68a;line-height:1.1;">₹305</div>
                         </div>
                       </div>
-                      <div id="vb-del-btn" style="margin-top:12px;padding:11px;border-radius:11px;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#0a0605;font-size:12px;font-weight:900;">🎉 Admin Taps: Order Delivered</div>
+                      <div id="vb-del-btn" style="margin-top:12px;padding:11px;border-radius:11px;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#0a0605;font-size:12px;font-weight:900;transition:all 0.2s;">🎉 Admin Taps: Order Delivered</div>
                       <div id="vb-clear-msg" style="font-size:10.5px;color:#c8b8a6;font-weight:700;min-height:18px;">Customer screen clears automatically on delivery</div>
                     </div>
 
@@ -514,17 +576,17 @@
                       </div>
                       <div style="background:#150d0f;border:1px solid rgba(253,230,138,0.25);border-radius:11px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;">
                         <strong>Chicken Biryani</strong>
-                        <span id="ve-price" style="padding:3px 10px;border-radius:8px;background:#0a0607;border:1px solid #fde68a;color:#fde68a;font-weight:900;transition:all 0.25s;">₹120</span>
+                        <span id="ve-price" style="padding:4px 10px;border-radius:8px;background:#0a0607;border:1px solid #fde68a;color:#fde68a;font-weight:900;transition:all 0.2s;">₹120</span>
                         <span style="padding:3px 8px;border-radius:999px;background:rgba(37,211,102,0.18);color:#86efac;font-size:9.5px;font-weight:800;">In Stock</span>
                       </div>
                       <div style="background:#150d0f;border:1px solid rgba(253,230,138,0.25);border-radius:11px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;">
                         <strong>Cold Coffee</strong>
-                        <span style="padding:3px 10px;border-radius:8px;background:#0a0607;border:1px solid rgba(253,230,138,0.35);color:#fde68a;font-weight:900;">₹65</span>
-                        <span id="ve-stock" style="padding:3px 8px;border-radius:999px;background:rgba(37,211,102,0.18);color:#86efac;font-size:9.5px;font-weight:800;transition:all 0.25s;">In Stock</span>
+                        <span style="padding:4px 10px;border-radius:8px;background:#0a0607;border:1px solid rgba(253,230,138,0.35);color:#fde68a;font-weight:900;">₹65</span>
+                        <span id="ve-stock" style="padding:4px 9px;border-radius:999px;background:rgba(37,211,102,0.18);color:#86efac;font-size:9.5px;font-weight:800;transition:all 0.2s;">In Stock</span>
                       </div>
                       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                        <div style="padding:8px;border-radius:10px;text-align:center;font-size:10px;font-weight:800;background:rgba(220,38,38,0.2);border:1px solid rgba(253,230,138,0.3);color:#fde68a;">🎨 Dark Crimson</div>
-                        <div id="ve-th-em" style="padding:8px;border-radius:10px;text-align:center;font-size:10px;font-weight:800;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.45);color:#86efac;">🎨 Emerald Green</div>
+                        <div style="padding:9px;border-radius:10px;text-align:center;font-size:10px;font-weight:800;background:rgba(220,38,38,0.2);border:1px solid rgba(253,230,138,0.3);color:#fde68a;">🎨 Dark Crimson</div>
+                        <div id="ve-th-em" style="padding:9px;border-radius:10px;text-align:center;font-size:10px;font-weight:800;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.45);color:#86efac;transition:all 0.2s;">🎨 Emerald Green</div>
                       </div>
                       <div id="ve-sync" style="margin-top:auto;padding:10px;border-radius:11px;background:rgba(37,211,102,0.16);border:1px solid #25d366;color:#86efac;font-size:11px;font-weight:900;text-align:center;">⚡ Edit Prices &amp; Stock Anytime from Phone</div>
                     </div>
@@ -539,7 +601,7 @@
         </div>
       </div>
 
-      <!-- CINEMA TIMELINE & CONTROLS -->
+      <!-- CINEMA TIMELINE & FULLSCREEN / MINIMIZE CONTROLS -->
       <div class="cin-foot">
         <div class="prog-track" id="vid-track" onclick="seekVideo(event)">
           <div class="prog-fill" id="vid-fill"></div>
@@ -551,43 +613,98 @@
             <button type="button" class="c-btn" onclick="stepNext()">Next ▶</button>
             <button type="button" class="c-btn" onclick="jumpScene(0)">↺ Replay</button>
           </div>
-          <button type="button" class="c-btn" id="spd-btn" onclick="toggleSpeed()">⚡ 1x Speed</button>
+          <div class="ctrl-grp">
+            <button type="button" class="c-btn" id="spd-btn" onclick="toggleSpeed()">⚡ 1x</button>
+            <button type="button" class="c-btn fs-btn" id="fs-bot-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- NEXT ACTION CARD -->
     <div class="next-cta-card">
-      <div style="font-family:var(--font-serif);font-size:21px;font-weight:900;color:var(--amber-l);">Want to Test It Yourself?</div>
+      <div style="font-family:var(--font-serif);font-size:21px;font-weight:900;color:var(--amber-l);">Want to Try It Yourself?</div>
       <div style="font-size:13px;color:var(--muted);max-width:520px;">Open our real interactive demos for Restaurant, Grocery, Fashion &amp; Stationery stores — or claim the ₹1,999 Lifetime Offer directly on WhatsApp.</div>
       <div class="cta-row">
         <a href="./demos.html" class="btn-primary">▶ Open All 4 Live Store Demos</a>
-        <button type="button" class="btn-wa-lg" onclick="directWa('Hello SRH Web Studio! I watched the Live Demo Features video and want to buy the ₹1,999 Lifetime Store App.')">💬 Claim ₹1,999 on WhatsApp</button>
+        <button type="button" class="btn-wa-lg" onclick="directWa('Hello SRH Web Studio! I watched the Fullscreen Live Demo Features video and want to buy the ₹1,999 Lifetime Store App.')">💬 Claim ₹1,999 on WhatsApp</button>
       </div>
     </div>
   </main>
 
   <script>
-    var WA = "918169604114";
+    var WA = ((window.SRH_SITE_CONFIG && window.SRH_SITE_CONFIG.waPhone) || "918169604114").replace(/\D/g, "");
     function directWa(msg) {
       window.open("https://api.whatsapp.com/send?phone=" + WA + "&text=" + encodeURIComponent(msg), "_blank", "noopener");
     }
 
-    // EXACT 9:16 RESPONSIVE SCALER (Fits 320px phones to 4K desktops cleanly!)
-    (function() {
-      var box = document.getElementById("ratio-box");
-      var scaler = document.getElementById("phone-scaler");
-      function fitPhone() {
-        var w = box.clientWidth || 300;
-        var scale = Math.min(1, w / 300);
-        scaler.style.transform = "scale(" + scale.toFixed(4) + ")";
+    // EXACT 9:16 RESPONSIVE SCALER (Works in BOTH Normal & Fullscreen Modes!)
+    var currentScale = 1;
+    var ratioBox = document.getElementById("ratio-box");
+    var phoneScaler = document.getElementById("phone-scaler");
+    var cinemaCard = document.getElementById("cinema-card");
+    var isFullscreen = false;
+
+    function fitPhone() {
+      var w = ratioBox.clientWidth || 300;
+      var h = ratioBox.clientHeight || 534;
+      if (isFullscreen) {
+        var stage = cinemaCard.querySelector(".cin-stage");
+        var sw = (stage ? stage.clientWidth : window.innerWidth) - 24;
+        var sh = (stage ? stage.clientHeight : (window.innerHeight - 130)) - 12;
+        var scale = Math.min(sw / 300, sh / 534);
+        scale = Math.max(0.45, scale);
+        currentScale = scale;
+        ratioBox.style.width = Math.round(300 * scale) + "px";
+        ratioBox.style.height = Math.round(534 * scale) + "px";
+        phoneScaler.style.transform = "scale(" + scale.toFixed(4) + ")";
+      } else {
+        ratioBox.style.width = "";
+        ratioBox.style.height = "";
+        var nw = ratioBox.clientWidth || 300;
+        var nscale = Math.min(1, nw / 300);
+        currentScale = nscale;
+        phoneScaler.style.transform = "scale(" + nscale.toFixed(4) + ")";
       }
-      fitPhone();
-      window.addEventListener("resize", fitPhone);
-      if (window.ResizeObserver) {
-        new ResizeObserver(fitPhone).observe(box);
+    }
+
+    function updateFsButtons() {
+      var lbl = isFullscreen ? "🗗 Minimize" : "⛶ Fullscreen";
+      document.getElementById("fs-top-btn").textContent = lbl;
+      document.getElementById("fs-bot-btn").textContent = lbl;
+    }
+
+    function toggleFullscreen() {
+      isFullscreen = !isFullscreen;
+      cinemaCard.classList.toggle("is-fullscreen", isFullscreen);
+      document.body.classList.toggle("fs-lock", isFullscreen);
+      updateFsButtons();
+      try {
+        if (isFullscreen && cinemaCard.requestFullscreen) {
+          cinemaCard.requestFullscreen().catch(function() {});
+        } else if (!isFullscreen && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function() {});
+        }
+      } catch (e) {}
+      setTimeout(fitPhone, 40);
+      setTimeout(fitPhone, 220);
+    }
+
+    document.addEventListener("fullscreenchange", function() {
+      if (!document.fullscreenElement && isFullscreen) {
+        isFullscreen = false;
+        cinemaCard.classList.remove("is-fullscreen");
+        document.body.classList.remove("fs-lock");
+        updateFsButtons();
+        setTimeout(fitPhone, 40);
       }
-    })();
+    });
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && isFullscreen) toggleFullscreen();
+    });
+    window.addEventListener("resize", fitPhone);
+    if (window.ResizeObserver) new ResizeObserver(fitPhone).observe(cinemaCard);
+    fitPhone();
 
     // OPTIONAL SOUND ENGINE
     var soundOn = false, audioCtx = null;
@@ -604,8 +721,8 @@
       if (!soundOn) return;
       var ctx = ensureAudio(); if (!ctx) return;
       var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(640, ctx.currentTime);
-      g.gain.setValueAtTime(0.08, ctx.currentTime);
+      o.type = "sine"; o.frequency.setValueAtTime(720, ctx.currentTime);
+      g.gain.setValueAtTime(0.09, ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
       o.connect(g); g.connect(ctx.destination);
       o.start(); o.stop(ctx.currentTime + 0.07);
@@ -631,25 +748,78 @@
       soundOn = !soundOn;
       var btn = document.getElementById("sound-btn");
       btn.classList.toggle("on", soundOn);
-      btn.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+      btn.textContent = soundOn ? "🔊 Sound" : "🔇 Sound";
       if (soundOn) { ensureAudio(); playTapTick(); }
     }
 
-    // 6-SCENE 60FPS CINEMA ENGINE (30 SECONDS TOTAL)
+    // REAL DOM-LOCKED CLICK TRACKING ENGINE (100% ACCURATE BUTTON CENTER!)
+    var stageArea = document.getElementById("vs-stage-area");
+    var elCursor = document.getElementById("v-cursor");
+    var lastPressedEl = null;
+
+    function spawnEffect(x, y, popText) {
+      var rip = document.createElement("div");
+      rip.className = "tap-ripple";
+      rip.style.left = x + "px";
+      rip.style.top = y + "px";
+      stageArea.appendChild(rip);
+      setTimeout(function() { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 700);
+      if (popText) {
+        var pop = document.createElement("div");
+        pop.className = "tap-pop";
+        pop.textContent = popText;
+        pop.style.left = Math.max(48, Math.min(234, x)) + "px";
+        pop.style.top = Math.max(30, y - 6) + "px";
+        stageArea.appendChild(pop);
+        setTimeout(function() { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 980);
+      }
+    }
+
+    function clearPress() {
+      if (lastPressedEl) { lastPressedEl.classList.remove("v-pressed"); lastPressedEl = null; }
+      elCursor.classList.remove("tap");
+    }
+
+    function aimAt(elId, doClick, popText, xRatio) {
+      var target = document.getElementById(elId);
+      if (!target) return;
+      var sr = stageArea.getBoundingClientRect();
+      var tr = target.getBoundingClientRect();
+      var sc = currentScale || 1;
+      var xr = typeof xRatio === "number" ? xRatio : 0.5;
+      var x = ((tr.left - sr.left) + tr.width * xr) / sc;
+      var y = ((tr.top - sr.top) + tr.height * 0.5) / sc;
+
+      elCursor.style.setProperty("--cx", x.toFixed(1) + "px");
+      elCursor.style.setProperty("--cy", y.toFixed(1) + "px");
+      elCursor.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(1)";
+
+      if (doClick) {
+        if (lastPressedEl && lastPressedEl !== target) lastPressedEl.classList.remove("v-pressed");
+        target.classList.add("v-pressed");
+        lastPressedEl = target;
+        elCursor.classList.add("tap");
+        playTapTick();
+        spawnEffect(x, y, popText);
+      } else {
+        clearPress();
+      }
+    }
+
+    // 6-SCENE 60FPS CINEMA ENGINE (36 SECONDS TOTAL — 6 SECONDS PER SCENE!)
     var SCENES_META = [
-      { pill: "Step 1 of 6 • 1-Tap App Install", title: "Install Straight to Home Screen", desc: "Customers scan your counter QR code and tap Install — your branded Customer App & Admin App install in 2 seconds with zero Play Store fees." },
-      { pill: "Step 2 of 6 • Tap + Add on Items", title: "Customers Tap + Add & Build Cart", desc: "Customers browse your HD catalog, tap + Add on any dish or product, increase quantity with +, add more items, and tap the live green Cart bar." },
-      { pill: "Step 3 of 6 • Auto GPS & Checkout", title: "Auto GPS Delivery & Direct UPI", desc: "GPS auto-calculates FREE delivery within 3 km (₹10/km beyond). Customers pick Cash on Delivery or Direct UPI QR and place a 1-click order." },
-      { pill: "Step 4 of 6 • Admin 3x Alert Ring", title: "Instant 3x Ring in Owner Admin", desc: "Orders arrive directly in your Owner Admin Panel (never lost in WhatsApp) with a loud 3x ring alert. Tap Accept Order in one click." },
-      { pill: "Step 5 of 6 • Total Bill & Delivered", title: "Total Bill Popup & Auto-Clear", desc: "The customer instantly sees Order Accepted + Total Bill ₹305. Once delivered, Admin taps Order Delivered and the customer screen auto-clears." },
-      { pill: "Step 6 of 6 • Live Phone Editor", title: "Edit Prices, Stock & Theme Live", desc: "Change any product price, toggle In Stock / Sold Out, or switch your color theme right from your phone — synced live in 1 second." }
+      { short: "Step 1/6 • Install", pill: "Step 1 of 6 • 1-Tap App Install", title: "Install Straight to Home Screen", desc: "Customers scan your counter QR code and tap Install — your branded Customer App & Admin App install in 2 seconds with zero Play Store fees." },
+      { short: "Step 2/6 • + Add Items", pill: "Step 2 of 6 • Tap + Add on Items", title: "Customers Tap + Add & Build Cart", desc: "Watch the exact finger click on + Add, increase quantity with +, add Cold Coffee, and click the green Order & Pay bar." },
+      { short: "Step 3/6 • GPS Checkout", pill: "Step 3 of 6 • Auto GPS & Checkout", title: "Auto GPS Delivery & Direct UPI", desc: "GPS auto-calculates FREE delivery within 3 km (₹10/km beyond). Customers pick Direct UPI QR or COD and tap Place Direct Order." },
+      { short: "Step 4/6 • Admin 3x Ring", pill: "Step 4 of 6 • Admin 3x Alert Ring", title: "Instant 3x Ring in Owner Admin", desc: "Orders arrive straight in your Owner Admin Panel with a loud 3x ring alert. Tap Accept Order in one click." },
+      { short: "Step 5/6 • Bill & Clear", pill: "Step 5 of 6 • Total Bill & Delivered", title: "Total Bill Popup & Auto-Clear", desc: "Customer instantly sees Order Accepted + Total Bill ₹305. When Admin taps Order Delivered, the screen clears automatically." },
+      { short: "Step 6/6 • Phone Editor", pill: "Step 6 of 6 • Live Phone Editor", title: "Edit Prices, Stock & Theme Live", desc: "Change any product price, toggle Sold Out, or switch theme right from your phone — synced live in 1 second." }
     ];
 
-    var VID_TOTAL = 30000, SCENE_MS = 5000;
+    var VID_TOTAL = 36000, SCENE_MS = 6000;
     var vidPlaying = true, vidSpeed = 1, vidMs = 0, lastFrameTs = 0;
-    var activeScene = -1, lastSubKey = "", ringedForScene3 = false;
+    var activeScene = -1, lastCue = "", ringedForScene3 = false;
 
-    var elCursor = document.getElementById("v-cursor");
     var elFill = document.getElementById("vid-fill");
     var elTime = document.getElementById("vid-time");
     var elPill = document.getElementById("vn-pill");
@@ -657,26 +827,17 @@
     var elDesc = document.getElementById("vn-desc");
     var elAction = document.getElementById("vn-action");
     var elSubTxt = document.getElementById("v-sub-txt");
-
-    function moveCursor(x, y, tapNow) {
-      elCursor.style.setProperty("--cx", x + "px");
-      elCursor.style.setProperty("--cy", y + "px");
-      elCursor.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(1)";
-      if (tapNow) {
-        if (!elCursor.classList.contains("tap")) playTapTick();
-        elCursor.classList.add("tap");
-      } else {
-        elCursor.classList.remove("tap");
-      }
-    }
+    var elTopLbl = document.getElementById("top-step-lbl");
 
     function applySceneUI(sc) {
       if (sc === activeScene) return;
       activeScene = sc;
+      clearPress();
       if (sc !== 3) ringedForScene3 = false;
       if (sc === 3 && !ringedForScene3) { ringedForScene3 = true; playRing3x(); }
       var m = SCENES_META[sc];
       elPill.textContent = m.pill; elTitle.textContent = m.title; elDesc.textContent = m.desc;
+      elTopLbl.textContent = m.short;
       for (var i = 0; i < 6; i++) {
         document.getElementById("vp-" + i).classList.toggle("active", i === sc);
         var b = document.getElementById("vsb-" + i);
@@ -685,191 +846,202 @@
       }
     }
 
-    function updateSceneMicroStep(sc, localMs) {
-      var bucket = Math.floor(localMs / 220);
-      var key = sc + ":" + bucket;
-      if (key === lastSubKey) return;
-      lastSubKey = key;
+    function runCue(cueKey, fn) {
+      if (cueKey === lastCue) return;
+      lastCue = cueKey;
+      fn();
+    }
 
+    function updateSceneCues(sc, ms) {
       if (sc === 0) {
-        var btn = document.getElementById("vi-inst-btn");
-        var msg = document.getElementById("vi-inst-msg");
-        if (localMs < 1300) {
-          moveCursor(140, 294, false);
-          btn.textContent = "📲 Tap to Install App";
-          btn.style.background = "linear-gradient(135deg,#25d366,#128c7e)";
-          msg.textContent = "No Play Store • Installs in 2 Seconds";
+        var btn = document.getElementById("vi-inst-btn"), bar = document.getElementById("vi-bar"), msg = document.getElementById("vi-inst-msg");
+        if (ms < 1400) runCue("0a", function() {
+          btn.textContent = "📲 Tap to Install App"; btn.style.background = "linear-gradient(135deg,#25d366,#128c7e)";
+          bar.style.width = "0%"; msg.textContent = "No Play Store • Installs in 2 Seconds";
+          aimAt("vi-inst-btn", false);
           elAction.textContent = "Customer scans counter QR & points to Install App...";
-          elSubTxt.textContent = "1/6 • Scan QR & tap Install App";
-        } else if (localMs < 2200) {
-          moveCursor(140, 294, true);
-          btn.textContent = "⏳ Installing to Home Screen...";
-          msg.textContent = "Adding branded icon to phone...";
-          elAction.textContent = "Tapping Install App (1-Tap, Zero Play Store)...";
-          elSubTxt.textContent = "1/6 • Installing full-screen app...";
-        } else {
-          moveCursor(74, 195, false);
-          btn.textContent = "✅ Installed on Home Screen!";
-          btn.style.background = "linear-gradient(135deg,#fef08a,#f59e0b)";
-          msg.textContent = "✅ Ready! Opening Customer App...";
-          elAction.textContent = "Customer App & Admin App installed in 2 seconds!";
-          elSubTxt.textContent = "1/6 • Installed! Launching Store App...";
-        }
+          elSubTxt.textContent = "1/6 • Scan QR & point to Install App";
+        });
+        else if (ms < 2900) runCue("0b", function() {
+          btn.textContent = "⏳ Installing App..."; bar.style.width = "65%";
+          msg.textContent = "Adding icon to Home Screen...";
+          aimAt("vi-inst-btn", true, "Installing!");
+          elAction.textContent = "Clicked Install App (1-Tap, Zero Play Store)!";
+          elSubTxt.textContent = "1/6 • Tapped Install App!";
+        });
+        else runCue("0c", function() {
+          clearPress();
+          btn.textContent = "✅ Installed on Home Screen!"; btn.style.background = "linear-gradient(135deg,#fef08a,#f59e0b)";
+          bar.style.width = "100%"; msg.textContent = "✅ Ready! Launching Store App...";
+          elAction.textContent = "Both Customer & Admin Apps installed in 2 seconds!";
+          elSubTxt.textContent = "1/6 • Installed! Opening Customer App...";
+        });
       } else if (sc === 1) {
         var b1 = document.getElementById("vm-b1"), b2 = document.getElementById("vm-b2");
         var c1 = document.getElementById("vm-c1"), c2 = document.getElementById("vm-c2");
         var cart = document.getElementById("vm-cart"), ccnt = document.getElementById("vm-ccnt"), ctot = document.getElementById("vm-ctot");
 
-        if (localMs < 850) {
-          moveCursor(74, 210, false);
+        if (ms < 1000) runCue("1a", function() {
           c1.classList.add("hl"); c2.classList.remove("hl");
           b1.className = "vm-btn"; b1.textContent = "+ Add";
           b2.className = "vm-btn"; b2.textContent = "+ Add";
           cart.classList.remove("show");
-          elAction.textContent = "Customer browses HD menu & points to Chicken Biryani...";
-          elSubTxt.textContent = "2/6 • Tap + Add on Chicken Biryani";
-        } else if (localMs < 1850) {
-          moveCursor(74, 210, localMs < 1300);
+          aimAt("vm-b1", false);
+          elAction.textContent = "Customer hovers Chicken Biryani (+ Add button)...";
+          elSubTxt.textContent = "2/6 • Moving to Chicken Biryani + Add";
+        });
+        else if (ms < 2200) runCue("1b", function() {
           c1.classList.add("hl"); c2.classList.remove("hl");
           b1.className = "vm-btn qty"; b1.innerHTML = "<span>−</span><span>1</span><span>+</span>";
           b2.className = "vm-btn"; b2.textContent = "+ Add";
           cart.classList.add("show"); ccnt.textContent = "1 item in bag"; ctot.textContent = "₹120";
-          elAction.textContent = "Tapped + Add on Chicken Biryani → Cart pops up (₹120)!";
-          elSubTxt.textContent = "2/6 • Added! Cart bar shows ₹120";
-        } else if (localMs < 2900) {
-          moveCursor(112, 210, localMs < 2300);
+          aimAt("vm-b1", true, "+1 Biryani (₹120)");
+          elAction.textContent = "Clicked + Add on Chicken Biryani → Cart pops up (₹120)!";
+          elSubTxt.textContent = "2/6 • Clicked + Add → ₹120 in Cart!";
+        });
+        else if (ms < 3400) runCue("1c", function() {
           c1.classList.add("hl"); c2.classList.remove("hl");
           b1.className = "vm-btn qty"; b1.innerHTML = "<span>−</span><span>2</span><span>+</span>";
           b2.className = "vm-btn"; b2.textContent = "+ Add";
           cart.classList.add("show"); ccnt.textContent = "2 items in bag"; ctot.textContent = "₹240";
-          elAction.textContent = "Tapped + again → Quantity updates to 2 (₹240)!";
-          elSubTxt.textContent = "2/6 • Increased Qty to 2 (₹240)";
-        } else if (localMs < 4050) {
-          moveCursor(208, 210, localMs < 3450);
+          aimAt("vm-b1", true, "Qty → 2 (₹240)", 0.84);
+          elAction.textContent = "Clicked + on Biryani → Quantity becomes 2 (₹240)!";
+          elSubTxt.textContent = "2/6 • Clicked + → Qty 2 (₹240)";
+        });
+        else if (ms < 4700) runCue("1d", function() {
           c1.classList.remove("hl"); c2.classList.add("hl");
           b1.className = "vm-btn qty"; b1.innerHTML = "<span>−</span><span>2</span><span>+</span>";
           b2.className = "vm-btn qty"; b2.innerHTML = "<span>−</span><span>1</span><span>+</span>";
           cart.classList.add("show"); ccnt.textContent = "3 items in bag"; ctot.textContent = "₹305";
-          elAction.textContent = "Tapped + Add on Cold Coffee → 3 items • ₹305!";
+          aimAt("vm-b2", true, "+1 Cold Coffee");
+          elAction.textContent = "Clicked + Add on Cold Coffee → 3 items • ₹305!";
           elSubTxt.textContent = "2/6 • Added Cold Coffee • Total ₹305";
-        } else {
-          moveCursor(218, 392, localMs > 4300);
+        });
+        else runCue("1e", function() {
           c1.classList.remove("hl"); c2.classList.remove("hl");
           b1.className = "vm-btn qty"; b1.innerHTML = "<span>−</span><span>2</span><span>+</span>";
           b2.className = "vm-btn qty"; b2.innerHTML = "<span>−</span><span>1</span><span>+</span>";
           cart.classList.add("show"); ccnt.textContent = "3 items in bag"; ctot.textContent = "₹305";
-          elAction.textContent = "Tapping 'Order & Pay →' to open Direct Checkout!";
-          elSubTxt.textContent = "2/6 • Tapping Order & Pay →";
-        }
+          aimAt("vm-cart-cta", true, "Checkout →");
+          elAction.textContent = "Clicked 'Order & Pay →' to open Direct Checkout!";
+          elSubTxt.textContent = "2/6 • Clicked Order & Pay →";
+        });
       } else if (sc === 2) {
-        var cod = document.getElementById("vc-cod"), upi = document.getElementById("vc-upi"), plc = document.getElementById("vc-place");
-        if (localMs < 1800) {
-          moveCursor(208, 194, localMs > 950 && localMs < 1450);
+        var cod = document.getElementById("vc-cod"), upi = document.getElementById("vc-upi"), upiInf = document.getElementById("vc-upi-info"), plc = document.getElementById("vc-place");
+        if (ms < 1400) runCue("2a", function() {
+          cod.style.borderColor = "#fde68a"; cod.style.background = "rgba(245,158,11,0.24)"; cod.style.color = "#fde68a";
+          upi.style.borderColor = "rgba(255,255,255,0.14)"; upi.style.background = "rgba(255,255,255,0.05)"; upi.style.color = "#ddd";
+          upiInf.style.display = "none"; plc.textContent = "✅ Place 1-Click Direct Order";
+          aimAt("vc-upi", false);
+          elAction.textContent = "Auto GPS detects 2.1 km (FREE Delivery)...";
+          elSubTxt.textContent = "3/6 • Auto GPS: 2.1 km (FREE Delivery)";
+        });
+        else if (ms < 3000) runCue("2b", function() {
           cod.style.borderColor = "rgba(255,255,255,0.14)"; cod.style.background = "rgba(255,255,255,0.05)"; cod.style.color = "#ddd";
           upi.style.borderColor = "#fde68a"; upi.style.background = "rgba(245,158,11,0.24)"; upi.style.color = "#fde68a";
-          plc.textContent = "✅ Place 1-Click Direct Order";
-          elAction.textContent = "GPS detects 2.1 km (FREE) • Selecting Direct UPI / COD...";
-          elSubTxt.textContent = "3/6 • Auto GPS 2.1 km (FREE) + Direct UPI";
-        } else if (localMs < 3500) {
-          moveCursor(140, 396, localMs > 2350 && localMs < 2950);
-          plc.textContent = localMs > 2700 ? "🚀 Sending Order to Admin..." : "✅ Place 1-Click Direct Order";
-          elAction.textContent = "Tapping 'Place 1-Click Direct Order' (Straight to Admin)...";
-          elSubTxt.textContent = "3/6 • Sending 1-Click Order to Admin...";
-        } else {
-          moveCursor(140, 396, false);
-          plc.textContent = "✅ Order #RS-4821 Sent!";
+          upiInf.style.display = "block"; plc.textContent = "✅ Place 1-Click Direct Order";
+          aimAt("vc-upi", true, "0% Fee UPI!");
+          elAction.textContent = "Clicked Direct UPI QR — 0% commission direct to bank!";
+          elSubTxt.textContent = "3/6 • Selected Direct UPI QR";
+        });
+        else if (ms < 4500) runCue("2c", function() {
+          upiInf.style.display = "block"; plc.textContent = "🚀 Sending Order to Admin...";
+          aimAt("vc-place", true, "Order Sent!");
+          elAction.textContent = "Clicked 'Place 1-Click Direct Order'!";
+          elSubTxt.textContent = "3/6 • Clicked Place Direct Order!";
+        });
+        else runCue("2d", function() {
+          clearPress(); plc.textContent = "✅ Order #RS-4821 Confirmed!";
           elAction.textContent = "Order arrived straight in Owner Admin Panel!";
-          elSubTxt.textContent = "3/6 • Order #RS-4821 Sent Directly!";
-        }
+          elSubTxt.textContent = "3/6 • Sent Directly to Owner Admin!";
+        });
       } else if (sc === 3) {
         var pill = document.getElementById("va-st-pill"), abtn = document.getElementById("va-acc-btn"), card = document.getElementById("va-ord-card");
-        if (localMs < 2000) {
-          moveCursor(140, 232, false);
+        var cn = document.getElementById("va-c-new"), ca = document.getElementById("va-c-acc");
+        if (ms < 2200) runCue("3a", function() {
           pill.textContent = "PENDING"; pill.style.background = "rgba(245,158,11,0.24)"; pill.style.color = "#fcd34d"; pill.style.borderColor = "#f59e0b";
-          card.style.borderColor = "#f59e0b";
-          abtn.textContent = "✅ Accept Order";
-          abtn.style.background = "linear-gradient(135deg,#25d366,#128c7e)";
-          elAction.textContent = "🔔 Owner Admin rings 3 times! Owner moves to Accept...";
+          card.style.borderColor = "#f59e0b"; cn.textContent = "1"; ca.textContent = "0";
+          abtn.textContent = "✅ Accept Order"; abtn.style.background = "linear-gradient(135deg,#25d366,#128c7e)";
+          aimAt("va-acc-btn", false);
+          elAction.textContent = "🔔 Owner Admin rings 3 times! Moving to Accept Order...";
           elSubTxt.textContent = "4/6 • 🔔 Loud 3x Ring in Owner Admin!";
-        } else if (localMs < 2800) {
-          moveCursor(140, 232, true);
-          abtn.textContent = "⏳ Accepting Order...";
-          elAction.textContent = "Owner taps '✅ Accept Order' in 1 click!";
-          elSubTxt.textContent = "4/6 • Owner taps Accept Order...";
-        } else {
-          moveCursor(140, 232, false);
+        });
+        else if (ms < 3800) runCue("3b", function() {
           pill.textContent = "ACCEPTED"; pill.style.background = "rgba(37,211,102,0.24)"; pill.style.color = "#86efac"; pill.style.borderColor = "#25d366";
-          card.style.borderColor = "#25d366";
-          abtn.textContent = "🎉 Order Delivered";
-          abtn.style.background = "linear-gradient(135deg,#fef08a,#f59e0b)";
-          elAction.textContent = "Accepted! Total Bill ₹305 popup sent live to Customer!";
+          card.style.borderColor = "#25d366"; cn.textContent = "0"; ca.textContent = "1";
+          abtn.textContent = "🎉 Order Delivered"; abtn.style.background = "linear-gradient(135deg,#fef08a,#f59e0b)";
+          aimAt("va-acc-btn", true, "✅ Accepted!");
+          elAction.textContent = "Owner clicked Accept Order in 1 tap!";
+          elSubTxt.textContent = "4/6 • Clicked Accept Order!";
+        });
+        else runCue("3c", function() {
+          clearPress();
+          elAction.textContent = "Instant Total Bill ₹305 popup pushed to Customer!";
           elSubTxt.textContent = "4/6 • Accepted! Bill ₹305 sent to Customer";
-        }
+        });
       } else if (sc === 4) {
         var head = document.getElementById("vb-head"), sub = document.getElementById("vb-sub"), clr = document.getElementById("vb-clear-msg");
-        if (localMs < 2350) {
-          moveCursor(140, 294, false);
+        if (ms < 2600) runCue("4a", function() {
           head.textContent = "✅ Order Accepted!";
           sub.textContent = "Store confirmed — your delivery is on the way.";
           clr.textContent = "Customer sees Accepted popup + Total Bill ₹305";
-          elAction.textContent = "Customer receives instant Accepted + Total Bill ₹305!";
+          aimAt("vb-del-btn", false);
+          elAction.textContent = "Customer gets instant Accepted + Total Bill ₹305 popup!";
           elSubTxt.textContent = "5/6 • Customer gets Accepted + ₹305 Bill";
-        } else if (localMs < 3200) {
-          moveCursor(140, 294, true);
-          clr.textContent = "Marking Order as Delivered...";
-          elAction.textContent = "Admin taps '🎉 Order Delivered' after delivery...";
-          elSubTxt.textContent = "5/6 • Admin taps Order Delivered...";
-        } else {
-          moveCursor(140, 294, false);
+        });
+        else if (ms < 4100) runCue("4b", function() {
           head.textContent = "🎉 Order Delivered!";
           sub.textContent = "Active tracker auto-cleared — ready for next order.";
           clr.textContent = "✅ Customer screen cleaned automatically!";
-          elAction.textContent = "Order Delivered! Customer screen auto-cleared cleanly.";
-          elSubTxt.textContent = "5/6 • Delivered & Auto-Cleared!";
-        }
+          aimAt("vb-del-btn", true, "🎉 Delivered!");
+          elAction.textContent = "Admin clicked Order Delivered → Customer screen auto-cleared!";
+          elSubTxt.textContent = "5/6 • Clicked Delivered → Auto-Cleared!";
+        });
+        else runCue("4c", function() {
+          clearPress();
+          elAction.textContent = "Clean slate! Customer is ready to order again.";
+          elSubTxt.textContent = "5/6 • Complete! Zero manual cleanup";
+        });
       } else if (sc === 5) {
         var pr = document.getElementById("ve-price"), stk = document.getElementById("ve-stock"), syn = document.getElementById("ve-sync"), vh = document.getElementById("ve-head");
-        if (localMs < 1500) {
-          moveCursor(156, 98, localMs > 750);
-          pr.textContent = localMs > 950 ? "₹135" : "₹120";
-          pr.style.background = localMs > 950 ? "rgba(245,158,11,0.28)" : "#0a0607";
+        if (ms < 1200) runCue("5a", function() {
+          pr.textContent = "₹120"; pr.style.background = "#0a0607";
           stk.textContent = "In Stock"; stk.style.background = "rgba(37,211,102,0.18)"; stk.style.color = "#86efac";
-          vh.classList.remove("em");
-          syn.textContent = "⚡ Edit Prices & Stock Anytime from Phone";
-          elAction.textContent = "Owner edits Biryani price ₹120 → ₹135 on phone...";
-          elSubTxt.textContent = "6/6 • Price edited ₹120 → ₹135 live!";
-        } else if (localMs < 3100) {
-          moveCursor(232, 150, localMs > 1950 && localMs < 2500);
-          pr.textContent = "₹135";
-          stk.textContent = localMs > 2150 ? "Sold Out" : "In Stock";
-          stk.style.background = localMs > 2150 ? "rgba(239,68,68,0.24)" : "rgba(37,211,102,0.18)";
-          stk.style.color = localMs > 2150 ? "#fca5a5" : "#86efac";
-          vh.classList.remove("em");
-          syn.textContent = "⚡ Synced Live to Customer App in 1 Sec!";
-          elAction.textContent = "Owner toggles Cold Coffee → Sold Out in 1 tap!";
+          vh.classList.remove("em"); syn.textContent = "⚡ Edit Prices & Stock Anytime from Phone";
+          aimAt("ve-price", false);
+          elAction.textContent = "Owner opens Phone Editor to update Biryani price...";
+          elSubTxt.textContent = "6/6 • Editing Biryani price on phone...";
+        });
+        else if (ms < 2700) runCue("5b", function() {
+          pr.textContent = "₹135"; pr.style.background = "rgba(245,158,11,0.32)";
+          aimAt("ve-price", true, "₹120 → ₹135");
+          elAction.textContent = "Clicked Price → Updated ₹120 to ₹135 live!";
+          elSubTxt.textContent = "6/6 • Price updated ₹120 → ₹135!";
+        });
+        else if (ms < 4300) runCue("5c", function() {
+          stk.textContent = "Sold Out"; stk.style.background = "rgba(239,68,68,0.28)"; stk.style.color = "#fca5a5";
+          aimAt("ve-stock", true, "Sold Out!");
+          elAction.textContent = "Clicked Stock Toggle → Cold Coffee marked Sold Out!";
           elSubTxt.textContent = "6/6 • Toggled Sold Out in 1 tap!";
-        } else {
-          moveCursor(208, 200, localMs > 3400 && localMs < 3950);
-          pr.textContent = "₹135";
-          stk.textContent = "Sold Out"; stk.style.background = "rgba(239,68,68,0.24)"; stk.style.color = "#fca5a5";
-          if (localMs > 3600) vh.classList.add("em");
-          syn.textContent = "✅ Theme + Prices Live in Customer App!";
-          elAction.textContent = "Owner switches store theme live — zero developer needed!";
+        });
+        else runCue("5d", function() {
+          vh.classList.add("em"); syn.textContent = "✅ Theme + Prices Live in Customer App!";
+          aimAt("ve-th-em", true, "Emerald Theme!");
+          elAction.textContent = "Clicked Emerald Green → Live Store Theme changed instantly!";
           elSubTxt.textContent = "6/6 • Theme + Prices synced live!";
-        }
+        });
       }
     }
 
     function jumpScene(idx) {
       vidMs = idx * SCENE_MS;
-      lastSubKey = "";
+      lastCue = "";
       applySceneUI(idx);
-      updateSceneMicroStep(idx, 0);
+      updateSceneCues(idx, 0);
       renderTimeline();
     }
     function stepPrev() { jumpScene((activeScene + 5) % 6); }
     function stepNext() { jumpScene((activeScene + 1) % 6); }
-
     function toggleVideoPlay() {
       vidPlaying = !vidPlaying;
       document.getElementById("vid-play-btn").textContent = vidPlaying ? "⏸ Pause" : "▶ Play";
@@ -877,22 +1049,22 @@
     }
     function toggleSpeed() {
       vidSpeed = vidSpeed === 1 ? 1.5 : 1;
-      document.getElementById("spd-btn").textContent = "⚡ " + vidSpeed + "x Speed";
+      document.getElementById("spd-btn").textContent = "⚡ " + vidSpeed + "x";
     }
     function seekVideo(e) {
       var rect = document.getElementById("vid-track").getBoundingClientRect();
       var ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
       vidMs = ratio * VID_TOTAL;
       var sc = Math.min(5, Math.floor(vidMs / SCENE_MS));
-      lastSubKey = "";
+      lastCue = "";
       applySceneUI(sc);
-      updateSceneMicroStep(sc, vidMs % SCENE_MS);
+      updateSceneCues(sc, vidMs % SCENE_MS);
       renderTimeline();
     }
     function renderTimeline() {
       elFill.style.width = ((vidMs / VID_TOTAL) * 100).toFixed(2) + "%";
       var s = Math.floor(vidMs / 1000);
-      elTime.textContent = "0:" + (s < 10 ? ("0" + s) : s) + " / 0:30";
+      elTime.textContent = "0:" + (s < 10 ? ("0" + s) : s) + " / 0:36";
       var cur = Math.min(5, Math.floor(vidMs / SCENE_MS));
       var localPct = ((vidMs % SCENE_MS) / SCENE_MS) * 100;
       for (var i = 0; i < 6; i++) {
@@ -911,14 +1083,14 @@
         if (vidMs >= VID_TOTAL) vidMs = 0;
         var sc = Math.min(5, Math.floor(vidMs / SCENE_MS));
         applySceneUI(sc);
-        updateSceneMicroStep(sc, vidMs % SCENE_MS);
+        updateSceneCues(sc, vidMs % SCENE_MS);
         renderTimeline();
       }
       requestAnimationFrame(videoLoop);
     }
 
     applySceneUI(0);
-    updateSceneMicroStep(0, 0);
+    setTimeout(function() { updateSceneCues(0, 0); }, 100);
     requestAnimationFrame(videoLoop);
   </script>
 </body>

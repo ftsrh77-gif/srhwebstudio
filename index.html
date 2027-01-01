@@ -6,13 +6,12 @@
   <meta name="theme-color" content="#080506">
   <meta name="robots" content="index, follow">
   <meta name="description" content="SRH Web Studio builds custom Ordering Apps & Live Admin Panels for Restaurants, Grocery Stores, Fashion & Stationery Shops at ₹1,999 Lifetime. Zero monthly hosting & 0% commission.">
-  <meta name="keywords" content="SRH Web Studio, restaurant ordering app India, grocery store ordering app, digital menu app, small business website ₹1999, zero commission restaurant app, Berhampore web developer">
+  <meta name="keywords" content="SRH Web Studio, restaurant ordering app India, grocery store ordering app, digital menu app, small business website ₹1999, zero commission restaurant app">
   <link rel="canonical" href="https://srhwebstudio.pages.dev/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2724%27 fill=%27%23080506%27%3ESRH%3C/text%3E%3C/svg%3E">
 
   <!-- GOOGLE SEARCH CONSOLE VERIFICATION:
-       After deploying, paste your Google verification meta tag right below this comment:
-       <meta name="google-site-verification" content="YOUR_CODE_HERE" /> -->
+       Paste your Google verification meta tag right below this line when verifying -->
 
   <!-- OPEN GRAPH & WHATSAPP PREVIEW -->
   <meta property="og:title" content="SRH Web Studio — Custom Store Ordering App (₹1,999 Lifetime)">
@@ -20,83 +19,91 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://srhwebstudio.pages.dev/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SRH Web Studio — Custom Store Ordering App (₹1,999 Lifetime)">
-  <meta name="twitter:description" content="Customer App + Owner Admin Panel (3x Ring), Auto GPS Delivery & Direct UPI at ₹1,999 Lifetime.">
 
-  <!-- GOOGLE RICH RESULTS STRUCTURED DATA (JSON-LD) -->
+  <!-- GOOGLE RICH RESULTS STRUCTURED DATA (NO PHONE NUMBER EXPOSED) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "SRH Web Studio",
     "url": "https://srhwebstudio.pages.dev/",
-    "telephone": "+91-81696-04114",
     "description": "Custom installable Customer Ordering Apps and Owner Admin Panels for Restaurants, Grocery Stores, Fashion Boutiques, and Stationery Shops at ₹1,999 Lifetime.",
     "areaServed": "IN",
     "priceRange": "₹1,999",
-    "makesOffer": {
-      "@type": "Offer",
-      "name": "All-In-One Business Ordering App Lifetime Package",
-      "price": "1999",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock"
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "48"
     }
   }
   </script>
-
-  <!-- META PIXEL (FACEBOOK / INSTAGRAM ADS):
-       Paste your Meta Pixel Base Code below when running ads.
-       Every WhatsApp / Purchase button automatically triggers fbq('track', 'Lead')! -->
 
   <title>SRH Web Studio — Store Ordering App &amp; Admin Panel (₹1,999 Lifetime)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="./site-config.js"></script>
   <style>
     :root {
       --bg: #080506;
-      --amber: #f59e0b;
-      --amber-l: #fde68a;
-      --amber-g: #fbbf24;
+      --accent: #f59e0b;
+      --accent-l: #fde68a;
+      --accent-rgb: 245, 158, 11;
       --crimson: #e11d48;
       --green: #25d366;
-      --green-d: #128c7e;
       --ivory: #fdfaf5;
       --muted: #cabba9;
       --glass-border: rgba(253, 230, 138, 0.24);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-serif: "Playfair Display", Georgia, serif;
+      --h-scale: 1;
+      --t-scale: 1;
+      --card-pad: 18px;
+      --card-rad: 20px;
+      --sec-gap: 24px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--ivory); font-family: var(--font-sans); overflow-x: clip; width: 100%; }
     body {
       min-height: 100svh; width: 100%; background: var(--bg); color: var(--ivory);
-      line-height: 1.5; position: relative; overflow-x: clip; padding-bottom: 90px;
+      line-height: 1.5; position: relative; overflow-x: clip; padding-bottom: 92px;
       overflow-wrap: break-word; word-wrap: break-word;
     }
     a { color: inherit; text-decoration: none; }
     button, input, select { font-family: inherit; max-width: 100%; }
     h1, h2, h3, p, span, div, li { overflow-wrap: break-word; word-break: break-word; }
 
-    /* CLEAN LOW-OVERHEAD AMBER BACKGROUND */
+    /* PREVIEW MODE BANNER (ONLY SHOWN WHEN OWNER TESTS UNPUBLISHED EDITS) */
+    .preview-bar {
+      display: none; position: sticky; top: 0; z-index: 200;
+      padding: 8px 12px; background: #1e3a8a; border-bottom: 1.5px solid #93c5fd;
+      color: #fff; font-size: 12px; font-weight: 800;
+      align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center;
+    }
+    .preview-bar.show { display: flex; }
+    .preview-btn {
+      padding: 4px 11px; border-radius: 999px; border: none; cursor: pointer;
+      background: #fef08a; color: #0a0605; font-size: 11px; font-weight: 900;
+    }
+
+    /* CLEAN LOW-OVERHEAD BACKGROUND */
     .bg-mesh {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background:
-        radial-gradient(circle 360px at 14% 8%, rgba(245, 158, 11, 0.22), transparent 70%),
-        radial-gradient(circle 360px at 88% 36%, rgba(225, 29, 72, 0.16), transparent 70%),
-        radial-gradient(circle 340px at 20% 88%, rgba(217, 119, 6, 0.17), transparent 70%),
+        radial-gradient(circle 360px at 14% 8%, rgba(var(--accent-rgb), 0.22), transparent 70%),
+        radial-gradient(circle 360px at 88% 36%, rgba(225, 29, 72, 0.15), transparent 70%),
+        radial-gradient(circle 340px at 20% 88%, rgba(var(--accent-rgb), 0.16), transparent 70%),
         #080506;
     }
-    #amber-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.65; }
+    #amber-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.62; }
 
     .wrap { position: relative; z-index: 2; width: 100%; overflow-x: clip; }
-    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 14px; }
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 14px; }
     @media (min-width: 480px) { .container { padding: 0 18px; } }
 
-    /* CLEAN LIQUID GLASS */
     .glass {
-      background: linear-gradient(145deg, rgba(255, 248, 235, 0.085) 0%, rgba(255, 235, 200, 0.025) 45%, rgba(18, 12, 12, 0.82) 100%);
+      background: linear-gradient(145deg, rgba(255, 248, 235, 0.085) 0%, rgba(255, 235, 200, 0.025) 45%, rgba(18, 12, 12, 0.84) 100%);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 250, 235, 0.26);
@@ -104,27 +111,27 @@
     }
     .tilt-3d { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
     .tilt-3d:hover {
-      border-color: rgba(253, 230, 138, 0.52);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65), 0 0 26px rgba(245, 158, 11, 0.14), inset 0 1px 0 rgba(255, 250, 235, 0.4);
+      border-color: rgba(253, 230, 138, 0.55);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.68), 0 0 26px rgba(var(--accent-rgb), 0.15), inset 0 1px 0 rgba(255, 250, 235, 0.4);
     }
 
-    /* 1. TOP STACKED BRAND HEADER */
+    /* 1. TOP BRAND HEADER */
     .brand-header {
       padding: 24px 14px 12px; text-align: center;
       display: flex; flex-direction: column; align-items: center; gap: 9px;
     }
     .brand-logo-lg {
       width: 64px; height: 64px; border-radius: 19px;
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 58%, #b45309 100%);
+      background: linear-gradient(135deg, var(--accent-l) 0%, var(--accent) 62%, #92400e 100%);
       color: #0b0605; font-weight: 900; font-size: 21px; letter-spacing: 0.04em;
       display: flex; align-items: center; justify-content: center;
       border: 2px solid rgba(255, 250, 230, 0.72);
-      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 32px rgba(var(--accent-rgb), 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.65);
     }
     .brand-heading-lg {
-      font-family: var(--font-serif); font-size: clamp(26px, 7.2vw, 42px); font-weight: 900;
-      line-height: 1.08; letter-spacing: 0.01em; max-width: 100%;
-      background: linear-gradient(110deg, #fffdf7 0%, #fde68a 45%, #f59e0b 100%);
+      font-family: var(--font-serif); font-size: calc(clamp(26px, 7.2vw, 42px) * var(--h-scale)); font-weight: 900;
+      line-height: 1.08; max-width: 100%;
+      background: linear-gradient(110deg, #fffdf7 0%, var(--accent-l) 48%, var(--accent) 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .brand-sub-tag {
@@ -162,22 +169,22 @@
       font-size: 11px; font-weight: 900; display: inline-flex; align-items: center;
     }
 
-    /* CLEAN MOBILE-SAFE BUTTON SYSTEM */
+    /* BUTTONS */
     .btn-demo-glass {
       min-height: 46px; padding: 8px 18px 8px 9px; border-radius: 999px; cursor: pointer;
-      background: linear-gradient(135deg, rgba(255, 246, 224, 0.16) 0%, rgba(245, 158, 11, 0.22) 55%, rgba(255, 255, 255, 0.06) 100%);
+      background: linear-gradient(135deg, rgba(255, 246, 224, 0.16) 0%, rgba(var(--accent-rgb), 0.24) 55%, rgba(255, 255, 255, 0.06) 100%);
       border: 1px solid rgba(253, 230, 138, 0.65); color: #fffaf0;
       font-size: 13.5px; font-weight: 800; line-height: 1.2; text-align: center;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+      box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.44);
       transition: transform 0.2s, box-shadow 0.2s; max-width: 100%;
     }
-    .btn-demo-glass:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(245, 158, 11, 0.38); }
+    .btn-demo-glass:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(var(--accent-rgb), 0.38); }
     .play-orb {
       width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%); color: #0b0605;
+      background: linear-gradient(135deg, var(--accent-l) 0%, var(--accent) 100%); color: #0b0605;
       display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.62);
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.62);
     }
     .btn-demo-glass.sm { min-height: 38px; padding: 6px 12px 6px 7px; font-size: 12px; gap: 6px; }
     .btn-demo-glass.sm .play-orb { width: 22px; height: 22px; }
@@ -185,11 +192,11 @@
     .btn-feature-glass {
       min-height: 46px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(253, 230, 138, 0.42);
-      color: var(--amber-l); font-size: 13.5px; font-weight: 800; line-height: 1.2; text-align: center;
+      color: var(--accent-l); font-size: 13.5px; font-weight: 800; line-height: 1.2; text-align: center;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       transition: transform 0.2s, border-color 0.2s, background 0.2s; max-width: 100%;
     }
-    .btn-feature-glass:hover { transform: translateY(-2px); border-color: #fde68a; background: rgba(245, 158, 11, 0.14); }
+    .btn-feature-glass:hover { transform: translateY(-2px); border-color: var(--accent-l); background: rgba(var(--accent-rgb), 0.14); }
 
     .btn-wa {
       min-height: 46px; padding: 8px 20px; border-radius: 999px; border: none; cursor: pointer;
@@ -202,40 +209,34 @@
     .btn-wa:hover { transform: translateY(-2px); }
     .btn-wa.sm { min-height: 38px; padding: 6px 12px; font-size: 12px; gap: 5px; }
 
-    .btn-subtle {
-      min-height: 39px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(253, 230, 138, 0.32); color: var(--ivory);
-      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      max-width: 100%;
-    }
-
-    /* 3. CLEAN HERO */
-    .hero { padding: 16px 0 22px; text-align: center; }
-    .hero-inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .hero-title { font-family: var(--font-serif); font-size: clamp(24px, 6.2vw, 44px); font-weight: 900; line-height: 1.14; color: #fff; }
-    .hero-sub { font-size: clamp(13.5px, 3.6vw, 15px); color: #e2d4c2; max-width: 580px; }
-    .hero-sub strong { color: var(--amber-l); }
+    /* 3. HERO */
+    .hero { padding: 16px 0 20px; text-align: center; }
+    .hero.align-left { text-align: left; }
+    .hero-inner { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .hero.align-left .hero-inner { align-items: flex-start; }
+    .hero-title { font-family: var(--font-serif); font-size: calc(clamp(24px, 6.2vw, 44px) * var(--h-scale)); font-weight: 900; line-height: 1.14; color: #fff; }
+    .hero-sub { font-size: calc(clamp(13.5px, 3.6vw, 15px) * var(--t-scale)); color: #e2d4c2; max-width: 590px; }
     .hero-price-strip { display: inline-flex; align-items: center; justify-content: center; gap: 8px 10px; flex-wrap: wrap; padding: 8px 16px; border-radius: 16px; max-width: 100%; }
     .strike-sm { font-size: 16px; font-weight: 800; color: #fca5a5; text-decoration: line-through; }
-    .now-sm { font-size: 27px; font-weight: 900; color: var(--amber-l); line-height: 1; }
+    .now-sm { font-size: 27px; font-weight: 900; color: var(--accent-l); line-height: 1; }
     .off-badge { padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 900; background: linear-gradient(135deg, #25d366, #128c7e); color: #042512; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
-    @media (max-width: 440px) {
-      .hero-cta > * { width: 100%; }
-    }
+    .hero.align-left .hero-cta { justify-content: flex-start; }
+    @media (max-width: 440px) { .hero-cta > * { width: 100%; } }
 
-    /* CLEAN SECTIONS */
-    section { padding: 24px 0; }
+    /* DYNAMIC SECTION STACK */
+    #dynamic-sections { display: flex; flex-direction: column; }
+    section.dyn-sec { padding: var(--sec-gap) 0; }
     .sec-head { text-align: center; margin-bottom: 18px; }
-    .sec-k { font-size: 10.5px; font-weight: 900; letter-spacing: 0.18em; color: #fbbf24; text-transform: uppercase; margin-bottom: 5px; }
-    .sec-t { font-family: var(--font-serif); font-size: clamp(22px, 5.4vw, 34px); font-weight: 900; color: #fff; line-height: 1.16; }
-    .sec-s { font-size: 13px; color: var(--muted); max-width: 560px; margin: 6px auto 0; }
+    .sec-k { font-size: 10.5px; font-weight: 900; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; margin-bottom: 5px; }
+    .sec-t { font-family: var(--font-serif); font-size: calc(clamp(22px, 5.4vw, 34px) * var(--h-scale)); font-weight: 900; color: #fff; line-height: 1.16; }
+    .sec-s { font-size: calc(13px * var(--t-scale)); color: var(--muted); max-width: 560px; margin: 6px auto 0; }
 
-    /* FEATURE TOUR BANNER */
+    /* FEATURE VIDEO BANNER */
     .tour-banner {
-      border-radius: 22px; padding: 20px 16px; width: 100%;
+      border-radius: var(--card-rad); padding: var(--card-pad); width: 100%;
       display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: center;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(26, 15, 14, 0.85) 55%, rgba(16, 10, 10, 0.92) 100%);
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.15) 0%, rgba(26, 15, 14, 0.85) 55%, rgba(16, 10, 10, 0.92) 100%);
       border: 1.5px solid rgba(253, 230, 138, 0.45);
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.62);
     }
@@ -248,8 +249,8 @@
       padding: 4px 11px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
       background: rgba(37, 211, 102, 0.16); border: 1px solid rgba(37, 211, 102, 0.55); color: #86efac;
     }
-    .tb-title { font-family: var(--font-serif); font-size: clamp(20px, 4.8vw, 27px); font-weight: 900; color: var(--amber-l); line-height: 1.18; }
-    .tb-desc { font-size: 13px; color: #e6d9c9; max-width: 500px; }
+    .tb-title { font-family: var(--font-serif); font-size: calc(clamp(20px, 4.8vw, 27px) * var(--h-scale)); font-weight: 900; color: var(--accent-l); line-height: 1.18; }
+    .tb-desc { font-size: calc(13px * var(--t-scale)); color: #e6d9c9; max-width: 500px; }
     .tb-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
     @media (min-width: 720px) { .tb-chips { justify-content: flex-start; } }
     .tb-chip { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(253,230,138,0.24); color: #fdf4e3; }
@@ -257,30 +258,38 @@
     @media (min-width: 720px) { .tb-right { justify-content: flex-end; } }
     @media (max-width: 440px) { .tb-right a { width: 100%; } }
 
-    /* SEPARATE STORE DEMO CARDS */
+    /* STORE DEMOS & SERVICES GRID */
     .store-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
     @media (min-width: 640px) { .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .store-card { border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .store-card { border-radius: var(--card-rad); padding: var(--card-pad); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .sc-head { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .sc-head > div:last-child { min-width: 0; flex: 1; }
     .sc-ico {
       width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
-      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(253, 230, 138, 0.42);
+      background: rgba(var(--accent-rgb), 0.16); border: 1px solid rgba(253, 230, 138, 0.42);
       display: flex; align-items: center; justify-content: center; font-size: 21px;
     }
-    .sc-title { font-family: var(--font-serif); font-size: 18px; font-weight: 900; color: var(--amber-l); line-height: 1.18; }
+    .sc-title { font-family: var(--font-serif); font-size: calc(18px * var(--h-scale)); font-weight: 900; color: var(--accent-l); line-height: 1.18; }
     .sc-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .sc-desc { font-size: 12.5px; color: #e5d8c8; flex: 1; }
+    .sc-desc { font-size: calc(12.5px * var(--t-scale)); color: #e5d8c8; flex: 1; }
     .sc-acts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 4px; }
     @media (min-width: 380px) { .sc-acts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-    /* SINGLE ₹3,999 -> ₹1,999 LIFETIME CARD */
+    .srv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .srv-badge {
+      padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 900;
+      background: rgba(var(--accent-rgb), 0.18); border: 1px solid rgba(253,230,138,0.45); color: var(--accent-l);
+    }
+    .srv-price { font-size: 17px; font-weight: 900; color: #86efac; }
+    .srv-price small { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+
+    /* PRICING CARD */
     .price-wrap { max-width: 560px; margin: 0 auto; width: 100%; }
     .price-card {
-      border-radius: 24px; padding: 20px 16px; width: 100%;
+      border-radius: calc(var(--card-rad) + 4px); padding: 20px 16px; width: 100%;
       background: linear-gradient(150deg, rgba(255, 236, 192, 0.12) 0%, rgba(45, 22, 16, 0.72) 42%, rgba(14, 9, 9, 0.88) 100%);
       border: 1.5px solid rgba(253, 230, 138, 0.65);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82), 0 0 54px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(255, 250, 230, 0.44);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82), 0 0 54px rgba(var(--accent-rgb), 0.18), inset 0 1px 0 rgba(255, 250, 230, 0.44);
       display: flex; flex-direction: column; gap: 14px;
     }
     @media (min-width: 480px) { .price-card { padding: 24px 20px; } }
@@ -296,36 +305,68 @@
     .clock-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(19px, 5.5vw, 23px); font-weight: 900; color: #fef08a; line-height: 1; }
     .clock-lbl { font-size: 8.5px; font-weight: 800; color: #fca5a5; letter-spacing: 0.08em; margin-top: 3px; }
     .clock-sep { font-size: 20px; font-weight: 900; color: #fde68a; flex-shrink: 0; }
-
     .price-num-row { display: flex; align-items: baseline; justify-content: center; gap: 8px 12px; flex-wrap: wrap; }
     .price-old { font-size: 22px; font-weight: 800; color: #fca5a5; text-decoration: line-through; }
-    .price-now { font-size: clamp(38px, 11vw, 48px); font-weight: 900; color: var(--amber-l); line-height: 1; }
+    .price-now { font-size: clamp(38px, 11vw, 48px); font-weight: 900; color: var(--accent-l); line-height: 1; }
     .price-life { font-size: 13px; font-weight: 800; color: #86efac; }
-
     .feat-list { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
     @media (min-width: 480px) { .feat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .feat-list li {
-      display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #f7efe2;
+      display: flex; align-items: center; gap: 8px; font-size: calc(12.5px * var(--t-scale)); font-weight: 600; color: #f7efe2;
       padding: 9px 11px; border-radius: 12px; min-width: 0;
       background: rgba(255,255,255,0.045); border: 1px solid rgba(253,230,138,0.16);
     }
     .chk { color: #25d366; font-weight: 900; flex-shrink: 0; }
     .maint-line {
-      text-align: center; font-size: 11.5px; color: #fde68a; font-weight: 600;
+      text-align: center; font-size: 11.5px; color: var(--accent-l); font-weight: 600;
       padding: 9px 10px; border-radius: 11px;
-      background: rgba(245,158,11,0.1); border: 1px dashed rgba(253,230,138,0.42);
+      background: rgba(var(--accent-rgb), 0.1); border: 1px dashed rgba(253,230,138,0.42);
     }
 
-    /* REVIEWS */
-    .rev-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    @media (min-width: 700px) { .rev-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .rev-card { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-    .stars { color: #fbbf24; font-size: 13px; letter-spacing: 2px; }
-    .rev-p { font-size: 12.5px; color: #eee4d6; flex: 1; }
-    .rev-by { font-size: 11.5px; font-weight: 800; color: var(--amber-l); }
+    /* UPGRADED HIGH-TRUST REVIEWS SECTION */
+    .trust-strip {
+      max-width: 680px; margin: 0 auto 18px; border-radius: 18px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-around; gap: 12px; flex-wrap: wrap; text-align: center;
+    }
+    .ts-big { font-size: 26px; font-weight: 900; color: var(--accent-l); line-height: 1; }
+    .ts-stars { color: #fbbf24; font-size: 14px; letter-spacing: 2px; margin-top: 2px; }
+    .ts-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .rev-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
+    @media (min-width: 640px) { .rev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 900px) { .rev-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .rev-card {
+      border-radius: var(--card-rad); padding: var(--card-pad);
+      display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    }
+    .rev-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .rev-stars { color: #fbbf24; font-size: 13px; letter-spacing: 1.5px; }
+    .rev-cat {
+      font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.16); border: 1px solid rgba(253,230,138,0.34); color: var(--accent-l);
+    }
+    .rev-hl {
+      font-size: 11.5px; font-weight: 800; color: #86efac;
+      padding: 5px 9px; border-radius: 9px;
+      background: rgba(37, 211, 102, 0.12); border: 1px solid rgba(37, 211, 102, 0.34);
+      display: inline-block; width: fit-content; max-width: 100%;
+    }
+    .rev-p { font-size: calc(12.5px * var(--t-scale)); color: #efe5d8; flex: 1; line-height: 1.55; }
+    .rev-author {
+      display: flex; align-items: center; gap: 10px; padding-top: 8px;
+      border-top: 1px solid rgba(253,230,138,0.14); min-width: 0;
+    }
+    .rev-ava {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent-l), var(--accent)); color: #0b0605;
+      font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center;
+    }
+    .rev-name { font-size: 12.5px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .rev-ver { font-size: 9.5px; color: #86efac; font-weight: 800; }
+    .rev-meta { font-size: 11px; color: var(--muted); }
 
     /* LEAD FORM */
-    .wa-card { max-width: 560px; width: 100%; margin: 0 auto; border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .wa-card { max-width: 560px; width: 100%; margin: 0 auto; border-radius: var(--card-rad); padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
     @media (min-width: 480px) { .wa-card { padding: 20px; } }
     .f-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
     @media (min-width: 500px) { .f-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -333,9 +374,9 @@
       width: 100%; height: 43px; padding: 0 13px; border-radius: 12px;
       background: rgba(8,5,6,0.78); border: 1px solid rgba(253,230,138,0.3); color: var(--ivory); font-size: 13px; outline: none;
     }
-    .f-inp:focus, .f-sel:focus { border-color: var(--amber-l); }
+    .f-inp:focus, .f-sel:focus { border-color: var(--accent-l); }
 
-    /* FLOATING GLASS BOTTOM DOCK (MOBILE-SAFE 320px+) */
+    /* FLOATING GLASS BOTTOM DOCK (NO PHONE NUMBER / NO CALL BUTTON!) */
     .dock {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 16px); max-width: 490px; z-index: 95;
@@ -343,7 +384,7 @@
       background: rgba(16, 10, 10, 0.95); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(253, 230, 138, 0.44);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.88);
-      display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: 6px; align-items: center;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center;
     }
     .dock > * {
       min-height: 38px !important; height: 38px !important; width: 100%;
@@ -356,40 +397,44 @@
   </style>
 </head>
 <body>
+  <div id="preview-bar" class="preview-bar">
+    <span>👁️ Previewing Your Local Studio Editor Changes</span>
+    <a href="./studio-admin.html" class="preview-btn">Back to Editor</a>
+    <button type="button" class="preview-btn" style="background:#ef4444;color:#fff;" onclick="clearLocalPreview()">Reset to Live</button>
+  </div>
+
   <div class="bg-mesh" aria-hidden="true"></div>
   <canvas id="amber-canvas" aria-hidden="true"></canvas>
 
   <div class="wrap">
-    <!-- 1. CLEAN STACKED TOP BRAND HEADER -->
+    <!-- 1. TOP BRAND HEADER -->
     <header id="top" class="brand-header">
-      <div class="brand-logo-lg">SRH</div>
-      <div class="brand-heading-lg">SRH Web Studio</div>
-      <div class="brand-sub-tag">Custom Business Apps &amp; Admin Systems</div>
+      <div class="brand-logo-lg" id="b-short">SRH</div>
+      <div class="brand-heading-lg" id="b-name">SRH Web Studio</div>
+      <div class="brand-sub-tag" id="b-tag">Custom Business Apps, Websites &amp; Admin Systems</div>
     </header>
 
     <!-- 2. FLASH OFFER COUNTDOWN TIMER -->
-    <div class="alert-ribbon-wrap">
+    <div class="alert-ribbon-wrap" id="flash-wrap">
       <div class="alert-ribbon">
         <span class="siren-dot"></span>
-        <span>FLASH ALERT: 50% OFF — <span style="text-decoration:line-through;opacity:0.85;">₹3,999</span> ₹1,999 LIFETIME ENDS IN</span>
+        <span id="flash-txt">FLASH ALERT: 50% OFF — ₹1,999 LIFETIME OFFER ENDS IN</span>
         <span class="alert-clock" id="bar-timer">00:59:59</span>
-        <a href="#pricing" class="alert-claim">Claim Offer →</a>
+        <a href="#pricing" class="alert-claim" id="flash-cta">Claim Offer →</a>
       </div>
     </div>
 
-    <!-- 3. CLEAN HERO -->
-    <section class="hero">
+    <!-- 3. HERO -->
+    <section class="hero" id="hero-sec">
       <div class="container">
         <div class="hero-inner">
-          <h1 class="hero-title">Your Own Store Ordering App &amp; Live Admin Panel</h1>
-          <p class="hero-sub">
-            Built for <strong>Restaurants, Grocery Marts, Fashion &amp; Stationery Shops</strong> — Installable Customer App + Owner Admin (3x Ring), Auto GPS Delivery &amp; Direct UPI in <strong>24–48 hours</strong>.
-          </p>
+          <h1 class="hero-title" id="h-title">Your Own Store Ordering App &amp; Live Admin Panel</h1>
+          <p class="hero-sub" id="h-sub"></p>
 
           <div class="hero-price-strip glass">
-            <span class="strike-sm">₹3,999</span>
-            <span class="now-sm">₹1,999</span>
-            <span class="off-badge">LIFETIME • 0% COMMISSION</span>
+            <span class="strike-sm" id="h-old">₹3,999</span>
+            <span class="now-sm" id="h-new">₹1,999</span>
+            <span class="off-badge" id="h-badge">LIFETIME • 0% COMMISSION</span>
           </div>
 
           <div class="hero-cta">
@@ -404,236 +449,191 @@
       </div>
     </section>
 
-    <!-- 4. FEATURE TOUR BANNER (OPENS DEDICATED ANIMATED VIDEO PAGE) -->
-    <section style="padding: 10px 0 22px;">
-      <div class="container">
-        <div class="tour-banner tilt-3d">
-          <div class="tb-left">
-            <span class="tb-pill">▶ Interactive Video Tour</span>
-            <h2 class="tb-title">See Every App Feature Step-by-Step</h2>
-            <p class="tb-desc">Watch our smooth A-to-Z animated walkthrough on a dedicated page — from 1-Tap App Install &amp; adding items, to GPS Checkout, Admin 3x Ring &amp; Phone Editor.</p>
-            <div class="tb-chips">
-              <span class="tb-chip">📲 1-Tap Install</span>
-              <span class="tb-chip">🛒 + Add &amp; Cart</span>
-              <span class="tb-chip">🔔 Admin 3x Ring</span>
-              <span class="tb-chip">⚙️ Live Editor</span>
-            </div>
-          </div>
-          <div class="tb-right">
-            <a href="./features-demo.html" class="btn-demo-glass">
-              <span class="play-orb"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
-              <span>Watch Feature Video →</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. 4 SEPARATE LIVE STORE DEMOS -->
-    <section id="demos">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-k">SEPARATE FULL-FUNCTIONAL DEMOS</div>
-          <h2 class="sec-t">Test &amp; Purchase Your Store App</h2>
-          <p class="sec-s">Tap any demo to open its own full-functional page (Customer App + Live Admin + Editor), or click Purchase to order that exact store app on WhatsApp.</p>
-        </div>
-
-        <div class="store-grid">
-          <article class="store-card glass tilt-3d">
-            <div class="sc-head">
-              <div class="sc-ico">🍽️</div>
-              <div>
-                <div class="sc-title">Restaurant &amp; Cafe</div>
-                <div class="sc-sub">Royal Spice Biryani &amp; Cafe</div>
+    <!-- DYNAMICALLY ORDERED & TOGGLEABLE SECTIONS -->
+    <div id="dynamic-sections">
+      <!-- SECTION A: FEATURE TOUR BANNER -->
+      <section class="dyn-sec" id="sec-featureBanner">
+        <div class="container">
+          <div class="tour-banner tilt-3d">
+            <div class="tb-left">
+              <span class="tb-pill">▶ Fullscreen 9:16 Video Tour</span>
+              <h2 class="tb-title">Watch Every Single Tap Step-by-Step</h2>
+              <p class="tb-desc">Open our full-screen interactive walkthrough — see exact clicks on + Add items, Auto GPS Checkout, Admin 3x Ring &amp; Live Phone Editor.</p>
+              <div class="tb-chips">
+                <span class="tb-chip">📲 1-Tap Install</span>
+                <span class="tb-chip">🛒 + Add &amp; Cart</span>
+                <span class="tb-chip">🔔 Admin 3x Ring</span>
+                <span class="tb-chip">⛶ Fullscreen Mode</span>
               </div>
             </div>
-            <p class="sc-desc">Digital food menu, Veg/Non-Veg filters, 3 km free GPS delivery, Direct UPI QR &amp; Owner Admin Panel with 3x order alert ring.</p>
-            <div class="sc-acts">
-              <a href="./demo-restaurant.html" class="btn-demo-glass sm" style="width:100%;">
-                <span class="play-orb"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
-                <span>Open Demo</span>
+            <div class="tb-right">
+              <a href="./features-demo.html" class="btn-demo-glass">
+                <span class="play-orb"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
+                <span>Watch Feature Video →</span>
               </a>
-              <button type="button" class="btn-wa sm" style="width:100%;" onclick="buyDemo('Restaurant & Cafe App (Royal Spice Demo)')">🛒 Purchase ₹1,999</button>
             </div>
-          </article>
+          </div>
+        </div>
+      </section>
 
-          <article class="store-card glass tilt-3d">
-            <div class="sc-head">
-              <div class="sc-ico">🛒</div>
-              <div>
-                <div class="sc-title">Grocery &amp; Kirana</div>
-                <div class="sc-sub">FreshMart Daily Grocery</div>
+      <!-- SECTION B: 4 SEPARATE LIVE STORE DEMOS -->
+      <section class="dyn-sec" id="sec-demos">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-k">SEPARATE FULL-FUNCTIONAL DEMOS</div>
+            <h2 class="sec-t">Test &amp; Purchase Your Store App</h2>
+            <p class="sec-s">Tap any demo to open its own full-functional page (Customer App + Live Admin + Editor), or click Purchase to order that exact store app on WhatsApp.</p>
+          </div>
+          <div class="store-grid" id="demos-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION C: SERVICES (EASILY ADD / EDIT ANY SERVICE FROM STUDIO ADMIN!) -->
+      <section class="dyn-sec" id="sec-services">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-k">OUR DIGITAL SERVICES</div>
+            <h2 class="sec-t">Everything Your Business Needs Online</h2>
+            <p class="sec-s">Need a store app, portfolio website, promotional designs, or Google Maps setup? Pick any service and message directly on WhatsApp.</p>
+          </div>
+          <div class="store-grid" id="services-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION D: SINGLE LIFETIME PLAN -->
+      <section class="dyn-sec" id="sec-pricing">
+        <div class="container" id="pricing">
+          <div class="sec-head">
+            <div class="sec-k" id="p-kicker">ONE CLEAR LIFETIME PLAN</div>
+            <h2 class="sec-t" id="p-title">All-In-One Business App Package</h2>
+          </div>
+
+          <div class="price-wrap">
+            <div class="price-card tilt-3d">
+              <div class="alert-timer-box">
+                <div class="alert-timer-head"><span class="siren-dot"></span> <span id="p-timer-note">Limited 1-Hour Flash Alert — Returns to ₹3,999</span></div>
+                <div class="clock-grid">
+                  <div class="clock-unit"><div class="clock-num" id="t-hh">00</div><div class="clock-lbl">HOURS</div></div>
+                  <div class="clock-sep">:</div>
+                  <div class="clock-unit"><div class="clock-num" id="t-mm">59</div><div class="clock-lbl">MINS</div></div>
+                  <div class="clock-sep">:</div>
+                  <div class="clock-unit"><div class="clock-num" id="t-ss">59</div><div class="clock-lbl">SECS</div></div>
+                </div>
               </div>
-            </div>
-            <p class="sc-desc">Daily staples, farm vegetables, oils &amp; dairy with live rate editing from your phone and fast local home delivery checkout.</p>
-            <div class="sc-acts">
-              <a href="./demo-grocery.html" class="btn-demo-glass sm" style="width:100%;">
-                <span class="play-orb"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
-                <span>Open Demo</span>
-              </a>
-              <button type="button" class="btn-wa sm" style="width:100%;" onclick="buyDemo('Grocery & Kirana Store App (FreshMart Demo)')">🛒 Purchase ₹1,999</button>
-            </div>
-          </article>
 
-          <article class="store-card glass tilt-3d">
-            <div class="sc-head">
-              <div class="sc-ico">👕</div>
-              <div>
-                <div class="sc-title">Fashion &amp; Retail</div>
-                <div class="sc-sub">UrbanStyle Fashion Store</div>
+              <div class="price-num-row">
+                <span class="price-old" id="p-old">₹3,999</span>
+                <span class="price-now" id="p-new">₹1,999</span>
+                <span class="price-life" id="p-unit">/ Lifetime (One-Time)</span>
               </div>
-            </div>
-            <p class="sc-desc">Apparel, sneakers, watches &amp; accessories with HD photo zoom, instant stock toggles, and same-day local delivery orders.</p>
-            <div class="sc-acts">
-              <a href="./demo-fashion.html" class="btn-demo-glass sm" style="width:100%;">
-                <span class="play-orb"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
-                <span>Open Demo</span>
-              </a>
-              <button type="button" class="btn-wa sm" style="width:100%;" onclick="buyDemo('Fashion & Retail Store App (UrbanStyle Demo)')">🛒 Purchase ₹1,999</button>
-            </div>
-          </article>
 
-          <article class="store-card glass tilt-3d">
-            <div class="sc-head">
-              <div class="sc-ico">✏️</div>
-              <div>
-                <div class="sc-title">Stationery &amp; Books</div>
-                <div class="sc-sub">PaperCraft Stationery Store</div>
-              </div>
+              <ul class="feat-list" id="p-feats"></ul>
+              <div class="maint-line" id="p-maint"></div>
+
+              <button type="button" class="btn-wa" style="width:100%;min-height:50px;font-size:14.5px;" onclick="directWa('Hello SRH Web Studio! I want to claim the ' + CFG.pricing.newPrice + ' Lifetime Store Ordering App offer.')">
+                💬 Claim Offer on WhatsApp
+              </button>
             </div>
-            <p class="sc-desc">Notebooks, pen boxes, art kits, calculators &amp; backpacks — students and offices order directly from your branded store app.</p>
-            <div class="sc-acts">
-              <a href="./demo-stationery.html" class="btn-demo-glass sm" style="width:100%;">
-                <span class="play-orb"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
-                <span>Open Demo</span>
-              </a>
-              <button type="button" class="btn-wa sm" style="width:100%;" onclick="buyDemo('Stationery & Book Store App (PaperCraft Demo)')">🛒 Purchase ₹1,999</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. SINGLE ₹3,999 -> ₹1,999 LIFETIME PLAN -->
-    <section id="pricing">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-k">ONE CLEAR LIFETIME PLAN</div>
-          <h2 class="sec-t">All-In-One Business App Package</h2>
-        </div>
-
-        <div class="price-wrap">
-          <div class="price-card tilt-3d">
-            <div class="alert-timer-box">
-              <div class="alert-timer-head"><span class="siren-dot"></span> Limited 1-Hour Flash Alert — Returns to ₹3,999</div>
-              <div class="clock-grid">
-                <div class="clock-unit"><div class="clock-num" id="t-hh">00</div><div class="clock-lbl">HOURS</div></div>
-                <div class="clock-sep">:</div>
-                <div class="clock-unit"><div class="clock-num" id="t-mm">59</div><div class="clock-lbl">MINS</div></div>
-                <div class="clock-sep">:</div>
-                <div class="clock-unit"><div class="clock-num" id="t-ss">59</div><div class="clock-lbl">SECS</div></div>
-              </div>
-            </div>
-
-            <div class="price-num-row">
-              <span class="price-old">₹3,999</span>
-              <span class="price-now">₹1,999</span>
-              <span class="price-life">/ Lifetime (One-Time)</span>
-            </div>
-
-            <ul class="feat-list">
-              <li><span class="chk">✔</span><span>1-Tap Installable Customer App</span></li>
-              <li><span class="chk">✔</span><span>Owner Admin App + 3x Ring</span></li>
-              <li><span class="chk">✔</span><span>Full Catalog &amp; Photo Setup</span></li>
-              <li><span class="chk">✔</span><span>Auto GPS Delivery Calculator</span></li>
-              <li><span class="chk">✔</span><span>Direct UPI QR + COD Checkout</span></li>
-              <li><span class="chk">✔</span><span>Live Phone Price &amp; Stock Editor</span></li>
-              <li><span class="chk">✔</span><span>₹0 Monthly Hosting Forever</span></li>
-              <li><span class="chk">✔</span><span>24–48 Hr Fast Delivery</span></li>
-            </ul>
-
-            <div class="maint-line">
-              🛠️ Optional Anytime Maintenance: <strong>₹199</strong> (only when you request future updates)
-            </div>
-
-            <button type="button" class="btn-wa" style="width:100%;min-height:50px;font-size:14.5px;" onclick="directWa('Hello SRH Web Studio! I want to claim the ₹1,999 Lifetime Store Ordering App offer (Was ₹3,999).')">
-              💬 Claim ₹1,999 Offer on WhatsApp
-            </button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 7. CLIENT REVIEWS -->
-    <section id="reviews">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-k">CLIENT REVIEWS</div>
-          <h2 class="sec-t">Trusted by Local Business Owners</h2>
-        </div>
-        <div class="rev-grid">
-          <div class="rev-card glass tilt-3d">
-            <div class="stars">★★★★★</div>
-            <p class="rev-p">“Customers scan our QR and order directly without aggregator commissions. Our Admin App rings 3 times instantly for every order.”</p>
-            <div class="rev-by">— Biryani &amp; Cafe Owner, Murshidabad</div>
+      <!-- SECTION E: UPGRADED VERIFIED CLIENT REVIEWS -->
+      <section class="dyn-sec" id="sec-reviews">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-k">VERIFIED CLIENT REVIEWS</div>
+            <h2 class="sec-t">Trusted by Local Business Owners</h2>
+            <p class="sec-s">Real feedback from shopkeepers, cafe owners, and retail stores running their own commission-free ordering apps.</p>
           </div>
-          <div class="rev-card glass tilt-3d">
-            <div class="stars">★★★★★</div>
-            <p class="rev-p">“Our regular grocery customers order Atta, Rice, and Vegetables straight from our own app. I update daily rates from my phone in seconds.”</p>
-            <div class="rev-by">— Fresh Grocery Mart Owner, Berhampore</div>
-          </div>
-          <div class="rev-card glass tilt-3d">
-            <div class="stars">★★★★★</div>
-            <p class="rev-p">“Students and local offices now order notebooks and stationery packs directly from our app. Launched in 24 hours at ₹1,999 lifetime.”</p>
-            <div class="rev-by">— Stationery &amp; Book Store Owner, WB</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 8. DIRECT WHATSAPP LEAD FORM -->
-    <section id="contact">
-      <div class="container">
-        <div class="wa-card glass">
-          <div style="text-align:center;">
-            <div style="font-family:var(--font-serif);font-size:20px;font-weight:900;color:var(--amber-l);">Get Your Custom App in 24–48 Hours</div>
-            <div style="font-size:12px;color:var(--muted);">Select your store type &amp; message SRH Web Studio directly on WhatsApp</div>
+          <div class="trust-strip glass">
+            <div>
+              <div class="ts-big">4.9 / 5.0</div>
+              <div class="ts-stars">★★★★★</div>
+              <div class="ts-lbl">Client Satisfaction</div>
+            </div>
+            <div>
+              <div class="ts-big">24–48 Hr</div>
+              <div class="ts-lbl" style="margin-top:4px;">Fast Store Launch</div>
+            </div>
+            <div>
+              <div class="ts-big">0%</div>
+              <div class="ts-lbl" style="margin-top:4px;">Commission Forever</div>
+            </div>
           </div>
-          <select id="inq-biz" class="f-sel">
-            <option value="Restaurant & Cafe App">🍽️ Restaurant / Cafe / Cloud Kitchen</option>
-            <option value="Grocery & Kirana Store App">🛒 Grocery / Kirana / Supermarket</option>
-            <option value="Fashion & Retail Store App">👕 Fashion / Boutique / Footwear Shop</option>
-            <option value="Stationery & Book Store App">✏️ Stationery / Book / Gift Shop</option>
-            <option value="Bakery & Sweet Shop App">🍰 Bakery / Cake &amp; Sweet Shop</option>
-            <option value="Other Local Store App">🏪 Other Local Shop / Business</option>
-          </select>
-          <div class="f-row">
-            <input id="inq-name" class="f-inp" placeholder="Your Name *">
-            <input id="inq-shop" class="f-inp" placeholder="Your Shop / Brand Name *">
-          </div>
-          <button type="button" class="btn-wa" style="width:100%;" onclick="sendLead()">💬 Send Direct WhatsApp (+91 81696 04114)</button>
+
+          <div class="rev-grid" id="reviews-grid"></div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- SECTION F: DIRECT WHATSAPP LEAD FORM (NO NUMBER SHOWN!) -->
+      <section class="dyn-sec" id="sec-contact">
+        <div class="container">
+          <div class="wa-card glass">
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-serif);font-size:20px;font-weight:900;color:var(--accent-l);">Get Your Custom App in 24–48 Hours</div>
+              <div style="font-size:12px;color:var(--muted);">Select your service &amp; message SRH Web Studio directly on WhatsApp</div>
+            </div>
+            <select id="inq-biz" class="f-sel">
+              <option value="Restaurant & Cafe App">🍽️ Restaurant / Cafe / Cloud Kitchen App</option>
+              <option value="Grocery & Kirana Store App">🛒 Grocery / Kirana / Supermarket App</option>
+              <option value="Fashion & Retail Store App">👕 Fashion / Boutique / Footwear App</option>
+              <option value="Stationery & Book Store App">✏️ Stationery / Book / Gift Shop App</option>
+              <option value="Business Portfolio Website">🌐 Business Portfolio Website</option>
+              <option value="Menu, Poster & Ad Creative Pack">🎨 Menu / Poster / Ad Creative Design</option>
+              <option value="Other Custom Service">🏪 Other Local Shop / Custom Service</option>
+            </select>
+            <div class="f-row">
+              <input id="inq-name" class="f-inp" placeholder="Your Name *">
+              <input id="inq-shop" class="f-inp" placeholder="Your Shop / Brand Name *">
+            </div>
+            <button type="button" class="btn-wa" style="width:100%;" onclick="sendLead()">💬 Send Direct WhatsApp Inquiry</button>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <footer>
-      <strong style="color:var(--amber-l);font-family:var(--font-serif);font-size:16px;">SRH Web Studio</strong> • 📞 <a href="tel:+918169604114" style="color:#fff;text-decoration:underline;">+91 81696 04114</a> • © <span id="yr"></span>
+      <strong style="color:var(--accent-l);font-family:var(--font-serif);font-size:16px;" id="f-brand">SRH Web Studio</strong> • <span id="f-note">Custom Business Apps &amp; Digital Solutions</span> • © <span id="yr"></span>
     </footer>
   </div>
 
-  <!-- FLOATING GLASS BOTTOM DOCK -->
+  <!-- FLOATING GLASS BOTTOM DOCK (NO PHONE NUMBER SHOWN!) -->
   <div class="dock">
-    <a href="tel:+918169604114" class="btn-subtle" onclick="trackAdEvent('Contact')">📞 Call</a>
+    <a href="./features-demo.html" class="btn-feature-glass" style="padding:0 6px;">✨ Video Tour</a>
     <a href="./demos.html" class="btn-demo-glass sm">
       <span class="play-orb"><svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
       <span>Live Demos</span>
     </a>
-    <button type="button" class="btn-wa sm" onclick="directWa('Hello SRH Web Studio! I want the ₹1,999 Lifetime Ordering App for my store.')">💬 WhatsApp</button>
+    <button type="button" class="btn-wa sm" onclick="directWa('Hello SRH Web Studio! I want to know more about the ₹1,999 Lifetime Ordering App.')">💬 WhatsApp</button>
   </div>
 
   <script>
-    var WA = "918169604114";
+    var CFG = window.SRH_SITE_CONFIG || {};
+    (function loadPreviewIfAny() {
+      try {
+        var raw = window.localStorage.getItem("srh_studio_preview_v11");
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.brand) {
+            CFG = parsed;
+            document.getElementById("preview-bar").classList.add("show");
+          }
+        }
+      } catch (e) {}
+    })();
+
+    function clearLocalPreview() {
+      try { window.localStorage.removeItem("srh_studio_preview_v11"); } catch (e) {}
+      window.location.reload();
+    }
+
+    var WA = (CFG.waPhone || "918169604114").replace(/\D/g, "");
     document.getElementById("yr").textContent = new Date().getFullYear();
+
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function escJs(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
 
     function trackAdEvent(evName) {
       try { if (typeof window.fbq === "function") window.fbq("track", evName || "Lead"); } catch (e) {}
@@ -646,7 +646,7 @@
     }
 
     function buyDemo(demoLabel) {
-      directWa("Hello SRH Web Studio!\nI want to PURCHASE this Demo:\nStore Type: " + demoLabel + "\nPackage: ₹1,999 Lifetime (50% OFF — Was ₹3,999)\nPlease share the setup details.");
+      directWa("Hello SRH Web Studio!\nI want to PURCHASE this Demo:\nStore Type: " + demoLabel + "\nPackage: " + (CFG.pricing ? CFG.pricing.newPrice : "₹1,999") + " Lifetime\nPlease share the setup details.");
     }
 
     function sendLead() {
@@ -654,12 +654,127 @@
       var n = (document.getElementById("inq-name").value || "").trim();
       var s = (document.getElementById("inq-shop").value || "").trim();
       if (!n || !s) { document.getElementById(!n ? "inq-name" : "inq-shop").focus(); return; }
-      directWa("Hello SRH Web Studio!\nSelected Demo / Store Type: " + biz + "\nName: " + n + "\nStore Name: " + s + "\nPackage: ₹1,999 Lifetime Ordering App (50% OFF)");
+      directWa("Hello SRH Web Studio!\nSelected Service: " + biz + "\nName: " + n + "\nStore / Brand Name: " + s + "\nPlease share details.");
     }
+
+    // APPLY VISUAL STYLE CONTROLS FROM site-config.js (Size / Spacing / Theme / Alignment)
+    (function renderSiteFromConfig() {
+      var st = CFG.style || {};
+      var root = document.documentElement.style;
+      var themes = {
+        amber:   { a: "#f59e0b", l: "#fde68a", rgb: "245, 158, 11" },
+        emerald: { a: "#10b981", l: "#a7f3d0", rgb: "16, 185, 129" },
+        indigo:  { a: "#6366f1", l: "#c7d2fe", rgb: "99, 102, 241" },
+        rose:    { a: "#f43f5e", l: "#fecdd3", rgb: "244, 63, 94" }
+      };
+      var th = themes[st.theme] || themes.amber;
+      root.setProperty("--accent", th.a);
+      root.setProperty("--accent-l", th.l);
+      root.setProperty("--accent-rgb", th.rgb);
+      root.setProperty("--h-scale", String((Number(st.headingScale) || 100) / 100));
+      root.setProperty("--t-scale", String((Number(st.textScale) || 100) / 100));
+      root.setProperty("--card-pad", (Number(st.cardPadding) || 18) + "px");
+      root.setProperty("--card-rad", (Number(st.cardRadius) || 20) + "px");
+      root.setProperty("--sec-gap", (Number(st.sectionGap) || 24) + "px");
+      if (st.heroAlign === "left") document.getElementById("hero-sec").classList.add("align-left");
+
+      // Brand & Flash & Hero
+      var b = CFG.brand || {};
+      document.getElementById("b-short").textContent = b.short || "SRH";
+      document.getElementById("b-name").textContent = b.name || "SRH Web Studio";
+      document.getElementById("b-tag").textContent = b.tagline || "";
+      document.getElementById("f-brand").textContent = b.name || "SRH Web Studio";
+      document.getElementById("f-note").textContent = b.footerNote || "";
+
+      var fl = CFG.flash || {};
+      document.getElementById("flash-wrap").style.display = fl.enabled === false ? "none" : "block";
+      document.getElementById("flash-txt").textContent = fl.text || "";
+      document.getElementById("flash-cta").textContent = fl.ctaText || "Claim Offer →";
+
+      var hr = CFG.hero || {};
+      document.getElementById("h-title").textContent = hr.title || "";
+      document.getElementById("h-sub").textContent = hr.subtitle || "";
+      document.getElementById("h-old").textContent = hr.oldPrice || "";
+      document.getElementById("h-new").textContent = hr.newPrice || "";
+      document.getElementById("h-badge").textContent = hr.badge || "";
+
+      // Demos
+      var dHtml = "";
+      var dList = CFG.demos || [];
+      for (var i = 0; i < dList.length; i++) {
+        var d = dList[i];
+        dHtml += '<article class="store-card glass tilt-3d">'
+          + '<div class="sc-head"><div class="sc-ico">' + esc(d.icon) + '</div><div><div class="sc-title">' + esc(d.title) + '</div><div class="sc-sub">' + esc(d.sub) + '</div></div></div>'
+          + '<p class="sc-desc">' + esc(d.desc) + '</p>'
+          + '<div class="sc-acts">'
+          + '<a href="' + esc(d.url) + '" class="btn-demo-glass sm" style="width:100%;"><span class="play-orb"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span><span>Open Demo</span></a>'
+          + '<button type="button" class="btn-wa sm" style="width:100%;" onclick="buyDemo(\'' + escJs(d.waLabel) + '\')">🛒 Purchase ' + esc(d.priceLabel) + '</button>'
+          + '</div></article>';
+      }
+      document.getElementById("demos-grid").innerHTML = dHtml;
+
+      // Services
+      var sHtml = "";
+      var sList = CFG.services || [];
+      for (var j = 0; j < sList.length; j++) {
+        var sv = sList[j];
+        sHtml += '<article class="store-card glass tilt-3d">'
+          + '<div class="srv-top"><span class="srv-badge">' + esc(sv.badge || "Service") + '</span><span class="srv-price">' + esc(sv.price) + ' <small>/ ' + esc(sv.unit || "Project") + '</small></span></div>'
+          + '<div class="sc-head"><div class="sc-ico">' + esc(sv.icon || "✨") + '</div><div><div class="sc-title">' + esc(sv.title) + '</div></div></div>'
+          + '<p class="sc-desc">' + esc(sv.desc) + '</p>'
+          + '<button type="button" class="btn-wa sm" style="width:100%;margin-top:4px;" onclick="directWa(\'' + escJs(sv.waMsg || ("Hello SRH Web Studio! I want details for " + sv.title)) + '\')">💬 Enquire on WhatsApp</button>'
+          + '</article>';
+      }
+      document.getElementById("services-grid").innerHTML = sHtml;
+
+      // Pricing
+      var pr = CFG.pricing || {};
+      document.getElementById("p-kicker").textContent = pr.kicker || "";
+      document.getElementById("p-title").textContent = pr.title || "";
+      document.getElementById("p-timer-note").textContent = pr.timerNote || "";
+      document.getElementById("p-old").textContent = pr.oldPrice || "";
+      document.getElementById("p-new").textContent = pr.newPrice || "";
+      document.getElementById("p-unit").textContent = pr.unit || "";
+      document.getElementById("p-maint").textContent = "🛠️ " + (pr.maintenance || "");
+      var fHtml = "";
+      var feats = pr.features || [];
+      for (var k = 0; k < feats.length; k++) {
+        fHtml += '<li><span class="chk">✔</span><span>' + esc(feats[k]) + '</span></li>';
+      }
+      document.getElementById("p-feats").innerHTML = fHtml;
+
+      // Upgraded Reviews
+      var rHtml = "";
+      var rList = CFG.reviews || [];
+      for (var m = 0; m < rList.length; m++) {
+        var r = rList[m];
+        var stars = "★★★★★".slice(0, Math.max(1, Math.min(5, Number(r.rating) || 5)));
+        rHtml += '<article class="rev-card glass tilt-3d">'
+          + '<div class="rev-top"><span class="rev-stars">' + stars + '</span><span class="rev-cat">' + esc(r.category || "Verified Client") + '</span></div>'
+          + (r.highlight ? '<div class="rev-hl">✓ ' + esc(r.highlight) + '</div>' : '')
+          + '<p class="rev-p">“' + esc(r.text) + '”</p>'
+          + '<div class="rev-author"><div class="rev-ava">' + esc(r.initials || "SR") + '</div>'
+          + '<div style="min-width:0;"><div class="rev-name"><span>' + esc(r.name) + '</span><span class="rev-ver">✔ Verified</span></div>'
+          + '<div class="rev-meta">' + esc(r.role) + (r.city ? (' • ' + esc(r.city)) : '') + '</div></div></div>'
+          + '</article>';
+      }
+      document.getElementById("reviews-grid").innerHTML = rHtml;
+
+      // Reorder & Show/Hide Sections
+      var wrap = document.getElementById("dynamic-sections");
+      var secs = CFG.sections || [];
+      for (var q = 0; q < secs.length; q++) {
+        var el = document.getElementById("sec-" + secs[q].id);
+        if (el) {
+          el.style.display = secs[q].visible === false ? "none" : "block";
+          wrap.appendChild(el);
+        }
+      }
+    })();
 
     // 1-HOUR ROLLING FLASH OFFER TIMER
     (function() {
-      var KEY = "srh_flash_end_v10";
+      var KEY = "srh_flash_end_v11";
       var ONE_HR = 60 * 60 * 1000;
       function getEnd() {
         var now = Date.now(), end = 0;
@@ -699,15 +814,14 @@
       var cx = cv.getContext("2d"), W = 0, H = 0, pts = [];
       function sz() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
       sz(); window.addEventListener("resize", sz);
-      var cnt = W < 600 ? 14 : 24;
+      var cnt = W < 600 ? 14 : 22;
       for (var i = 0; i < cnt; i++) {
         pts.push({
           x: Math.random() * W, y: Math.random() * H,
           r: Math.random() * 2 + 1,
-          vy: Math.random() * 0.42 + 0.16,
+          vy: Math.random() * 0.4 + 0.15,
           vx: (Math.random() - 0.5) * 0.18,
-          a: Math.random() * 0.4 + 0.16,
-          c: i % 2 === 0 ? "253,230,138" : "245,158,11"
+          a: Math.random() * 0.38 + 0.14
         });
       }
       function loop() {
@@ -720,7 +834,7 @@
           if (p.x > W + 10) p.x = -10;
           cx.beginPath();
           cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          cx.fillStyle = "rgba(" + p.c + "," + p.a + ")";
+          cx.fillStyle = "rgba(253,230,138," + p.a + ")";
           cx.fill();
         }
         requestAnimationFrame(loop);

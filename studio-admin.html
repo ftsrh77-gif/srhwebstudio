@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080506">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2724%27 fill=%27%23080506%27%3ESRH%3C/text%3E%3C/svg%3E">
+  <title>SRH Studio Admin — Visual Site Editor (Zero Code)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="./site-config.js"></script>
+  <style>
+    :root {
+      --bg: #080506; --amber: #f59e0b; --amber-l: #fde68a; --green: #25d366; --ivory: #fdfaf5; --muted: #cabba9;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100svh; width: 100%; overflow-x: clip; background: #090506; color: var(--ivory); font-family: var(--font-sans); line-height: 1.45; padding-bottom: 60px; }
+    button, input, select, textarea { font-family: inherit; max-width: 100%; }
+
+    /* PIN LOCK SCREEN */
+    .lock-wrap {
+      min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: radial-gradient(circle at top, rgba(245,158,11,0.2), #080506 65%);
+    }
+    .lock-card {
+      width: 100%; max-width: 360px; padding: 24px 20px; border-radius: 22px; text-align: center;
+      background: #140c0e; border: 1.5px solid rgba(253,230,138,0.48);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85); display: flex; flex-direction: column; gap: 12px;
+    }
+    .app-wrap { display: none; }
+    .app-wrap.open { display: block; }
+
+    /* TOP BAR */
+    .top-bar {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(14, 9, 10, 0.96); backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(253, 230, 138, 0.24);
+      padding: 10px 14px;
+    }
+    .top-in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      min-height: 36px; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(253,230,138,0.4);
+      background: rgba(255,255,255,0.06); color: var(--amber-l); font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn.green { background: linear-gradient(135deg,#34e075,#128c7e); color: #042512; border: none; font-weight: 900; }
+    .btn.gold { background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605; border: none; font-weight: 900; }
+    .btn.red { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.55); color: #fca5a5; }
+    .btn.sm { min-height: 30px; padding: 4px 10px; font-size: 11px; }
+
+    .container { max-width: 960px; margin: 16px auto 0; padding: 0 14px; }
+
+    /* TABS */
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 12px; cursor: pointer;
+      background: #150d0f; border: 1px solid rgba(255,255,255,0.14); color: var(--muted);
+      font-size: 12px; font-weight: 800;
+    }
+    .tab.on { background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605; border-color: #fef08a; font-weight: 900; }
+
+    .pane { display: none; flex-direction: column; gap: 14px; }
+    .pane.on { display: flex; }
+
+    .card {
+      background: #140c0e; border: 1px solid rgba(253,230,138,0.24); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .card-t { font-family: var(--font-serif); font-size: 18px; font-weight: 900; color: var(--amber-l); }
+    .lbl { font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 3px; display: block; }
+    .inp, .txt, .sel {
+      width: 100%; padding: 9px 12px; border-radius: 11px;
+      background: #0a0607; border: 1px solid rgba(253,230,138,0.3); color: #fff; font-size: 13px; outline: none;
+    }
+    .txt { min-height: 70px; resize: vertical; }
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: #f59e0b; }
+    .item-box {
+      padding: 12px; border-radius: 14px; background: #0e080a;
+      border: 1px solid rgba(253,230,138,0.2); display: flex; flex-direction: column; gap: 8px;
+    }
+    .sec-row {
+      padding: 10px 12px; border-radius: 12px; background: #0e080a; border: 1px solid rgba(253,230,138,0.22);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 200;
+      padding: 10px 16px; border-radius: 999px; background: #10321f; border: 1.5px solid #25d366;
+      color: #dcfce7; font-size: 12.5px; font-weight: 800; display: none; box-shadow: 0 12px 32px rgba(0,0,0,0.9);
+    }
+    .toast.err { background: #7f1d1d; border-color: #fca5a5; color: #fff; }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <!-- PIN LOCK -->
+  <div id="lock-wrap" class="lock-wrap">
+    <div class="lock-card">
+      <div style="width:54px;height:54px;margin:0 auto;border-radius:16px;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#0a0605;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;">SRH</div>
+      <h1 style="font-family:var(--font-serif);font-size:22px;color:#fde68a;">Owner Visual Editor</h1>
+      <p style="font-size:12px;color:var(--muted);">Enter your 4-digit Admin PIN to edit text, sizes, services, reviews &amp; publish live without coding.</p>
+      <input id="pin-inp" type="password" inputmode="numeric" maxlength="8" class="inp" style="text-align:center;font-size:20px;letter-spacing:0.3em;" placeholder="••••" onkeydown="if(event.key==='Enter') unlock()">
+      <button type="button" class="btn gold" style="width:100%;height:42px;font-size:13.5px;" onclick="unlock()">🔓 Unlock Editor</button>
+      <div id="pin-err" style="font-size:11.5px;color:#fca5a5;min-height:16px;"></div>
+      <a href="./index.html" style="font-size:11.5px;color:var(--muted);text-decoration:underline;">← Back to Website</a>
+    </div>
+  </div>
+
+  <!-- MAIN VISUAL EDITOR -->
+  <div id="app-wrap" class="app-wrap">
+    <header class="top-bar">
+      <div class="top-in">
+        <strong style="font-family:var(--font-serif);font-size:17px;color:var(--amber-l);">⚙️ SRH Visual Editor</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="previewLocal()">👁️ Preview Site</button>
+          <button type="button" class="btn green" onclick="switchTab('publish')">🚀 Publish Live</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="tabs">
+        <button type="button" id="tb-design" class="tab on" onclick="switchTab('design')">🎨 Size &amp; Layout</button>
+        <button type="button" id="tb-text" class="tab" onclick="switchTab('text')">✏️ Brand &amp; Hero</button>
+        <button type="button" id="tb-services" class="tab" onclick="switchTab('services')">➕ Services</button>
+        <button type="button" id="tb-demos" class="tab" onclick="switchTab('demos')">📱 Store Demos</button>
+        <button type="button" id="tb-reviews" class="tab" onclick="switchTab('reviews')">⭐ Reviews</button>
+        <button type="button" id="tb-pricing" class="tab" onclick="switchTab('pricing')">💰 Pricing</button>
+        <button type="button" id="tb-publish" class="tab" onclick="switchTab('publish')">🚀 Auto-Publish</button>
+      </div>
+
+      <!-- TAB 1: DESIGN, SIZE, SPACING & SECTION ORDER -->
+      <section id="pn-design" class="pane on">
+        <div class="card">
+          <div class="card-t">🎨 Theme, Font Sizes &amp; Box Spacing</div>
+          <div class="grid2">
+            <div>
+              <label class="lbl">Accent Theme Color</label>
+              <select id="st-theme" class="sel" onchange="ed.style.theme=this.value">
+                <option value="amber">Amber Gold (Default)</option>
+                <option value="emerald">Emerald Green</option>
+                <option value="indigo">Royal Indigo</option>
+                <option value="rose">Rose Crimson</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">Hero Alignment</label>
+              <select id="st-align" class="sel" onchange="ed.style.heroAlign=this.value">
+                <option value="center">Center Aligned</option>
+                <option value="left">Left Aligned</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="lbl">Heading Size: <strong id="v-hs">100%</strong></label>
+            <div class="slider-row"><input id="st-hs" type="range" min="80" max="125" oninput="ed.style.headingScale=Number(this.value);document.getElementById('v-hs').textContent=this.value+'%'"></div>
+          </div>
+          <div>
+            <label class="lbl">Body Text Size: <strong id="v-ts">100%</strong></label>
+            <div class="slider-row"><input id="st-ts" type="range" min="85" max="115" oninput="ed.style.textScale=Number(this.value);document.getElementById('v-ts').textContent=this.value+'%'"></div>
+          </div>
+          <div>
+            <label class="lbl">Card Inner Padding: <strong id="v-cp">18px</strong></label>
+            <div class="slider-row"><input id="st-cp" type="range" min="12" max="26" oninput="ed.style.cardPadding=Number(this.value);document.getElementById('v-cp').textContent=this.value+'px'"></div>
+          </div>
+          <div>
+            <label class="lbl">Box Corner Roundness: <strong id="v-cr">20px</strong></label>
+            <div class="slider-row"><input id="st-cr" type="range" min="10" max="30" oninput="ed.style.cardRadius=Number(this.value);document.getElementById('v-cr').textContent=this.value+'px'"></div>
+          </div>
+          <div>
+            <label class="lbl">Section Vertical Gap: <strong id="v-sg">24px</strong></label>
+            <div class="slider-row"><input id="st-sg" type="range" min="14" max="42" oninput="ed.style.sectionGap=Number(this.value);document.getElementById('v-sg').textContent=this.value+'px'"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-t">↕️ Reorder or Show / Hide Page Sections</div>
+          <div id="sec-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BRAND & HERO TEXT -->
+      <section id="pn-text" class="pane">
+        <div class="card">
+          <div class="card-t">🏷️ Brand Header &amp; WhatsApp Routing</div>
+          <div class="grid2">
+            <div><label class="lbl">Logo Short Text</label><input id="ed-b-short" class="inp" oninput="ed.brand.short=this.value"></div>
+            <div><label class="lbl">Brand Heading</label><input id="ed-b-name" class="inp" oninput="ed.brand.name=this.value"></div>
+          </div>
+          <div><label class="lbl">Sub Tagline</label><input id="ed-b-tag" class="inp" oninput="ed.brand.tagline=this.value"></div>
+          <div class="grid2">
+            <div><label class="lbl">Footer Subtitle</label><input id="ed-f-note" class="inp" oninput="ed.brand.footerNote=this.value"></div>
+            <div><label class="lbl">WhatsApp Number (Hidden on site, digits only)</label><input id="ed-wa" class="inp" oninput="ed.waPhone=this.value.replace(/\D/g,'')"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-t">⚡ Hero &amp; Flash Offer Banner</div>
+          <div><label class="lbl">Hero Title</label><input id="ed-h-title" class="inp" oninput="ed.hero.title=this.value"></div>
+          <div><label class="lbl">Hero Subtitle</label><textarea id="ed-h-sub" class="txt" oninput="ed.hero.subtitle=this.value"></textarea></div>
+          <div class="grid2">
+            <div><label class="lbl">Old Strike Price</label><input id="ed-h-old" class="inp" oninput="ed.hero.oldPrice=this.value"></div>
+            <div><label class="lbl">Offer Price</label><input id="ed-h-new" class="inp" oninput="ed.hero.newPrice=this.value"></div>
+          </div>
+          <div><label class="lbl">Hero Price Badge</label><input id="ed-h-badge" class="inp" oninput="ed.hero.badge=this.value"></div>
+          <div><label class="lbl">Top Flash Alert Text</label><input id="ed-fl-txt" class="inp" oninput="ed.flash.text=this.value"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SERVICES (ADD ANY NEW SERVICE IN FUTURE!) -->
+      <section id="pn-services" class="pane">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="card-t">➕ Manage Your Services</div>
+            <button type="button" class="btn gold sm" onclick="addService()">+ Add New Service</button>
+          </div>
+          <div id="srv-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: STORE DEMOS -->
+      <section id="pn-demos" class="pane">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="card-t">📱 Manage Store Demos</div>
+            <button type="button" class="btn gold sm" onclick="addDemo()">+ Add Demo Card</button>
+          </div>
+          <div id="demo-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: REVIEWS -->
+      <section id="pn-reviews" class="pane">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="card-t">⭐ Manage Client Reviews</div>
+            <button type="button" class="btn gold sm" onclick="addReview()">+ Add Client Review</button>
+          </div>
+          <div id="rev-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: PRICING -->
+      <section id="pn-pricing" class="pane">
+        <div class="card">
+          <div class="card-t">💰 Main Package Pricing &amp; Features</div>
+          <div class="grid2">
+            <div><label class="lbl">Old Price</label><input id="ed-p-old" class="inp" oninput="ed.pricing.oldPrice=this.value"></div>
+            <div><label class="lbl">Offer Price</label><input id="ed-p-new" class="inp" oninput="ed.pricing.newPrice=this.value"></div>
+          </div>
+          <div><label class="lbl">Package Title</label><input id="ed-p-title" class="inp" oninput="ed.pricing.title=this.value"></div>
+          <div><label class="lbl">Maintenance Line</label><input id="ed-p-maint" class="inp" oninput="ed.pricing.maintenance=this.value"></div>
+          <div><label class="lbl">Features (One per line)</label><textarea id="ed-p-feats" class="txt" style="min-height:140px;" oninput="ed.pricing.features=this.value.split('\n').map(function(x){return x.trim();}).filter(Boolean)"></textarea></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: 1-CLICK LIVE PUBLISH TO GITHUB (ZERO MANUAL UPLOAD!) -->
+      <section id="pn-publish" class="pane">
+        <div class="card">
+          <div class="card-t">🚀 1-Click Live Publish (No Code Upload Needed!)</div>
+          <p style="font-size:12.5px;color:var(--muted);">Connect your GitHub repository ONCE with a Personal Access Token (saved only on your device). Whenever you click <strong>Publish Live Now</strong>, your changes update directly on GitHub &amp; go live on Cloudflare Pages in ~30 seconds!</p>
+          <div class="grid2">
+            <div><label class="lbl">GitHub Username</label><input id="gh-owner" class="inp" placeholder="e.g. ftsrh77-gif"></div>
+            <div><label class="lbl">Repository Name</label><input id="gh-repo" class="inp" placeholder="e.g. srhwebstudio"></div>
+          </div>
+          <div class="grid2">
+            <div><label class="lbl">Branch</label><input id="gh-branch" class="inp" value="main"></div>
+            <div><label class="lbl">GitHub Fine-Grained Token (Contents: Read &amp; Write)</label><input id="gh-token" type="password" class="inp" placeholder="github_pat_..."></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn green" style="flex:1;min-height:44px;font-size:13.5px;" onclick="publishToGitHub()">🚀 Publish Live to Website Now</button>
+            <button type="button" class="btn" onclick="previewLocal()">👁️ Preview on This Phone</button>
+          </div>
+          <div id="pub-status" style="font-size:12px;color:#86efac;min-height:18px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-t">💾 Offline Backup &amp; Security</div>
+          <div class="grid2">
+            <div><label class="lbl">Change Admin PIN</label><input id="ed-pin" class="inp" oninput="ed.adminPin=this.value.trim()||'2512'"></div>
+            <div style="display:flex;align-items:flex-end;"><button type="button" class="btn gold" style="width:100%;height:39px;" onclick="downloadConfig()">⬇ Download site-config.js</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    var ed = JSON.parse(JSON.stringify(window.SRH_SITE_CONFIG || {}));
+    try {
+      var prev = window.localStorage.getItem("srh_studio_preview_v11");
+      if (prev) { var p = JSON.parse(prev); if (p && p.brand) ed = p; }
+    } catch (e) {}
+
+    var toastTmr = null;
+    function toast(msg, isErr) {
+      var t = document.getElementById("toast");
+      t.className = "toast show" + (isErr ? " err" : "");
+      t.textContent = msg;
+      if (toastTmr) clearTimeout(toastTmr);
+      toastTmr = setTimeout(function() { t.classList.remove("show"); }, 3800);
+    }
+
+    function unlock() {
+      var val = (document.getElementById("pin-inp").value || "").trim();
+      var correct = String(ed.adminPin || "2512");
+      if (val === correct) {
+        document.getElementById("lock-wrap").style.display = "none";
+        document.getElementById("app-wrap").classList.add("open");
+        hydrateUI();
+      } else {
+        document.getElementById("pin-err").textContent = "Incorrect PIN. Default PIN is 2512.";
+      }
+    }
+
+    function switchTab(id) {
+      var ids = ["design", "text", "services", "demos", "reviews", "pricing", "publish"];
+      for (var i = 0; i < ids.length; i++) {
+        document.getElementById("tb-" + ids[i]).classList.toggle("on", ids[i] === id);
+        document.getElementById("pn-" + ids[i]).classList.toggle("on", ids[i] === id);
+      }
+    }
+
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function hydrateUI() {
+      var st = ed.style || {};
+      document.getElementById("st-theme").value = st.theme || "amber";
+      document.getElementById("st-align").value = st.heroAlign || "center";
+      document.getElementById("st-hs").value = st.headingScale || 100; document.getElementById("v-hs").textContent = (st.headingScale || 100) + "%";
+      document.getElementById("st-ts").value = st.textScale || 100; document.getElementById("v-ts").textContent = (st.textScale || 100) + "%";
+      document.getElementById("st-cp").value = st.cardPadding || 18; document.getElementById("v-cp").textContent = (st.cardPadding || 18) + "px";
+      document.getElementById("st-cr").value = st.cardRadius || 20; document.getElementById("v-cr").textContent = (st.cardRadius || 20) + "px";
+      document.getElementById("st-sg").value = st.sectionGap || 24; document.getElementById("v-sg").textContent = (st.sectionGap || 24) + "px";
+
+      document.getElementById("ed-b-short").value = ed.brand.short || "";
+      document.getElementById("ed-b-name").value = ed.brand.name || "";
+      document.getElementById("ed-b-tag").value = ed.brand.tagline || "";
+      document.getElementById("ed-f-note").value = ed.brand.footerNote || "";
+      document.getElementById("ed-wa").value = ed.waPhone || "";
+      document.getElementById("ed-h-title").value = ed.hero.title || "";
+      document.getElementById("ed-h-sub").value = ed.hero.subtitle || "";
+      document.getElementById("ed-h-old").value = ed.hero.oldPrice || "";
+      document.getElementById("ed-h-new").value = ed.hero.newPrice || "";
+      document.getElementById("ed-h-badge").value = ed.hero.badge || "";
+      document.getElementById("ed-fl-txt").value = ed.flash.text || "";
+
+      document.getElementById("ed-p-old").value = ed.pricing.oldPrice || "";
+      document.getElementById("ed-p-new").value = ed.pricing.newPrice || "";
+      document.getElementById("ed-p-title").value = ed.pricing.title || "";
+      document.getElementById("ed-p-maint").value = ed.pricing.maintenance || "";
+      document.getElementById("ed-p-feats").value = (ed.pricing.features || []).join("\n");
+      document.getElementById("ed-pin").value = ed.adminPin || "2512";
+
+      try {
+        var gh = JSON.parse(window.localStorage.getItem("srh_gh_sync") || "{}");
+        document.getElementById("gh-owner").value = gh.owner || "ftsrh77-gif";
+        document.getElementById("gh-repo").value = gh.repo || "srhwebstudio";
+        document.getElementById("gh-branch").value = gh.branch || "main";
+        document.getElementById("gh-token").value = gh.token || "";
+      } catch (e) {}
+
+      renderSections(); renderServices(); renderDemos(); renderReviews();
+    }
+
+    function renderSections() {
+      var h = "";
+      for (var i = 0; i < ed.sections.length; i++) {
+        var s = ed.sections[i];
+        h += '<div class="sec-row"><strong style="font-size:13px;">' + (i + 1) + '. ' + esc(s.label) + '</strong>'
+          + '<div style="display:flex;gap:5px;flex-wrap:wrap;">'
+          + '<button type="button" class="btn sm" onclick="moveSec(' + i + ',-1)">↑</button>'
+          + '<button type="button" class="btn sm" onclick="moveSec(' + i + ',1)">↓</button>'
+          + '<button type="button" class="btn sm ' + (s.visible ? 'green' : 'red') + '" onclick="ed.sections[' + i + '].visible=!ed.sections[' + i + '].visible;renderSections();">' + (s.visible ? 'Visible' : 'Hidden') + '</button>'
+          + '</div></div>';
+      }
+      document.getElementById("sec-list").innerHTML = h;
+    }
+    function moveSec(i, dir) {
+      var ni = i + dir; if (ni < 0 || ni >= ed.sections.length) return;
+      var tmp = ed.sections[i]; ed.sections[i] = ed.sections[ni]; ed.sections[ni] = tmp;
+      renderSections();
+    }
+
+    function renderServices() {
+      var h = "";
+      for (var i = 0; i < ed.services.length; i++) {
+        var s = ed.services[i];
+        h += '<div class="item-box">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#fde68a;">Service #' + (i + 1) + '</strong><button type="button" class="btn sm red" onclick="ed.services.splice(' + i + ',1);renderServices();">🗑 Delete</button></div>'
+          + '<div class="grid2">'
+          + '<input class="inp" value="' + esc(s.title) + '" placeholder="Service Title" oninput="ed.services[' + i + '].title=this.value">'
+          + '<input class="inp" value="' + esc(s.price) + '" placeholder="Price (e.g. ₹999)" oninput="ed.services[' + i + '].price=this.value">'
+          + '</div>'
+          + '<div class="grid2">'
+          + '<input class="inp" value="' + esc(s.icon) + '" placeholder="Emoji Icon (e.g. 🌐)" oninput="ed.services[' + i + '].icon=this.value">'
+          + '<input class="inp" value="' + esc(s.badge) + '" placeholder="Badge (e.g. Popular)" oninput="ed.services[' + i + '].badge=this.value">'
+          + '</div>'
+          + '<textarea class="txt" placeholder="Short description" oninput="ed.services[' + i + '].desc=this.value">' + esc(s.desc) + '</textarea>'
+          + '</div>';
+      }
+      document.getElementById("srv-list").innerHTML = h;
+    }
+    function addService() {
+      ed.services.push({ id: "srv" + Date.now(), icon: "🚀", badge: "New Service", title: "New Custom Service", price: "₹999", unit: "Project", desc: "Describe what clients get with this service.", waMsg: "Hello SRH Web Studio! I want details for your new service." });
+      renderServices(); toast("New Service added! Edit details and click Publish Live.");
+    }
+
+    function renderDemos() {
+      var h = "";
+      for (var i = 0; i < ed.demos.length; i++) {
+        var d = ed.demos[i];
+        h += '<div class="item-box">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#fde68a;">Demo #' + (i + 1) + '</strong><button type="button" class="btn sm red" onclick="ed.demos.splice(' + i + ',1);renderDemos();">🗑 Delete</button></div>'
+          + '<div class="grid2">'
+          + '<input class="inp" value="' + esc(d.title) + '" placeholder="Demo Title" oninput="ed.demos[' + i + '].title=this.value">'
+          + '<input class="inp" value="' + esc(d.sub) + '" placeholder="Store Subtitle" oninput="ed.demos[' + i + '].sub=this.value">'
+          + '</div>'
+          + '<div class="grid2">'
+          + '<input class="inp" value="' + esc(d.url) + '" placeholder="Demo URL (e.g. ./demo-restaurant.html)" oninput="ed.demos[' + i + '].url=this.value">'
+          + '<input class="inp" value="' + esc(d.priceLabel) + '" placeholder="Price (e.g. ₹1,999)" oninput="ed.demos[' + i + '].priceLabel=this.value">'
+          + '</div>'
+          + '<textarea class="txt" oninput="ed.demos[' + i + '].desc=this.value">' + esc(d.desc) + '</textarea>'
+          + '</div>';
+      }
+      document.getElementById("demo-list").innerHTML = h;
+    }
+    function addDemo() {
+      ed.demos.push({ id: "d" + Date.now(), icon: "🏪", title: "New Store Demo", sub: "Sample Brand Name", desc: "Full-functional customer & admin ordering app.", url: "./demos.html", priceLabel: "₹1,999", waLabel: "New Store App Demo" });
+      renderDemos(); toast("New Demo Card added!");
+    }
+
+    function renderReviews() {
+      var h = "";
+      for (var i = 0; i < ed.reviews.length; i++) {
+        var r = ed.reviews[i];
+        h += '<div class="item-box">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#fde68a;">Review #' + (i + 1) + '</strong><button type="button" class="btn sm red" onclick="ed.reviews.splice(' + i + ',1);renderReviews();">🗑 Delete</button></div>'
+          + '<div class="grid2">'
+          + '<input class="inp" value="' + esc(r.name) + '" placeholder="Client Name" oninput="ed.reviews[' + i + '].name=this.value;ed.reviews[' + i + '].initials=this.value.slice(0,2).toUpperCase()">'
+          + '<input class="inp" value="' + esc(r.role) + '" placeholder="Shop / Business Role" oninput="ed.reviews[' + i + '].role=this.value">'
+          + '</div>'
+          + '<div class="grid2">'
+          + '<input class="inp" value="' + esc(r.city) + '" placeholder="City, State" oninput="ed.reviews[' + i + '].city=this.value">'
+          + '<input class="inp" value="' + esc(r.highlight) + '" placeholder="Key Result Badge" oninput="ed.reviews[' + i + '].highlight=this.value">'
+          + '</div>'
+          + '<textarea class="txt" placeholder="Client review text" oninput="ed.reviews[' + i + '].text=this.value">' + esc(r.text) + '</textarea>'
+          + '</div>';
+      }
+      document.getElementById("rev-list").innerHTML = h;
+    }
+    function addReview() {
+      ed.reviews.unshift({ id: "r" + Date.now(), initials: "NC", name: "New Client", role: "Local Store Owner", city: "West Bengal", category: "Verified", rating: 5, highlight: "Fast 24-hour delivery", text: "Great experience working with SRH Web Studio!" });
+      renderReviews(); toast("New Review added at top!");
+    }
+
+    function buildConfigFileText() {
+      return "window.SRH_SITE_CONFIG = " + JSON.stringify(ed, null, 2) + ";\n";
+    }
+
+    function previewLocal() {
+      try {
+        window.localStorage.setItem("srh_studio_preview_v11", JSON.stringify(ed));
+        window.location.href = "./index.html";
+      } catch (e) { toast("Could not save local preview.", true); }
+    }
+
+    function downloadConfig() {
+      var blob = new Blob([buildConfigFileText()], { type: "application/javascript" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "site-config.js";
+      a.click();
+      toast("Downloaded site-config.js!");
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function publishToGitHub() {
+      var owner = (document.getElementById("gh-owner").value || "").trim();
+      var repo = (document.getElementById("gh-repo").value || "").trim();
+      var branch = (document.getElementById("gh-branch").value || "main").trim();
+      var token = (document.getElementById("gh-token").value || "").trim();
+      var st = document.getElementById("pub-status");
+
+      if (!owner || !repo || !token) {
+        toast("Please enter GitHub Username, Repo Name & Token!", true);
+        return;
+      }
+      try { window.localStorage.setItem("srh_gh_sync", JSON.stringify({ owner: owner, repo: repo, branch: branch, token: token })); } catch (e) {}
+
+      st.style.color = "#fde68a";
+      st.textContent = "⏳ Publishing site-config.js directly to GitHub...";
+
+      var apiUrl = "https://api.github.com/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo) + "/contents/site-config.js";
+      try {
+        var sha = null;
+        var getRes = await fetch(apiUrl + "?ref=" + encodeURIComponent(branch), {
+          headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+        });
+        if (getRes.ok) {
+          var getData = await getRes.json();
+          sha = getData.sha || null;
+        }
+        var body = {
+          message: "Live update via SRH Studio Visual Editor",
+          content: utf8ToBase64(buildConfigFileText()),
+          branch: branch
+        };
+        if (sha) body.sha = sha;
+
+        var putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (putRes.ok) {
+          try { window.localStorage.removeItem("srh_studio_preview_v11"); } catch (e) {}
+          st.style.color = "#86efac";
+          st.textContent = "✅ Published! Your live website will update automatically in ~30 seconds.";
+          toast("✅ Live Website Updated Successfully!");
+        } else {
+          var errJson = await putRes.json().catch(function() { return {}; });
+          st.style.color = "#fca5a5";
+          st.textContent = "❌ Error: " + (errJson.message || putRes.statusText);
+          toast("Publish failed: " + (errJson.message || putRes.status), true);
+        }
+      } catch (err) {
+        st.style.color = "#fca5a5";
+        st.textContent = "❌ Network error: " + err.message;
+        toast("Network error while publishing.", true);
+      }
+    }
+  </script>
+</body>
+</html>
