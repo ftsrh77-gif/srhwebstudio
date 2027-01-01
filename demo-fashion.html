@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080506">
+  <title>Fashion & Retail Demo — UrbanStyle — Live Demo by SRH Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080506; --amber: #f59e0b; --amber-l: #fde68a; --green: #25d366; --ivory: #fdfaf5; --muted: #c8b8a6;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { min-height: 100svh; background: radial-gradient(circle at top, #1f0e11 0%, #060405 72%); color: var(--ivory); font-family: var(--font-sans); line-height: 1.45; padding-bottom: 76px; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* TOP DEMO BAR */
+    .top-bar {
+      position: sticky; top: 0; z-index: 95;
+      background: rgba(15, 9, 10, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(253, 230, 138, 0.24);
+    }
+    .top-inner {
+      max-width: 960px; margin: 0 auto; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .back-btn {
+      height: 34px; padding: 0 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(253,230,138,0.34);
+      color: var(--amber-l); font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .top-badge { font-family: var(--font-serif); font-size: 14.5px; font-weight: 900; color: #fff; display: none; }
+    @media (min-width: 680px) { .top-badge { display: block; } }
+    .buy-top {
+      height: 34px; padding: 0 13px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #34e075, #128c7e); color: #042512;
+      font-size: 11.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+    }
+
+    /* MAIN SHELL */
+    .shell {
+      max-width: 540px; margin: 14px auto 0; padding: 0 10px;
+    }
+    .app-frame {
+      border-radius: 26px; overflow: hidden; background: #0a0607;
+      border: 1.5px solid rgba(253, 230, 138, 0.5);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(245, 158, 11, 0.14);
+      display: flex; flex-direction: column; min-height: 78svh; position: relative;
+    }
+
+    /* 4-TAB FULL SYSTEM SWITCHER */
+    .app-tabs {
+      position: sticky; top: 53px; z-index: 60;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      padding: 8px; background: #140c0e;
+      border-bottom: 1px solid rgba(253, 230, 138, 0.22);
+    }
+    .app-tab {
+      height: 36px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); color: #f0e6d8; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      transition: all 0.16s;
+    }
+    .app-tab.active {
+      background: linear-gradient(135deg, #fef08a, #f59e0b); color: #0a0605; border-color: #fef08a; font-weight: 900;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.34);
+    }
+    .tab-badge { display: none; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 9.5px; font-weight: 900; align-items: center; justify-content: center; }
+    .tab-badge.show { display: inline-flex; }
+
+    .pane { display: none; padding-bottom: 76px; }
+    .pane.active { display: block; }
+
+    /* INSTALL PANE */
+    .inst-wrap { padding: 18px 14px; display: flex; flex-direction: column; gap: 13px; text-align: center; }
+    .hs-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; border-radius: 18px;
+      background: radial-gradient(circle at top, rgba(245,158,11,0.18), rgba(16,10,11,0.92));
+      border: 1px solid rgba(253,230,138,0.28);
+    }
+    .hs-app {
+      display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 15px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+    }
+    .hs-icon {
+      width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-weight: 900; font-size: 18px; border: 2px solid #fde68a;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+    .hs-icon.user { background: radial-gradient(circle,#331317,#110709); color: #fde68a; }
+    .hs-icon.adm { background: radial-gradient(circle,#2a1216,#0f0708); color: #fff; flex-direction: column; gap: 2px; font-size: 12px; }
+    .hs-adm-pill { background: #dc2626; color: #fff; font-size: 8.5px; font-family: var(--font-sans); font-weight: 900; padding: 1px 7px; border-radius: 999px; }
+    .inst-card { padding: 14px; border-radius: 16px; text-align: left; background: #140d0f; border: 1px solid rgba(253,230,138,0.25); display: flex; flex-direction: column; gap: 9px; }
+    .inst-step { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #f0e6d8; }
+    .inst-dot { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605; font-size: 11.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+
+    /* CUSTOMER APP */
+    .du-hero {
+      padding: 18px 14px 16px; text-align: center;
+      background: radial-gradient(ellipse at top, rgba(220, 38, 38, 0.44) 0%, #15090b 65%, #0a0607 100%);
+      border-bottom: 1px solid rgba(253, 230, 138, 0.18);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .du-hero.theme-amber { background: radial-gradient(ellipse at top, rgba(245, 158, 11, 0.44) 0%, #190d08 65%, #0a0607 100%); }
+    .du-hero.theme-emerald { background: radial-gradient(ellipse at top, rgba(16, 185, 129, 0.4) 0%, #071711 65%, #070d0a 100%); }
+    .du-hero.theme-indigo { background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.44) 0%, #0d0e1c 65%, #070811 100%); }
+    .du-logo {
+      width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle,#2a1417,#11080a);
+      border: 2px solid #fde68a; color: #fde68a; font-family: var(--font-serif); font-weight: 900; font-size: 18px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px rgba(245,158,11,0.34);
+    }
+    .du-name { font-family: var(--font-serif); font-size: 24px; font-weight: 900; color: #fde68a; line-height: 1.12; }
+    .du-del { width: 100%; padding: 8px 12px; border-radius: 12px; background: linear-gradient(90deg, rgba(185,28,28,0.38), rgba(180,83,9,0.38)); border: 1px solid rgba(253,230,138,0.55); font-size: 11.5px; font-weight: 800; color: #fef3c7; }
+    .du-track {
+      display: none; margin: 10px 12px 0; padding: 10px 13px; border-radius: 14px; cursor: pointer;
+      background: linear-gradient(135deg, rgba(37,211,102,0.22), rgba(14,44,26,0.92));
+      border: 1.5px solid #25d366; color: #dcfce7; font-size: 12.5px; font-weight: 800;
+      align-items: center; justify-content: space-between;
+    }
+    .du-track.show { display: flex; }
+
+    .du-nav { padding: 10px 12px; background: rgba(10,6,7,0.95); border-bottom: 1px solid rgba(253,230,138,0.14); display: flex; flex-direction: column; gap: 7px; }
+    .du-search { width: 100%; height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(253,230,138,0.3); color: #fff; font-size: 13px; outline: none; }
+    .du-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .du-pills::-webkit-scrollbar { display: none; }
+    .du-pill { height: 29px; padding: 0 12px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .du-pill.on { background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605; border-color: #fef08a; font-weight: 900; }
+
+    .du-grid { padding: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .du-card { background: #170f11; border: 1px solid rgba(253,230,138,0.22); border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; }
+    .du-card.sold { opacity: 0.54; }
+    .du-img { height: 114px; position: relative; overflow: hidden; cursor: zoom-in; background: #140b0d; }
+    .du-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .du-tag { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 999px; background: rgba(8,5,6,0.86); font-size: 9px; font-weight: 800; color: #fde68a; }
+    .du-zico { position: absolute; bottom: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: rgba(8,5,6,0.8); border: 1px solid rgba(253,230,138,0.5); font-size: 10px; display: flex; align-items: center; justify-content: center; }
+    .du-sold { position: absolute; inset: 0; background: rgba(8,5,6,0.72); display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 900; color: #fecaca; text-transform: uppercase; }
+    .du-inf { padding: 9px; display: flex; flex-direction: column; gap: 5px; flex: 1; justify-content: space-between; }
+    .du-dname { font-family: var(--font-serif); font-size: 13px; font-weight: 800; color: #fff; line-height: 1.24; }
+    .du-dprice { font-size: 14.5px; font-weight: 900; color: #fde68a; }
+    .du-add { width: 100%; height: 32px; border-radius: 999px; border: none; background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .du-add:disabled { opacity: 0.45; cursor: not-allowed; }
+    .du-step { width: 100%; height: 32px; border-radius: 999px; background: linear-gradient(135deg,#dc2626,#991b1b); border: 1px solid #f59e0b; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 900; }
+    .du-step button { width: 32px; height: 100%; background: none; border: none; color: #fde68a; font-size: 16px; font-weight: 900; cursor: pointer; }
+
+    .du-cart {
+      margin: 0 12px 12px; padding: 10px 12px; border-radius: 15px;
+      background: linear-gradient(135deg,#102a1d,#08170f); border: 1.5px solid #25d366;
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.8);
+    }
+    .du-cart.show { display: flex; }
+
+    /* ADMIN & EDITOR */
+    .da-wrap { padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+    .da-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .da-tile { background: #160e10; border: 1px solid rgba(253,230,138,0.22); border-radius: 12px; padding: 9px 6px; text-align: center; }
+    .da-num { font-size: 18px; font-weight: 900; color: #fde68a; line-height: 1.1; }
+    .da-lbl { font-size: 10px; color: #c8b8a6; font-weight: 700; margin-top: 2px; }
+    .da-ord { background: #140c0e; border: 1.5px solid rgba(253,230,138,0.24); border-radius: 15px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
+    .da-ord.pending { border-color: #f59e0b; box-shadow: 0 0 18px rgba(245,158,11,0.18); }
+    .da-ord.accepted { border-color: #25d366; }
+    .st-pill { font-size: 9.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px; text-transform: uppercase; }
+    .st-pill.Pending { background: rgba(245,158,11,0.22); color: #fcd34d; border: 1px solid #f59e0b; }
+    .st-pill.Accepted { background: rgba(37,211,102,0.2); color: #86efac; border: 1px solid #25d366; }
+    .st-pill.Delivered { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid #3b82f6; }
+    .st-pill.Cancelled { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid #ef4444; }
+
+    .da-btn { width: 100%; height: 39px; border-radius: 11px; border: none; font-size: 12.5px; font-weight: 900; cursor: pointer; }
+    .da-btn.acc { background: linear-gradient(135deg,#25d366,#128c7e); color: #042512; }
+    .da-btn.del { background: linear-gradient(135deg,#fef08a,#f59e0b); color: #0a0605; }
+    .da-btn.sub { background: rgba(255,255,255,0.06); border: 1px solid rgba(253,230,138,0.3); color: #fff; font-size: 11.5px; height: 34px; }
+    .da-btn.sub.on { background: rgba(245,158,11,0.24); border-color: #fde68a; color: #fde68a; }
+    .da-btn.red { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.55); color: #fca5a5; height: 32px; font-size: 11px; }
+
+    .da-dish { background: #140c0e; border: 1px solid rgba(253,230,138,0.22); border-radius: 12px; padding: 8px; display: flex; align-items: center; gap: 8px; }
+    .da-dish img { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; flex-shrink: 0; }
+    .da-pinp { width: 64px; height: 30px; border-radius: 8px; text-align: center; background: #0a0607; border: 1px solid rgba(253,230,138,0.35); color: #fde68a; font-size: 12px; font-weight: 900; }
+    .da-stk { height: 28px; padding: 0 8px; border-radius: 999px; font-size: 10px; font-weight: 800; cursor: pointer; border: 1px solid #25d366; background: rgba(37,211,102,0.16); color: #86efac; white-space: nowrap; }
+    .da-stk.out { border-color: #ef4444; background: rgba(239,68,68,0.18); color: #fca5a5; }
+
+    /* MODALS */
+    .modal-bg { position: fixed; inset: 0; z-index: 160; background: rgba(5,3,4,0.86); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-bg.open { display: flex; }
+    .modal-card { width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; border-radius: 20px; padding: 16px; background: #170f11; border: 1.5px solid rgba(253,230,138,0.56); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.92); }
+    .ds-inp { width: 100%; height: 38px; padding: 0 11px; border-radius: 10px; background: #0a0607; border: 1px solid rgba(253,230,138,0.3); color: #fff; font-size: 12.5px; outline: none; }
+    .ds-bill { background: #0b0708; border: 1px solid rgba(253,230,138,0.28); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    .ds-row { display: flex; justify-content: space-between; gap: 8px; }
+
+    /* FLOATING NOTIFICATION BANNER */
+    .live-toast {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 190;
+      width: calc(100% - 24px); max-width: 460px; padding: 10px 13px; border-radius: 14px;
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d); border: 1.5px solid #fde047;
+      color: #fff; font-size: 12px; font-weight: 800;
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.92);
+    }
+    .live-toast.ok { background: linear-gradient(135deg, #10321f, #091d12); border-color: #25d366; color: #dcfce7; }
+    .live-toast.show { display: flex; }
+
+    /* BOTTOM DEDICATED PURCHASE BAR */
+    .buy-dock {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 520px; z-index: 95;
+      padding: 8px 11px; border-radius: 17px;
+      background: rgba(18, 11, 12, 0.94); backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(253, 230, 138, 0.5);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.9);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-inner">
+      <a href="./demos.html" class="back-btn">← All Demos</a>
+      <div class="top-badge">Fashion & Retail Demo — UrbanStyle</div>
+      <button type="button" class="buy-top" onclick="buyThisDemo()">🛒 Purchase ₹1,999</button>
+    </div>
+  </header>
+
+  <div id="live-toast" class="live-toast">
+    <span id="lt-txt"></span>
+    <button type="button" id="lt-btn" style="display:none;height:26px;padding:0 10px;border-radius:999px;border:none;background:#fde047;color:#0a0605;font-size:10.5px;font-weight:900;cursor:pointer;flex-shrink:0;"></button>
+  </div>
+
+  <main class="shell">
+    <div class="app-frame">
+      <!-- 4-TAB FULL SYSTEM SWITCHER -->
+      <div class="app-tabs">
+        <button type="button" id="at-install" class="app-tab" onclick="goStep('install')">📲 Install</button>
+        <button type="button" id="at-user" class="app-tab active" onclick="goStep('user')">🛍️ User</button>
+        <button type="button" id="at-admin" class="app-tab" onclick="goStep('admin')">👑 Admin <span id="adm-badge" class="tab-badge">0</span></button>
+        <button type="button" id="at-editor" class="app-tab" onclick="goStep('editor')">⚙️ Editor</button>
+      </div>
+
+      <!-- TAB 1: 1-TAP APP INSTALL -->
+      <section id="pane-install" class="pane">
+        <div class="inst-wrap">
+          <div>
+            <div style="font-size:10.5px;font-weight:800;letter-spacing:0.16em;color:var(--amber-l);">1-TAP HOME SCREEN APPS</div>
+            <div style="font-family:var(--font-serif);font-size:22px;font-weight:900;color:#fff;margin-top:2px;">Customer App + Owner Admin App</div>
+          </div>
+          <div class="hs-grid">
+            <div class="hs-app" onclick="goStep('user')">
+              <div class="hs-icon user" id="hs-u-ico"></div>
+              <strong style="font-size:13px;color:#fde68a;" id="hs-u-name"></strong>
+              <span style="font-size:10.5px;color:#86efac;">Customer App</span>
+            </div>
+            <div class="hs-app" onclick="goStep('admin')">
+              <div class="hs-icon adm"><span id="hs-a-ico"></span><span class="hs-adm-pill">ADMIN</span></div>
+              <strong style="font-size:13px;color:#fde68a;" id="hs-a-name"></strong>
+              <span style="font-size:10.5px;color:#fca5a5;">Owner Admin App</span>
+            </div>
+          </div>
+          <div class="inst-card">
+            <div style="font-size:12px;font-weight:900;color:var(--amber-l);">How Your Customers &amp; Staff Install:</div>
+            <div class="inst-step"><span class="inst-dot">1</span><span>Scan your shop counter QR code or open your store link.</span></div>
+            <div class="inst-step"><span class="inst-dot">2</span><span>Tap <strong>Install App</strong> — branded icon installs on Home Screen in 2 seconds.</span></div>
+            <div class="inst-step"><span class="inst-dot">3</span><span>Runs 100% full-screen with zero Play Store fees &amp; automatic updates.</span></div>
+          </div>
+          <button type="button" id="sim-inst-btn" class="da-btn acc" style="height:44px;font-size:13.5px;" onclick="simulateInstall()">📲 Simulate 1-Tap App Install →</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: CUSTOMER APP -->
+      <section id="pane-user" class="pane active">
+        <div id="du-hero" class="du-hero">
+          <div class="du-logo" id="du-logo"></div>
+          <div class="du-name" id="du-brand"></div>
+          <div style="font-size:11.5px;color:#e5d8c8;" id="du-sub"></div>
+          <div class="du-del" id="du-del"></div>
+        </div>
+
+        <div id="du-track" class="du-track" onclick="openTracker()">
+          <span id="du-track-lbl">⏳ Active Order</span>
+          <span style="text-decoration:underline;font-size:11.5px;">View Bill →</span>
+        </div>
+
+        <div class="du-nav">
+          <input id="du-search" class="du-search" placeholder="🔍 Search items..." oninput="renderUserMenu()">
+          <div class="du-pills" id="du-cats"></div>
+        </div>
+
+        <div id="du-grid" class="du-grid"></div>
+
+        <div id="du-cart" class="du-cart">
+          <div>
+            <div style="font-size:11px;color:#86efac;font-weight:700;"><span id="du-cnt">0</span> items in bag</div>
+            <div style="font-size:17px;font-weight:900;color:#fff;">₹<span id="du-tot">0</span></div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" onclick="clearCart()" style="height:34px;padding:0 10px;border-radius:999px;border:1px solid rgba(239,68,68,0.6);background:rgba(239,68,68,0.18);color:#fca5a5;font-size:11px;font-weight:800;cursor:pointer;">🗑 Clear</button>
+            <button type="button" onclick="openCheckout()" style="height:34px;padding:0 15px;border-radius:999px;border:none;background:#25d366;color:#042512;font-size:12px;font-weight:900;cursor:pointer;">Order &amp; Pay →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: OWNER ADMIN PANEL -->
+      <section id="pane-admin" class="pane">
+        <div class="da-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-family:var(--font-serif);font-size:17px;font-weight:900;color:#fde68a;" id="da-title"></div>
+              <div style="font-size:10.5px;color:#86efac;font-weight:700;">🟢 Live Orders Connected • 3x Ring Alert Ready</div>
+            </div>
+            <button type="button" onclick="ring3x();showToast('🔊 3x Order Alert Ring Tested!', true);" style="height:30px;padding:0 12px;border-radius:999px;border:1px solid #fde68a;background:rgba(245,158,11,0.18);color:#fde68a;font-size:11px;font-weight:800;cursor:pointer;">🔊 Test 3x Ring</button>
+          </div>
+
+          <div class="da-stats">
+            <div class="da-tile"><div class="da-num" style="color:#fcd34d;" id="st-new">0</div><div class="da-lbl">New Orders</div></div>
+            <div class="da-tile"><div class="da-num" style="color:#86efac;" id="st-acc">0</div><div class="da-lbl">Accepted</div></div>
+            <div class="da-tile"><div class="da-num" id="st-sales">₹0</div><div class="da-lbl">Today Sales</div></div>
+          </div>
+
+          <div class="du-pills" id="ord-filters">
+            <button type="button" class="du-pill on" onclick="setOrdFilter('All', this)">All</button>
+            <button type="button" class="du-pill" onclick="setOrdFilter('Pending', this)">🟡 New</button>
+            <button type="button" class="du-pill" onclick="setOrdFilter('Accepted', this)">✅ Accepted</button>
+            <button type="button" class="du-pill" onclick="setOrdFilter('Delivered', this)">🎉 Delivered</button>
+          </div>
+
+          <div id="da-orders" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LIVE PHONE EDITOR -->
+      <section id="pane-editor" class="pane">
+        <div class="da-wrap">
+          <div style="background:#140c0e;border:1px solid rgba(253,230,138,0.26);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12px;font-weight:800;color:#fde68a;">🏪 Live Store Name, Delivery Banner &amp; Theme</div>
+            <input id="ed-brand" class="ds-inp" oninput="updateBrand(this.value)" placeholder="Store Name">
+            <input id="ed-del" class="ds-inp" oninput="updateDelText(this.value)" placeholder="Delivery Banner Text">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+              <button type="button" id="th-crimson" class="da-btn sub" onclick="setTheme('crimson')">Crimson</button>
+              <button type="button" id="th-emerald" class="da-btn sub" onclick="setTheme('emerald')">Green</button>
+              <button type="button" id="th-amber" class="da-btn sub" onclick="setTheme('amber')">Amber</button>
+              <button type="button" id="th-indigo" class="da-btn sub" onclick="setTheme('indigo')">Indigo</button>
+            </div>
+          </div>
+
+          <div style="background:#140c0e;border:1px solid rgba(253,230,138,0.26);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;">
+            <div style="font-size:12px;font-weight:800;color:#fde68a;">➕ Add New Product (Instant Live Sync)</div>
+            <div style="display:grid;grid-template-columns:1.5fr 0.7fr;gap:7px;">
+              <input id="ed-new-name" class="ds-inp" placeholder="Product Name *">
+              <input id="ed-new-price" type="number" class="ds-inp" placeholder="₹ Price *">
+            </div>
+            <input id="ed-new-cat" class="ds-inp" placeholder="Category (Optional, e.g. Specials)">
+            <button type="button" class="da-btn acc" style="height:36px;" onclick="addItem()">➕ Add Product to Live Store</button>
+          </div>
+
+          <div style="font-size:11.5px;font-weight:800;color:var(--muted);">Edit Price, Toggle Stock, or Delete Live:</div>
+          <div id="ed-menu-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- CHECKOUT MODAL (DIRECT TO ADMIN — ZERO WHATSAPP!) -->
+  <div id="sh-chk" class="modal-bg" onclick="if(event.target===this) closeSheet('sh-chk')">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-family:var(--font-serif);font-size:17px;color:#fde68a;">🛒 Direct App Checkout</strong>
+        <button type="button" onclick="closeSheet('sh-chk')" style="width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;cursor:pointer;">✕</button>
+      </div>
+      <div id="chk-bill" class="ds-bill"></div>
+      <button type="button" onclick="toggleGps()" style="height:36px;border-radius:10px;border:1px solid rgba(37,211,102,0.55);background:rgba(37,211,102,0.14);color:#86efac;font-size:11.5px;font-weight:800;cursor:pointer;">📍 Simulate Auto GPS Distance (2.1 km Free / 5.0 km ₹20)</button>
+      <div id="gps-txt" style="font-size:11px;color:#86efac;text-align:center;">Detected: 2.1 km — FREE Delivery</div>
+      <input id="c-name" class="ds-inp" value="Rahul Sharma" placeholder="Your Name *">
+      <input id="c-phone" class="ds-inp" value="9876543210" placeholder="Mobile Number *">
+      <input id="c-addr" class="ds-inp" value="24 Park Street, Near City Center" placeholder="Delivery Address *">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+        <button type="button" id="pay-cod" class="da-btn sub on" onclick="setPay('Cash on Delivery')">💵 Cash on Delivery</button>
+        <button type="button" id="pay-upi" class="da-btn sub" onclick="setPay('Online UPI')">💳 Online UPI QR</button>
+      </div>
+      <div id="upi-box" style="display:none;text-align:center;padding:9px;background:#0a0607;border:1px solid rgba(253,230,138,0.28);border-radius:12px;">
+        <div style="font-size:10.5px;color:#fde68a;font-weight:700;margin-bottom:5px;">Direct Bank UPI QR — 0% Commission</div>
+        <img id="upi-qr" src="" alt="UPI QR" style="width:120px;height:120px;border-radius:8px;background:#fff;padding:4px;">
+        <input id="c-utr" class="ds-inp" style="margin-top:7px;height:34px;" placeholder="UTR / Transaction ID (Optional)">
+      </div>
+      <button type="button" class="da-btn acc" style="height:42px;font-size:13.5px;" onclick="placeOrder()">✅ Place 1-Click Direct Order</button>
+    </div>
+  </div>
+
+  <!-- LIVE ORDER STATUS & ACCEPTED TOTAL BILL POPUP -->
+  <div id="sh-trk" class="modal-bg" onclick="if(event.target===this) closeSheet('sh-trk')">
+    <div class="modal-card" style="text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong id="trk-t" style="font-family:var(--font-serif);font-size:17px;color:#fde68a;">📦 Order Sent</strong>
+        <button type="button" onclick="closeSheet('sh-trk')" style="width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;cursor:pointer;">✕</button>
+      </div>
+      <div style="padding:12px;border-radius:14px;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.5);">
+        <div id="trk-big" style="font-size:19px;font-weight:900;color:#86efac;">⏳ Order Sent to Admin!</div>
+        <div id="trk-sub" style="font-size:11.5px;color:#f4eadc;margin-top:3px;">Tap below to open Admin Panel and Accept this order.</div>
+        <div style="margin-top:8px;padding:7px 16px;border-radius:12px;background:rgba(245,158,11,0.18);border:1.5px solid #fde68a;display:inline-block;">
+          <div style="font-size:9.5px;font-weight:800;color:#fff;letter-spacing:0.06em;">TOTAL BILL</div>
+          <div style="font-size:25px;font-weight:900;color:#fde68a;line-height:1.1;">₹<span id="trk-tot">0</span></div>
+        </div>
+      </div>
+      <div id="trk-bill" class="ds-bill" style="text-align:left;"></div>
+      <button type="button" id="trk-cta" class="da-btn del" onclick="closeSheet('sh-trk');goStep('admin');">👑 Open Admin Panel to Accept →</button>
+    </div>
+  </div>
+
+  <!-- 2x PHOTO ZOOM MODAL WITH DIRECT ADD BUTTON -->
+  <div id="sh-zoom" class="modal-bg" onclick="closeSheet('sh-zoom')">
+    <div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()">
+      <img id="zm-img" src="" alt="Product" style="width:100%;height:240px;object-fit:cover;border-radius:12px;">
+      <div id="zm-name" style="font-family:var(--font-serif);font-size:18px;font-weight:900;color:#fde68a;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="da-btn sub" style="height:38px;" onclick="closeSheet('sh-zoom')">Close</button>
+        <button type="button" id="zm-add-btn" class="da-btn acc" style="height:38px;" onclick="zoomAddCurrent()">+ Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED BOTTOM PURCHASE DOCK (IDENTIFIES THIS EXACT DEMO ON WHATSAPP!) -->
+  <div class="buy-dock">
+    <div style="min-width:0;">
+      <div style="font-size:10px;color:#86efac;font-weight:800;">50% OFF • LIFETIME</div>
+      <div style="font-size:13px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Fashion & Retail Store App</div>
+    </div>
+    <button type="button" class="buy-top" style="height:38px;padding:0 16px;font-size:12px;" onclick="buyThisDemo()">🛒 Purchase ₹1,999</button>
+  </div>
+
+  <script>
+    var WA = "918169604114";
+    var DEMO_CONFIG = {
+  "pageTitle": "Fashion & Retail Demo \u2014 UrbanStyle",
+  "dockLabel": "Fashion & Retail Store App",
+  "purchaseLabel": "Fashion & Retail Store App (UrbanStyle Demo)",
+  "shortName": "UrbanStyle",
+  "adminName": "Shop Admin",
+  "brand": "UrbanStyle Fashion Store",
+  "logo": "US",
+  "sub": "Same-Day Local Delivery \u2022 Direct UPI & COD",
+  "del": "\ud83d\udecd\ufe0f FREE Trial Delivery within 3 km \u2022 Easy Exchange",
+  "theme": "amber",
+  "prefix": "US",
+  "items": [
+    {
+      "id": "f1",
+      "name": "Classic Cotton Polo Tee",
+      "cat": "T-Shirts",
+      "price": 499,
+      "tag": "\u2605 Trending",
+      "sold": false,
+      "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "f2",
+      "name": "Street Runner Sneakers",
+      "cat": "Footwear",
+      "price": 1299,
+      "tag": "New Drop",
+      "sold": false,
+      "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "f3",
+      "name": "Denim Casual Jacket",
+      "cat": "Jackets",
+      "price": 1499,
+      "tag": "Premium",
+      "sold": false,
+      "img": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "f4",
+      "name": "Minimal Gold Wrist Watch",
+      "cat": "Accessories",
+      "price": 899,
+      "tag": "Gift Choice",
+      "sold": false,
+      "img": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "f5",
+      "name": "Travel Canvas Backpack",
+      "cat": "Bags",
+      "price": 799,
+      "tag": "Waterproof",
+      "sold": false,
+      "img": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "f6",
+      "name": "Polarized Aviator Shades",
+      "cat": "Accessories",
+      "price": 399,
+      "tag": "UV400",
+      "sold": false,
+      "img": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "f7",
+      "name": "Slim Fit Chino Trousers",
+      "cat": "Bottoms",
+      "price": 849,
+      "tag": "Stretch Fit",
+      "sold": false,
+      "img": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "f8",
+      "name": "Leather Classic Wallet",
+      "cat": "Accessories",
+      "price": 349,
+      "tag": "RFID Safe",
+      "sold": false,
+      "img": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80"
+    }
+  ]
+};
+
+    function buyThisDemo() {
+      var msg = "Hello SRH Web Studio!\nI tested and want to PURCHASE this Demo:\nStore Type: " + DEMO_CONFIG.purchaseLabel + "\nPackage: ₹1,999 Lifetime (50% OFF — Was ₹3,999)\nPlease share setup details.";
+      window.open("https://api.whatsapp.com/send?phone=" + WA + "&text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+
+    var appState = {
+      step: "user",
+      brand: DEMO_CONFIG.brand,
+      shortName: DEMO_CONFIG.shortName,
+      adminName: DEMO_CONFIG.adminName,
+      logo: DEMO_CONFIG.logo,
+      sub: DEMO_CONFIG.sub,
+      del: DEMO_CONFIG.del,
+      theme: DEMO_CONFIG.theme,
+      prefix: DEMO_CONFIG.prefix,
+      cat: "All",
+      ordFilter: "All",
+      cart: {},
+      delFee: 0,
+      gpsFar: false,
+      payMode: "Cash on Delivery",
+      orders: [],
+      activeId: null,
+      accPoppedId: null,
+      zoomItemId: null,
+      menu: JSON.parse(JSON.stringify(DEMO_CONFIG.items))
+    };
+
+    var audioCtx = null;
+    function ring3x() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var tones = [987.77, 1318.51, 1567.98];
+        for (var b = 0; b < 3; b++) {
+          var t0 = audioCtx.currentTime + 0.04 + b * 0.72;
+          for (var i = 0; i < tones.length; i++) {
+            var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = "triangle"; o.frequency.setValueAtTime(tones[i], t0 + i * 0.11);
+            g.gain.setValueAtTime(0.001, t0 + i * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.32, t0 + i * 0.11 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + i * 0.11 + 0.25);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(t0 + i * 0.11); o.stop(t0 + i * 0.11 + 0.28);
+          }
+        }
+      } catch (e) {}
+    }
+
+    var toastTmr = null;
+    function showToast(msg, isOk, btnLabel, btnFn) {
+      var el = document.getElementById("live-toast");
+      var txt = document.getElementById("lt-txt");
+      var btn = document.getElementById("lt-btn");
+      el.className = "live-toast show" + (isOk ? " ok" : "");
+      txt.textContent = msg;
+      if (btnLabel && btnFn) {
+        btn.style.display = "inline-block"; btn.textContent = btnLabel;
+        btn.onclick = function() { el.classList.remove("show"); btnFn(); };
+      } else { btn.style.display = "none"; }
+      if (toastTmr) clearTimeout(toastTmr);
+      toastTmr = setTimeout(function() { el.classList.remove("show"); }, 4800);
+    }
+
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function syncHeader() {
+      document.getElementById("hs-u-ico").textContent = appState.logo;
+      document.getElementById("hs-a-ico").textContent = appState.logo;
+      document.getElementById("hs-u-name").textContent = appState.shortName;
+      document.getElementById("hs-a-name").textContent = appState.adminName;
+      document.getElementById("du-logo").textContent = appState.logo;
+      document.getElementById("du-brand").textContent = appState.brand;
+      document.getElementById("du-sub").textContent = appState.sub;
+      document.getElementById("du-del").textContent = appState.del;
+      document.getElementById("da-title").textContent = appState.shortName + " Admin";
+      document.getElementById("ed-brand").value = appState.brand;
+      document.getElementById("ed-del").value = appState.del;
+      applyTheme(appState.theme);
+    }
+
+    function applyTheme(t) {
+      var h = document.getElementById("du-hero");
+      h.className = "du-hero" + (t === "amber" ? " theme-amber" : (t === "emerald" ? " theme-emerald" : (t === "indigo" ? " theme-indigo" : "")));
+      ["crimson", "emerald", "amber", "indigo"].forEach(function(k) {
+        var b = document.getElementById("th-" + k);
+        if (b) b.classList.toggle("on", k === t);
+      });
+    }
+
+    function goStep(step) {
+      appState.step = step;
+      ["install", "user", "admin", "editor"].forEach(function(k) {
+        document.getElementById("at-" + k).classList.toggle("active", k === step);
+        document.getElementById("pane-" + k).classList.toggle("active", k === step);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (step === "user" && appState.activeId) {
+        var o = findOrd(appState.activeId);
+        if (o && o.status === "Accepted" && appState.accPoppedId !== o.id) {
+          appState.accPoppedId = o.id;
+          openTracker();
+          showToast("✅ Order Accepted! Total Bill: ₹" + o.grand, true);
+        }
+      }
+      if (step === "admin") renderAdmin();
+      if (step === "editor") renderEditor();
+    }
+
+    function simulateInstall() {
+      var btn = document.getElementById("sim-inst-btn");
+      btn.textContent = "⏳ Installing to Home Screen...";
+      setTimeout(function() {
+        btn.textContent = "✅ Installed! Launching App...";
+        showToast("✅ " + appState.shortName + " Installed to Home Screen!", true);
+        setTimeout(function() { btn.textContent = "📲 Simulate 1-Tap App Install →"; goStep("user"); }, 650);
+      }, 600);
+    }
+
+    function closeSheet(id) { document.getElementById(id).classList.remove("open"); }
+    function findOrd(id) { for (var i = 0; i < appState.orders.length; i++) if (appState.orders[i].id === id) return appState.orders[i]; return null; }
+
+    function getTotals() {
+      var cnt = 0, sub = 0, items = [];
+      for (var i = 0; i < appState.menu.length; i++) {
+        var d = appState.menu[i];
+        var q = (!d.sold && appState.cart[d.id]) ? appState.cart[d.id] : 0;
+        if (q > 0) { cnt += q; sub += q * d.price; items.push({ name: d.name, qty: q, price: d.price, total: q * d.price }); }
+      }
+      return { cnt: cnt, sub: sub, del: appState.delFee, grand: sub + appState.delFee, items: items };
+    }
+
+    function renderCats() {
+      var cats = ["All"];
+      for (var i = 0; i < appState.menu.length; i++) if (cats.indexOf(appState.menu[i].cat) === -1) cats.push(appState.menu[i].cat);
+      var h = "";
+      for (var j = 0; j < cats.length; j++) {
+        var c = cats[j];
+        h += '<button type="button" class="du-pill ' + (appState.cat === c ? "on" : "") + '" onclick="appState.cat=\'' + c.replace(/'/g, "") + '\';renderCats();renderUserMenu();">' + esc(c) + '</button>';
+      }
+      document.getElementById("du-cats").innerHTML = h;
+    }
+
+    function renderUserMenu() {
+      var q = (document.getElementById("du-search").value || "").toLowerCase().trim();
+      var h = "";
+      for (var i = 0; i < appState.menu.length; i++) {
+        var d = appState.menu[i];
+        if (appState.cat !== "All" && d.cat !== appState.cat) continue;
+        if (q && d.name.toLowerCase().indexOf(q) === -1 && d.cat.toLowerCase().indexOf(q) === -1) continue;
+        var qty = appState.cart[d.id] || 0;
+        var btn = d.sold
+          ? '<button type="button" class="du-add" disabled>Sold Out</button>'
+          : (qty > 0
+              ? '<div class="du-step"><button type="button" onclick="chgQty(\'' + d.id + '\',-1)">−</button><span>' + qty + '</span><button type="button" onclick="chgQty(\'' + d.id + '\',1)">+</button></div>'
+              : '<button type="button" class="du-add" onclick="chgQty(\'' + d.id + '\',1)">+ Add</button>');
+        h += '<div class="du-card ' + (d.sold ? "sold" : "") + '">'
+          + '<div class="du-img" onclick="zoomItem(' + i + ')"><img src="' + esc(d.img) + '" alt="' + esc(d.name) + '"><span class="du-tag">' + esc(d.tag) + '</span><span class="du-zico">🔍</span>' + (d.sold ? '<div class="du-sold">Sold Out</div>' : '') + '</div>'
+          + '<div class="du-inf"><div class="du-dname">' + esc(d.name) + '</div><div class="du-dprice">₹' + d.price + '</div>' + btn + '</div></div>';
+      }
+      document.getElementById("du-grid").innerHTML = h || '<div style="grid-column:1/-1;text-align:center;padding:22px;color:#c8b8a6;font-size:12.5px;">No items found.</div>';
+      var t = getTotals();
+      document.getElementById("du-cnt").textContent = t.cnt;
+      document.getElementById("du-tot").textContent = t.sub;
+      document.getElementById("du-cart").classList.toggle("show", t.cnt > 0);
+    }
+
+    function chgQty(id, dl) {
+      appState.cart[id] = (appState.cart[id] || 0) + dl;
+      if (appState.cart[id] <= 0) delete appState.cart[id];
+      renderUserMenu();
+    }
+
+    function clearCart() {
+      appState.cart = {};
+      renderUserMenu();
+      showToast("Cart cleared", true);
+    }
+
+    function zoomItem(idx) {
+      var d = appState.menu[idx]; if (!d) return;
+      appState.zoomItemId = d.id;
+      document.getElementById("zm-img").src = d.img;
+      document.getElementById("zm-name").textContent = d.name + " — ₹" + d.price;
+      var btn = document.getElementById("zm-add-btn");
+      btn.disabled = !!d.sold;
+      btn.textContent = d.sold ? "Sold Out" : "+ Add to Bag";
+      document.getElementById("sh-zoom").classList.add("open");
+    }
+
+    function zoomAddCurrent() {
+      if (appState.zoomItemId) { chgQty(appState.zoomItemId, 1); closeSheet("sh-zoom"); }
+    }
+
+    function renderCheckoutBill() {
+      var t = getTotals(), h = "";
+      for (var i = 0; i < t.items.length; i++) h += '<div class="ds-row"><span>• ' + esc(t.items[i].name) + ' × ' + t.items[i].qty + '</span><strong>₹' + t.items[i].total + '</strong></div>';
+      h += '<div class="ds-row" style="padding-top:5px;border-top:1px dashed rgba(255,255,255,0.14);color:#c8b8a6;"><span>Delivery Charge</span><span>' + (t.del > 0 ? ("₹" + t.del) : "FREE") + '</span></div>';
+      h += '<div class="ds-row" style="font-size:15px;font-weight:900;color:#fde68a;padding-top:4px;"><span>Total Bill</span><span>₹' + t.grand + '</span></div>';
+      document.getElementById("chk-bill").innerHTML = h;
+      if (appState.payMode === "Online UPI") {
+        var upi = "upi://pay?pa=demo@upi&pn=" + encodeURIComponent(appState.brand) + "&am=" + t.grand + "&cu=INR";
+        document.getElementById("upi-qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(upi);
+      }
+    }
+
+    function openCheckout() { if (getTotals().cnt === 0) return; renderCheckoutBill(); document.getElementById("sh-chk").classList.add("open"); }
+    function toggleGps() {
+      appState.gpsFar = !appState.gpsFar; appState.delFee = appState.gpsFar ? 20 : 0;
+      document.getElementById("gps-txt").textContent = appState.gpsFar ? "Detected: 5.0 km — ₹20 Delivery Charge Added" : "Detected: 2.1 km — FREE Delivery";
+      renderCheckoutBill();
+    }
+    function setPay(mode) {
+      appState.payMode = mode;
+      document.getElementById("pay-cod").classList.toggle("on", mode === "Cash on Delivery");
+      document.getElementById("pay-upi").classList.toggle("on", mode === "Online UPI");
+      document.getElementById("upi-box").style.display = (mode === "Online UPI") ? "block" : "none";
+      renderCheckoutBill();
+    }
+
+    function placeOrder() {
+      var t = getTotals(); if (t.cnt === 0) return;
+      var cname = (document.getElementById("c-name").value || "").trim();
+      var cphone = (document.getElementById("c-phone").value || "").trim();
+      var caddr = (document.getElementById("c-addr").value || "").trim();
+      if (!cname || !caddr) { showToast("Please enter Name & Address!", false); return; }
+      var utr = (document.getElementById("c-utr").value || "").trim();
+      var oid = appState.prefix + "-" + String(Date.now()).slice(-4);
+      appState.orders.unshift({
+        id: oid, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        status: "Pending", customer: cname, phone: cphone || "9876543210", address: caddr,
+        dist: appState.gpsFar ? "5.0 km" : "2.1 km", payMode: appState.payMode, utr: utr,
+        items: t.items, del: t.del, grand: t.grand
+      });
+      appState.activeId = oid; appState.accPoppedId = null; appState.cart = {};
+      closeSheet("sh-chk"); ring3x(); renderUserMenu(); renderTrackBanner(); renderAdmin(); openTracker();
+      showToast("🔔 New Order #" + oid + " arrived in Admin Panel!", false, "Open Admin →", function() { closeSheet("sh-trk"); goStep("admin"); });
+    }
+
+    function renderTrackBanner() {
+      var ban = document.getElementById("du-track"), lbl = document.getElementById("du-track-lbl");
+      var o = appState.activeId ? findOrd(appState.activeId) : null;
+      if (!o || o.status === "Delivered" || o.status === "Cancelled") ban.classList.remove("show");
+      else { ban.classList.add("show"); lbl.textContent = (o.status === "Accepted" ? "✅ Order Accepted" : "⏳ Order Sent") + " (#" + o.id + ") • ₹" + o.grand; }
+    }
+
+    function openTracker() {
+      var o = appState.activeId ? findOrd(appState.activeId) : null; if (!o) return;
+      var acc = o.status === "Accepted";
+      document.getElementById("trk-t").textContent = acc ? "✅ Order Accepted" : "📦 Order Sent";
+      document.getElementById("trk-big").textContent = acc ? "✅ Order Accepted!" : "⏳ Order Sent to Admin!";
+      document.getElementById("trk-sub").textContent = acc ? "Store accepted your order! Your delivery is on the way." : "Order arrived in Admin Panel — tap below to Accept as Owner.";
+      document.getElementById("trk-tot").textContent = o.grand;
+      document.getElementById("trk-cta").textContent = acc ? "👑 Open Admin Panel to Mark Delivered →" : "👑 Open Admin Panel to Accept →";
+      var h = "";
+      for (var i = 0; i < o.items.length; i++) h += '<div class="ds-row"><span>• ' + esc(o.items[i].name) + ' × ' + o.items[i].qty + '</span><strong>₹' + o.items[i].total + '</strong></div>';
+      h += '<div class="ds-row" style="padding-top:5px;border-top:1px dashed rgba(255,255,255,0.14);color:#c8b8a6;"><span>Delivery (' + o.dist + ')</span><span>' + (o.del > 0 ? ("₹" + o.del) : "FREE") + '</span></div>';
+      h += '<div class="ds-row" style="color:#c8b8a6;"><span>Payment</span><span>' + esc(o.payMode) + (o.utr ? (" • UTR: " + esc(o.utr)) : "") + '</span></div>';
+      h += '<div class="ds-row" style="font-size:15px;font-weight:900;color:#fde68a;padding-top:4px;border-top:1px solid rgba(253,230,138,0.24);"><span>Total Bill</span><span>₹' + o.grand + '</span></div>';
+      document.getElementById("trk-bill").innerHTML = h;
+      document.getElementById("sh-trk").classList.add("open");
+    }
+
+    function setOrdFilter(f, btn) {
+      appState.ordFilter = f;
+      var bs = document.querySelectorAll("#ord-filters .du-pill");
+      for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on");
+      if (btn) btn.classList.add("on");
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      var p = 0, a = 0, sales = 0, filtered = [];
+      for (var i = 0; i < appState.orders.length; i++) {
+        var o = appState.orders[i];
+        if (o.status === "Pending") p++;
+        if (o.status === "Accepted") a++;
+        if (o.status !== "Cancelled") sales += o.grand;
+        if (appState.ordFilter === "All" || o.status === appState.ordFilter) filtered.push(o);
+      }
+      document.getElementById("st-new").textContent = p;
+      document.getElementById("st-acc").textContent = a;
+      document.getElementById("st-sales").textContent = "₹" + sales;
+      var bd = document.getElementById("adm-badge"); bd.textContent = p; bd.classList.toggle("show", p > 0);
+      var box = document.getElementById("da-orders");
+      if (filtered.length === 0) {
+        box.innerHTML = '<div style="text-align:center;padding:28px 14px;background:#140c0e;border:1px dashed rgba(253,230,138,0.28);border-radius:14px;font-size:12.5px;color:#c8b8a6;">No orders in this view yet.<br><br><button type="button" class="da-btn del" style="width:auto;padding:0 18px;height:36px;font-size:12px;" onclick="goStep(\'user\')">🛍️ Place a Test Order in User Tab →</button></div>';
+        return;
+      }
+      var h = "";
+      for (var j = 0; j < filtered.length; j++) {
+        var ord = filtered[j];
+        var cls = ord.status === "Pending" ? "pending" : (ord.status === "Accepted" ? "accepted" : "");
+        h += '<div class="da-ord ' + cls + '"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#fde68a;font-size:14px;">#' + ord.id + ' <span style="font-size:10px;color:#c8b8a6;font-weight:600;">' + ord.time + '</span></strong><span class="st-pill ' + ord.status + '">' + ord.status + '</span></div><div class="ds-bill">';
+        for (var m = 0; m < ord.items.length; m++) h += '<div class="ds-row"><span>• ' + esc(ord.items[m].name) + ' × ' + ord.items[m].qty + '</span><strong>₹' + ord.items[m].total + '</strong></div>';
+        h += '<div class="ds-row" style="padding-top:4px;border-top:1px dashed rgba(255,255,255,0.12);color:#86efac;font-weight:900;"><span>Delivery: ' + (ord.del > 0 ? ("₹" + ord.del) : "FREE") + ' (' + ord.dist + ')</span><span>Total: ₹' + ord.grand + '</span></div></div>';
+        h += '<div style="font-size:11.5px;color:#c8b8a6;">👤 <strong style="color:#fff;">' + esc(ord.customer) + '</strong> • 📞 ' + esc(ord.phone) + '<br>💳 ' + esc(ord.payMode) + (ord.utr ? (" (UTR: " + esc(ord.utr) + ")") : "") + '<br>📍 ' + esc(ord.address) + '</div>';
+        if (ord.status === "Pending") {
+          h += '<button type="button" class="da-btn acc" onclick="acceptOrder(\'' + ord.id + '\')">✅ Accept Order</button>';
+          h += '<button type="button" class="da-btn red" onclick="cancelOrder(\'' + ord.id + '\')">✕ Cancel Order</button>';
+        } else if (ord.status === "Accepted") {
+          h += '<button type="button" class="da-btn del" onclick="deliverOrder(\'' + ord.id + '\')">🎉 Order Delivered</button>';
+        }
+        h += '</div>';
+      }
+      box.innerHTML = h;
+    }
+
+    function acceptOrder(id) {
+      var o = findOrd(id); if (!o) return;
+      o.status = "Accepted"; renderAdmin(); renderTrackBanner();
+      showToast("✅ Order #" + id + " Accepted! Total Bill sent to User.", true, "View User →", function() { goStep("user"); });
+    }
+    function deliverOrder(id) {
+      var o = findOrd(id); if (!o) return;
+      o.status = "Delivered";
+      if (appState.activeId === id) { appState.activeId = null; appState.accPoppedId = null; closeSheet("sh-trk"); }
+      renderAdmin(); renderTrackBanner();
+      showToast("🎉 Order Delivered! Customer screen auto-cleared.", true, "View User →", function() { goStep("user"); });
+    }
+    function cancelOrder(id) {
+      var o = findOrd(id); if (!o) return;
+      o.status = "Cancelled";
+      if (appState.activeId === id) { appState.activeId = null; appState.accPoppedId = null; closeSheet("sh-trk"); }
+      renderAdmin(); renderTrackBanner();
+      showToast("Order #" + id + " cancelled.", false);
+    }
+
+    function renderEditor() {
+      var h = "";
+      for (var i = 0; i < appState.menu.length; i++) {
+        var d = appState.menu[i];
+        h += '<div class="da-dish"><img src="' + esc(d.img) + '" alt=""><div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(d.name) + '</div><div style="font-size:10px;color:#c8b8a6;">' + esc(d.cat) + '</div></div><input type="number" class="da-pinp" value="' + d.price + '" onchange="chgPrice(' + i + ', this.value)"><button type="button" class="da-stk ' + (d.sold ? "out" : "") + '" onclick="togStock(' + i + ')">' + (d.sold ? "Sold Out" : "In Stock") + '</button><button type="button" onclick="delItem(' + i + ')" style="width:26px;height:26px;border-radius:8px;border:1px solid rgba(239,68,68,0.5);background:rgba(239,68,68,0.16);color:#fca5a5;font-size:11px;cursor:pointer;">🗑</button></div>';
+      }
+      document.getElementById("ed-menu-list").innerHTML = h;
+    }
+
+    function updateBrand(val) {
+      appState.brand = (val || "").trim() || DEMO_CONFIG.brand;
+      document.getElementById("du-brand").textContent = appState.brand;
+      document.getElementById("da-title").textContent = appState.brand + " Admin";
+    }
+    function updateDelText(val) {
+      appState.del = (val || "").trim() || DEMO_CONFIG.del;
+      document.getElementById("du-del").textContent = appState.del;
+    }
+    function setTheme(t) {
+      appState.theme = t; applyTheme(t);
+      showToast("Theme synced live to Customer App!", true, "View User →", function() { goStep("user"); });
+    }
+    function chgPrice(idx, val) {
+      appState.menu[idx].price = Math.max(10, Number(val) || 50);
+      renderUserMenu(); showToast(appState.menu[idx].name + " updated to ₹" + appState.menu[idx].price + "!", true);
+    }
+    function togStock(idx) {
+      appState.menu[idx].sold = !appState.menu[idx].sold;
+      renderEditor(); renderUserMenu();
+      showToast(appState.menu[idx].name + (appState.menu[idx].sold ? " → Sold Out" : " → In Stock"), true);
+    }
+    function delItem(idx) {
+      var nm = appState.menu[idx].name;
+      appState.menu.splice(idx, 1);
+      renderCats(); renderEditor(); renderUserMenu();
+      showToast("Removed '" + nm + "' from Live Store", true);
+    }
+    function addItem() {
+      var n = (document.getElementById("ed-new-name").value || "").trim();
+      var p = Number(document.getElementById("ed-new-price").value) || 99;
+      var c = (document.getElementById("ed-new-cat").value || "").trim() || "Specials";
+      if (!n) { document.getElementById("ed-new-name").focus(); return; }
+      var fb = appState.menu.length ? appState.menu[0].img : DEMO_CONFIG.items[0].img;
+      appState.menu.unshift({ id: "n" + Date.now(), name: n, cat: c, price: p, tag: "✨ New", sold: false, img: fb });
+      document.getElementById("ed-new-name").value = ""; document.getElementById("ed-new-price").value = ""; document.getElementById("ed-new-cat").value = "";
+      renderCats(); renderEditor(); renderUserMenu();
+      showToast("✅ '" + n + "' added live to Customer App!", true, "View User →", function() { goStep("user"); });
+    }
+
+    syncHeader();
+    renderCats();
+    renderUserMenu();
+    renderAdmin();
+    renderEditor();
+  </script>
+</body>
+</html>
