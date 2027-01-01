@@ -2,18 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080506">
-  <meta name="description" content="SRH Web Studio — Custom Ordering App & Live Admin Panel for Restaurants, Grocery Stores, Fashion & Stationery Shops at ₹1,999 Lifetime (Was ₹3,999).">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="SRH Web Studio builds custom Ordering Apps & Live Admin Panels for Restaurants, Grocery Stores, Fashion & Stationery Shops at ₹1,999 Lifetime. Zero monthly hosting & 0% commission.">
+  <meta name="keywords" content="SRH Web Studio, restaurant ordering app India, grocery store ordering app, digital menu app, small business website ₹1999, zero commission restaurant app, Berhampore web developer">
+  <link rel="canonical" href="https://srhwebstudio.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2724%27 fill=%27%23080506%27%3ESRH%3C/text%3E%3C/svg%3E">
+
+  <!-- GOOGLE SEARCH CONSOLE VERIFICATION:
+       After deploying, paste your Google verification meta tag right below this comment:
+       <meta name="google-site-verification" content="YOUR_CODE_HERE" /> -->
+
+  <!-- OPEN GRAPH & WHATSAPP PREVIEW -->
   <meta property="og:title" content="SRH Web Studio — Custom Store Ordering App (₹1,999 Lifetime)">
   <meta property="og:description" content="1-Tap Installable Customer App + Owner Admin Panel (3x Ring), Auto GPS Delivery & Direct UPI for Restaurants, Grocery, Fashion & Stationery Stores.">
   <meta property="og:type" content="website">
-  <title>SRH Web Studio — Store Ordering App &amp; Admin Panel (₹1,999 Lifetime)</title>
+  <meta property="og:url" content="https://srhwebstudio.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SRH Web Studio — Custom Store Ordering App (₹1,999 Lifetime)">
+  <meta name="twitter:description" content="Customer App + Owner Admin Panel (3x Ring), Auto GPS Delivery & Direct UPI at ₹1,999 Lifetime.">
+
+  <!-- GOOGLE RICH RESULTS STRUCTURED DATA (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SRH Web Studio",
+    "url": "https://srhwebstudio.pages.dev/",
+    "telephone": "+91-81696-04114",
+    "description": "Custom installable Customer Ordering Apps and Owner Admin Panels for Restaurants, Grocery Stores, Fashion Boutiques, and Stationery Shops at ₹1,999 Lifetime.",
+    "areaServed": "IN",
+    "priceRange": "₹1,999",
+    "makesOffer": {
+      "@type": "Offer",
+      "name": "All-In-One Business Ordering App Lifetime Package",
+      "price": "1999",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
 
   <!-- META PIXEL (FACEBOOK / INSTAGRAM ADS):
        Paste your Meta Pixel Base Code below when running ads.
        Every WhatsApp / Purchase button automatically triggers fbq('track', 'Lead')! -->
 
+  <title>SRH Web Studio — Store Ordering App &amp; Admin Panel (₹1,999 Lifetime)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -34,13 +69,15 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--ivory); font-family: var(--font-sans); overflow-x: clip; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ivory); font-family: var(--font-sans); overflow-x: clip; width: 100%; }
     body {
-      min-height: 100svh; background: var(--bg); color: var(--ivory);
-      line-height: 1.5; position: relative; overflow-x: clip; padding-bottom: 88px;
+      min-height: 100svh; width: 100%; background: var(--bg); color: var(--ivory);
+      line-height: 1.5; position: relative; overflow-x: clip; padding-bottom: 90px;
+      overflow-wrap: break-word; word-wrap: break-word;
     }
     a { color: inherit; text-decoration: none; }
-    button, input, select { font-family: inherit; }
+    button, input, select { font-family: inherit; max-width: 100%; }
+    h1, h2, h3, p, span, div, li { overflow-wrap: break-word; word-break: break-word; }
 
     /* CLEAN LOW-OVERHEAD AMBER BACKGROUND */
     .bg-mesh {
@@ -51,17 +88,19 @@
         radial-gradient(circle 340px at 20% 88%, rgba(217, 119, 6, 0.17), transparent 70%),
         #080506;
     }
-    #amber-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.68; }
+    #amber-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.65; }
 
-    .wrap { position: relative; z-index: 2; }
-    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    .wrap { position: relative; z-index: 2; width: 100%; overflow-x: clip; }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 14px; }
+    @media (min-width: 480px) { .container { padding: 0 18px; } }
 
     /* CLEAN LIQUID GLASS */
     .glass {
-      background: linear-gradient(145deg, rgba(255, 248, 235, 0.085) 0%, rgba(255, 235, 200, 0.025) 45%, rgba(18, 12, 12, 0.8) 100%);
+      background: linear-gradient(145deg, rgba(255, 248, 235, 0.085) 0%, rgba(255, 235, 200, 0.025) 45%, rgba(18, 12, 12, 0.82) 100%);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 250, 235, 0.26);
+      max-width: 100%; min-width: 0;
     }
     .tilt-3d { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
     .tilt-3d:hover {
@@ -69,43 +108,43 @@
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65), 0 0 26px rgba(245, 158, 11, 0.14), inset 0 1px 0 rgba(255, 250, 235, 0.4);
     }
 
-    /* 1. TOP STACKED BRAND HEADER (LOGO -> BIG SRH WEB STUDIO — ULTRA CLEAN!) */
+    /* 1. TOP STACKED BRAND HEADER */
     .brand-header {
-      padding: 28px 16px 14px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 24px 14px 12px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
     }
     .brand-logo-lg {
-      width: 66px; height: 66px; border-radius: 20px;
+      width: 64px; height: 64px; border-radius: 19px;
       background: linear-gradient(135deg, #fef08a 0%, #f59e0b 58%, #b45309 100%);
-      color: #0b0605; font-weight: 900; font-size: 22px; letter-spacing: 0.04em;
+      color: #0b0605; font-weight: 900; font-size: 21px; letter-spacing: 0.04em;
       display: flex; align-items: center; justify-content: center;
       border: 2px solid rgba(255, 250, 230, 0.72);
       box-shadow: 0 12px 32px rgba(245, 158, 11, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.65);
     }
     .brand-heading-lg {
-      font-family: var(--font-serif); font-size: clamp(28px, 6vw, 42px); font-weight: 900;
-      line-height: 1.08; letter-spacing: 0.01em;
+      font-family: var(--font-serif); font-size: clamp(26px, 7.2vw, 42px); font-weight: 900;
+      line-height: 1.08; letter-spacing: 0.01em; max-width: 100%;
       background: linear-gradient(110deg, #fffdf7 0%, #fde68a 45%, #f59e0b 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .brand-sub-tag {
-      font-size: 11.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--muted);
+      font-size: clamp(10px, 2.8vw, 11.5px); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); max-width: 100%;
     }
 
-    /* 2. FLASH ALERT OFFER TIMER DIRECTLY BELOW BRAND HEADER */
-    .alert-ribbon-wrap { padding: 4px 16px 8px; }
+    /* 2. FLASH ALERT OFFER TIMER */
+    .alert-ribbon-wrap { padding: 4px 14px 8px; }
     .alert-ribbon {
-      max-width: 780px; margin: 0 auto; border-radius: 16px;
+      max-width: 780px; width: 100%; margin: 0 auto; border-radius: 16px;
       background: linear-gradient(90deg, #991b1b 0%, #dc2626 42%, #d97706 78%, #991b1b 100%);
       border: 1.5px solid rgba(254, 240, 138, 0.82);
       box-shadow: 0 10px 28px rgba(220, 38, 38, 0.38);
-      padding: 10px 14px;
-      display: flex; align-items: center; justify-content: center; gap: 8px 10px; flex-wrap: wrap;
-      font-size: 12px; font-weight: 900; color: #fff; text-align: center;
+      padding: 10px 12px;
+      display: flex; align-items: center; justify-content: center; gap: 6px 9px; flex-wrap: wrap;
+      font-size: clamp(11px, 3vw, 12px); font-weight: 900; color: #fff; text-align: center;
     }
     .siren-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: #fef08a; flex-shrink: 0;
+      width: 8px; height: 8px; border-radius: 50%; background: #fef08a; flex-shrink: 0;
       animation: sirenPulse 1.1s infinite;
     }
     @keyframes sirenPulse {
@@ -114,191 +153,206 @@
       100% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0); }
     }
     .alert-clock {
-      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 8px;
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 8px;
       background: rgba(7, 4, 5, 0.86); border: 1px solid #fef08a; color: #fef08a;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 900; letter-spacing: 0.06em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 900; letter-spacing: 0.05em;
     }
     .alert-claim {
       padding: 4px 11px; border-radius: 999px; background: #fef08a; color: #0a0605;
-      font-size: 11px; font-weight: 900; white-space: nowrap;
+      font-size: 11px; font-weight: 900; display: inline-flex; align-items: center;
     }
 
-    /* CLEAN UNIFIED BUTTON SYSTEM */
+    /* CLEAN MOBILE-SAFE BUTTON SYSTEM */
     .btn-demo-glass {
-      height: 48px; padding: 0 22px 0 10px; border-radius: 999px; cursor: pointer;
+      min-height: 46px; padding: 8px 18px 8px 9px; border-radius: 999px; cursor: pointer;
       background: linear-gradient(135deg, rgba(255, 246, 224, 0.16) 0%, rgba(245, 158, 11, 0.22) 55%, rgba(255, 255, 255, 0.06) 100%);
       border: 1px solid rgba(253, 230, 138, 0.65); color: #fffaf0;
-      font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      font-size: 13.5px; font-weight: 800; line-height: 1.2; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       box-shadow: 0 10px 26px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.44);
-      transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s; max-width: 100%;
     }
     .btn-demo-glass:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(245, 158, 11, 0.38); }
     .play-orb {
-      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
       background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%); color: #0b0605;
       display: inline-flex; align-items: center; justify-content: center;
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.62);
     }
-    .btn-demo-glass.sm { height: 38px; padding: 0 14px 0 7px; font-size: 12px; gap: 7px; }
-    .btn-demo-glass.sm .play-orb { width: 24px; height: 24px; }
+    .btn-demo-glass.sm { min-height: 38px; padding: 6px 12px 6px 7px; font-size: 12px; gap: 6px; }
+    .btn-demo-glass.sm .play-orb { width: 22px; height: 22px; }
 
     .btn-feature-glass {
-      height: 48px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+      min-height: 46px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(253, 230, 138, 0.42);
-      color: var(--amber-l); font-size: 14px; font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s; white-space: nowrap;
+      color: var(--amber-l); font-size: 13.5px; font-weight: 800; line-height: 1.2; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s; max-width: 100%;
     }
     .btn-feature-glass:hover { transform: translateY(-2px); border-color: #fde68a; background: rgba(245, 158, 11, 0.14); }
 
     .btn-wa {
-      height: 48px; padding: 0 24px; border-radius: 999px; border: none; cursor: pointer;
+      min-height: 46px; padding: 8px 20px; border-radius: 999px; border: none; cursor: pointer;
       background: linear-gradient(135deg, #34e075 0%, #128c7e 100%); color: #042512;
-      font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 13.5px; font-weight: 900; line-height: 1.2; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       box-shadow: 0 12px 26px rgba(37, 211, 102, 0.32), inset 0 1px 0 rgba(255,255,255,0.45);
-      transition: transform 0.18s; white-space: nowrap;
+      transition: transform 0.18s; max-width: 100%;
     }
     .btn-wa:hover { transform: translateY(-2px); }
-    .btn-wa.sm { height: 38px; padding: 0 14px; font-size: 12px; gap: 5px; }
+    .btn-wa.sm { min-height: 38px; padding: 6px 12px; font-size: 12px; gap: 5px; }
 
     .btn-subtle {
-      height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+      min-height: 39px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(253, 230, 138, 0.32); color: var(--ivory);
       font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      white-space: nowrap;
+      max-width: 100%;
     }
 
     /* 3. CLEAN HERO */
-    .hero { padding: 20px 0 24px; text-align: center; }
-    .hero-inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 15px; }
-    .hero-title { font-family: var(--font-serif); font-size: clamp(26px, 5vw, 44px); font-weight: 900; line-height: 1.12; color: #fff; }
-    .hero-sub { font-size: 15px; color: #e2d4c2; max-width: 580px; }
+    .hero { padding: 16px 0 22px; text-align: center; }
+    .hero-inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(24px, 6.2vw, 44px); font-weight: 900; line-height: 1.14; color: #fff; }
+    .hero-sub { font-size: clamp(13.5px, 3.6vw, 15px); color: #e2d4c2; max-width: 580px; }
     .hero-sub strong { color: var(--amber-l); }
-    .hero-price-strip { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 8px 18px; border-radius: 16px; }
-    .strike-sm { font-size: 17px; font-weight: 800; color: #fca5a5; text-decoration: line-through; }
-    .now-sm { font-size: 28px; font-weight: 900; color: var(--amber-l); line-height: 1; }
-    .off-badge { padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 900; background: linear-gradient(135deg, #25d366, #128c7e); color: #042512; }
+    .hero-price-strip { display: inline-flex; align-items: center; justify-content: center; gap: 8px 10px; flex-wrap: wrap; padding: 8px 16px; border-radius: 16px; max-width: 100%; }
+    .strike-sm { font-size: 16px; font-weight: 800; color: #fca5a5; text-decoration: line-through; }
+    .now-sm { font-size: 27px; font-weight: 900; color: var(--amber-l); line-height: 1; }
+    .off-badge { padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 900; background: linear-gradient(135deg, #25d366, #128c7e); color: #042512; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
+    @media (max-width: 440px) {
+      .hero-cta > * { width: 100%; }
+    }
 
     /* CLEAN SECTIONS */
-    section { padding: 26px 0; }
+    section { padding: 24px 0; }
     .sec-head { text-align: center; margin-bottom: 18px; }
-    .sec-k { font-size: 10.5px; font-weight: 900; letter-spacing: 0.2em; color: #fbbf24; text-transform: uppercase; margin-bottom: 5px; }
-    .sec-t { font-family: var(--font-serif); font-size: clamp(24px, 4.4vw, 34px); font-weight: 900; color: #fff; line-height: 1.15; }
-    .sec-s { font-size: 13.5px; color: var(--muted); max-width: 560px; margin: 6px auto 0; }
+    .sec-k { font-size: 10.5px; font-weight: 900; letter-spacing: 0.18em; color: #fbbf24; text-transform: uppercase; margin-bottom: 5px; }
+    .sec-t { font-family: var(--font-serif); font-size: clamp(22px, 5.4vw, 34px); font-weight: 900; color: #fff; line-height: 1.16; }
+    .sec-s { font-size: 13px; color: var(--muted); max-width: 560px; margin: 6px auto 0; }
 
-    /* CLEAN FEATURE TOUR BANNER (LINKS TO DEDICATED features-demo.html!) */
+    /* FEATURE TOUR BANNER */
     .tour-banner {
-      border-radius: 24px; padding: 22px 20px;
-      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center;
+      border-radius: 22px; padding: 20px 16px; width: 100%;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: center;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(26, 15, 14, 0.85) 55%, rgba(16, 10, 10, 0.92) 100%);
       border: 1.5px solid rgba(253, 230, 138, 0.45);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.62);
     }
     @media (min-width: 720px) {
-      .tour-banner { grid-template-columns: 1.35fr 0.65fr; padding: 24px 26px; }
+      .tour-banner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); padding: 24px 26px; }
     }
-    .tb-left { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .tb-left { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; min-width: 0; }
     @media (min-width: 720px) { .tb-left { text-align: left; align-items: flex-start; } }
     .tb-pill {
       padding: 4px 11px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
       background: rgba(37, 211, 102, 0.16); border: 1px solid rgba(37, 211, 102, 0.55); color: #86efac;
     }
-    .tb-title { font-family: var(--font-serif); font-size: clamp(21px, 3.6vw, 27px); font-weight: 900; color: var(--amber-l); line-height: 1.15; }
+    .tb-title { font-family: var(--font-serif); font-size: clamp(20px, 4.8vw, 27px); font-weight: 900; color: var(--amber-l); line-height: 1.18; }
     .tb-desc { font-size: 13px; color: #e6d9c9; max-width: 500px; }
     .tb-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
     @media (min-width: 720px) { .tb-chips { justify-content: flex-start; } }
     .tb-chip { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(253,230,138,0.24); color: #fdf4e3; }
-    .tb-right { display: flex; justify-content: center; }
+    .tb-right { display: flex; justify-content: center; width: 100%; }
     @media (min-width: 720px) { .tb-right { justify-content: flex-end; } }
+    @media (max-width: 440px) { .tb-right a { width: 100%; } }
 
-    /* SEPARATE STORE DEMO CARDS WITH INDIVIDUAL PURCHASE BUTTONS */
-    .store-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 640px) { .store-grid { grid-template-columns: repeat(2, 1fr); } }
-    .store-card { border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .sc-head { display: flex; align-items: center; gap: 12px; }
+    /* SEPARATE STORE DEMO CARDS */
+    .store-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    @media (min-width: 640px) { .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .store-card { border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .sc-head { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .sc-head > div:last-child { min-width: 0; flex: 1; }
     .sc-ico {
-      width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
       background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(253, 230, 138, 0.42);
-      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      display: flex; align-items: center; justify-content: center; font-size: 21px;
     }
-    .sc-title { font-family: var(--font-serif); font-size: 19px; font-weight: 900; color: var(--amber-l); line-height: 1.15; }
+    .sc-title { font-family: var(--font-serif); font-size: 18px; font-weight: 900; color: var(--amber-l); line-height: 1.18; }
     .sc-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
     .sc-desc { font-size: 12.5px; color: #e5d8c8; flex: 1; }
-    .sc-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    .sc-acts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 4px; }
+    @media (min-width: 380px) { .sc-acts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
     /* SINGLE ₹3,999 -> ₹1,999 LIFETIME CARD */
-    .price-wrap { max-width: 560px; margin: 0 auto; }
+    .price-wrap { max-width: 560px; margin: 0 auto; width: 100%; }
     .price-card {
-      border-radius: 26px; padding: 24px 20px;
+      border-radius: 24px; padding: 20px 16px; width: 100%;
       background: linear-gradient(150deg, rgba(255, 236, 192, 0.12) 0%, rgba(45, 22, 16, 0.72) 42%, rgba(14, 9, 9, 0.88) 100%);
       border: 1.5px solid rgba(253, 230, 138, 0.65);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82), 0 0 54px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(255, 250, 230, 0.44);
       display: flex; flex-direction: column; gap: 14px;
     }
+    @media (min-width: 480px) { .price-card { padding: 24px 20px; } }
     .alert-timer-box {
-      padding: 12px 14px; border-radius: 16px; text-align: center;
+      padding: 12px 10px; border-radius: 15px; text-align: center; width: 100%;
       background: linear-gradient(135deg, rgba(220, 38, 38, 0.28) 0%, rgba(180, 83, 9, 0.24) 100%);
       border: 1.5px solid rgba(251, 113, 133, 0.78);
       display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
-    .alert-timer-head { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 900; color: #fef08a; text-transform: uppercase; letter-spacing: 0.06em; }
-    .clock-grid { display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .clock-unit { min-width: 62px; padding: 7px 6px; border-radius: 11px; background: rgba(8,4,5,0.86); border: 1px solid rgba(254,240,138,0.55); }
-    .clock-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 23px; font-weight: 900; color: #fef08a; line-height: 1; }
-    .clock-lbl { font-size: 9px; font-weight: 800; color: #fca5a5; letter-spacing: 0.1em; margin-top: 3px; }
-    .clock-sep { font-size: 21px; font-weight: 900; color: #fde68a; }
+    .alert-timer-head { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 900; color: #fef08a; text-transform: uppercase; letter-spacing: 0.05em; }
+    .clock-grid { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 260px; }
+    .clock-unit { flex: 1; min-width: 0; padding: 7px 4px; border-radius: 11px; background: rgba(8,4,5,0.86); border: 1px solid rgba(254,240,138,0.55); }
+    .clock-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(19px, 5.5vw, 23px); font-weight: 900; color: #fef08a; line-height: 1; }
+    .clock-lbl { font-size: 8.5px; font-weight: 800; color: #fca5a5; letter-spacing: 0.08em; margin-top: 3px; }
+    .clock-sep { font-size: 20px; font-weight: 900; color: #fde68a; flex-shrink: 0; }
 
-    .price-num-row { display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .price-old { font-size: 24px; font-weight: 800; color: #fca5a5; text-decoration: line-through; }
-    .price-now { font-size: 48px; font-weight: 900; color: var(--amber-l); line-height: 1; }
+    .price-num-row { display: flex; align-items: baseline; justify-content: center; gap: 8px 12px; flex-wrap: wrap; }
+    .price-old { font-size: 22px; font-weight: 800; color: #fca5a5; text-decoration: line-through; }
+    .price-now { font-size: clamp(38px, 11vw, 48px); font-weight: 900; color: var(--amber-l); line-height: 1; }
     .price-life { font-size: 13px; font-weight: 800; color: #86efac; }
 
-    .feat-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (max-width: 460px) { .feat-list { grid-template-columns: 1fr; } }
+    .feat-list { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    @media (min-width: 480px) { .feat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .feat-list li {
-      display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: #f7efe2;
-      padding: 8px 10px; border-radius: 12px;
+      display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #f7efe2;
+      padding: 9px 11px; border-radius: 12px; min-width: 0;
       background: rgba(255,255,255,0.045); border: 1px solid rgba(253,230,138,0.16);
     }
     .chk { color: #25d366; font-weight: 900; flex-shrink: 0; }
     .maint-line {
       text-align: center; font-size: 11.5px; color: #fde68a; font-weight: 600;
-      padding: 8px 10px; border-radius: 11px;
+      padding: 9px 10px; border-radius: 11px;
       background: rgba(245,158,11,0.1); border: 1px dashed rgba(253,230,138,0.42);
     }
 
     /* REVIEWS */
-    .rev-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 700px) { .rev-grid { grid-template-columns: repeat(3, 1fr); } }
-    .rev-card { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .rev-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    @media (min-width: 700px) { .rev-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .rev-card { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .stars { color: #fbbf24; font-size: 13px; letter-spacing: 2px; }
     .rev-p { font-size: 12.5px; color: #eee4d6; flex: 1; }
     .rev-by { font-size: 11.5px; font-weight: 800; color: var(--amber-l); }
 
     /* LEAD FORM */
-    .wa-card { max-width: 560px; margin: 0 auto; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .f-row { display: grid; grid-template-columns: 1fr; gap: 9px; }
-    @media (min-width: 500px) { .f-row { grid-template-columns: 1fr 1fr; } }
+    .wa-card { max-width: 560px; width: 100%; margin: 0 auto; border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 480px) { .wa-card { padding: 20px; } }
+    .f-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    @media (min-width: 500px) { .f-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .f-inp, .f-sel {
-      width: 100%; height: 42px; padding: 0 13px; border-radius: 12px;
+      width: 100%; height: 43px; padding: 0 13px; border-radius: 12px;
       background: rgba(8,5,6,0.78); border: 1px solid rgba(253,230,138,0.3); color: var(--ivory); font-size: 13px; outline: none;
     }
     .f-inp:focus, .f-sel:focus { border-color: var(--amber-l); }
 
-    /* FLOATING GLASS BOTTOM DOCK */
+    /* FLOATING GLASS BOTTOM DOCK (MOBILE-SAFE 320px+) */
     .dock {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 20px); max-width: 490px; z-index: 95;
-      padding: 7px 9px; border-radius: 18px;
-      background: rgba(16, 10, 10, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      width: calc(100% - 16px); max-width: 490px; z-index: 95;
+      padding: 6px 7px; border-radius: 17px;
+      background: rgba(16, 10, 10, 0.95); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(253, 230, 138, 0.44);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.88);
-      display: grid; grid-template-columns: 0.78fr 1.15fr 1.18fr; gap: 7px; align-items: center;
+      display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: 6px; align-items: center;
     }
-    .dock > * { height: 39px !important; width: 100%; }
+    .dock > * {
+      min-height: 38px !important; height: 38px !important; width: 100%;
+      padding: 0 6px !important; font-size: clamp(10.5px, 3vw, 12px) !important;
+      border-radius: 11px !important; overflow: hidden;
+    }
+    .dock .play-orb { width: 20px; height: 20px; }
 
-    footer { padding: 22px 16px; text-align: center; color: var(--muted); font-size: 12px; border-top: 1px solid rgba(253,230,138,0.14); }
+    footer { padding: 22px 14px; text-align: center; color: var(--muted); font-size: 12px; border-top: 1px solid rgba(253,230,138,0.14); }
   </style>
 </head>
 <body>
@@ -306,14 +360,14 @@
   <canvas id="amber-canvas" aria-hidden="true"></canvas>
 
   <div class="wrap">
-    <!-- 1. CLEAN STACKED TOP BRAND HEADER (LOGO -> BIG SRH WEB STUDIO — NO CLUTTER!) -->
+    <!-- 1. CLEAN STACKED TOP BRAND HEADER -->
     <header id="top" class="brand-header">
       <div class="brand-logo-lg">SRH</div>
       <div class="brand-heading-lg">SRH Web Studio</div>
       <div class="brand-sub-tag">Custom Business Apps &amp; Admin Systems</div>
     </header>
 
-    <!-- 2. FLASH OFFER COUNTDOWN TIMER DIRECTLY BELOW BRAND HEADER -->
+    <!-- 2. FLASH OFFER COUNTDOWN TIMER -->
     <div class="alert-ribbon-wrap">
       <div class="alert-ribbon">
         <span class="siren-dot"></span>
@@ -350,8 +404,8 @@
       </div>
     </section>
 
-    <!-- 4. CLEAN LIVE DEMO FEATURES BANNER (OPENS DEDICATED ANIMATED VIDEO PAGE!) -->
-    <section style="padding: 12px 0 22px;">
+    <!-- 4. FEATURE TOUR BANNER (OPENS DEDICATED ANIMATED VIDEO PAGE) -->
+    <section style="padding: 10px 0 22px;">
       <div class="container">
         <div class="tour-banner tilt-3d">
           <div class="tb-left">
@@ -366,7 +420,7 @@
             </div>
           </div>
           <div class="tb-right">
-            <a href="./features-demo.html" class="btn-demo-glass" style="height:50px;">
+            <a href="./features-demo.html" class="btn-demo-glass">
               <span class="play-orb"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
               <span>Watch Feature Video →</span>
             </a>
@@ -375,7 +429,7 @@
       </div>
     </section>
 
-    <!-- 5. 4 SEPARATE LIVE STORE DEMOS (EACH WITH ITS OWN PAGE & OWN PURCHASE BUTTON!) -->
+    <!-- 5. 4 SEPARATE LIVE STORE DEMOS -->
     <section id="demos">
       <div class="container">
         <div class="sec-head">
@@ -502,7 +556,7 @@
               🛠️ Optional Anytime Maintenance: <strong>₹199</strong> (only when you request future updates)
             </div>
 
-            <button type="button" class="btn-wa" style="width:100%;height:52px;font-size:15px;" onclick="directWa('Hello SRH Web Studio! I want to claim the ₹1,999 Lifetime Store Ordering App offer (Was ₹3,999).')">
+            <button type="button" class="btn-wa" style="width:100%;min-height:50px;font-size:14.5px;" onclick="directWa('Hello SRH Web Studio! I want to claim the ₹1,999 Lifetime Store Ordering App offer (Was ₹3,999).')">
               💬 Claim ₹1,999 Offer on WhatsApp
             </button>
           </div>
@@ -542,7 +596,7 @@
       <div class="container">
         <div class="wa-card glass">
           <div style="text-align:center;">
-            <div style="font-family:var(--font-serif);font-size:21px;font-weight:900;color:var(--amber-l);">Get Your Custom App in 24–48 Hours</div>
+            <div style="font-family:var(--font-serif);font-size:20px;font-weight:900;color:var(--amber-l);">Get Your Custom App in 24–48 Hours</div>
             <div style="font-size:12px;color:var(--muted);">Select your store type &amp; message SRH Web Studio directly on WhatsApp</div>
           </div>
           <select id="inq-biz" class="f-sel">
@@ -569,12 +623,12 @@
 
   <!-- FLOATING GLASS BOTTOM DOCK -->
   <div class="dock">
-    <a href="tel:+918169604114" class="btn-subtle" style="border-radius:12px;" onclick="trackAdEvent('Contact')">📞 Call</a>
-    <a href="./demos.html" class="btn-demo-glass sm" style="border-radius:12px;">
-      <span class="play-orb"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
+    <a href="tel:+918169604114" class="btn-subtle" onclick="trackAdEvent('Contact')">📞 Call</a>
+    <a href="./demos.html" class="btn-demo-glass sm">
+      <span class="play-orb"><svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.8v8.4L10 6 2.5 1.8z"/></svg></span>
       <span>Live Demos</span>
     </a>
-    <button type="button" class="btn-wa sm" style="border-radius:12px;" onclick="directWa('Hello SRH Web Studio! I want the ₹1,999 Lifetime Ordering App for my store.')">💬 WhatsApp</button>
+    <button type="button" class="btn-wa sm" onclick="directWa('Hello SRH Web Studio! I want the ₹1,999 Lifetime Ordering App for my store.')">💬 WhatsApp</button>
   </div>
 
   <script>
@@ -605,7 +659,7 @@
 
     // 1-HOUR ROLLING FLASH OFFER TIMER
     (function() {
-      var KEY = "srh_flash_end_v9";
+      var KEY = "srh_flash_end_v10";
       var ONE_HR = 60 * 60 * 1000;
       function getEnd() {
         var now = Date.now(), end = 0;

@@ -2,8 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080506">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Interactive Fashion & Retail Store Ordering App + Live Owner Admin Panel demo by SRH Web Studio.">
+  <link rel="canonical" href="https://srhwebstudio.pages.dev/demo-fashion.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2724%27 fill=%27%23080506%27%3ESRH%3C/text%3E%3C/svg%3E">
+
   <title>Fashion & Retail Demo — UrbanStyle — Live Demo by SRH Web Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -214,6 +219,26 @@
       box-shadow: 0 16px 40px rgba(0,0,0,0.9);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
+  
+    /* STRICT ZERO-OVERFLOW MOBILE-FRIENDLY OVERRIDES */
+    html, body { width: 100%; overflow-x: clip; overflow-wrap: break-word; word-wrap: break-word; }
+    h1, h2, h3, p, span, div, strong, a, button { overflow-wrap: break-word; word-break: break-word; }
+    .top-inner { flex-wrap: wrap; }
+    .back-btn, .buy-top, .wa-sm { max-width: 100%; }
+    .app-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 6px; }
+    .app-tab { font-size: clamp(10px, 2.7vw, 11.5px); padding: 0 3px; min-width: 0; }
+    .du-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .du-card, .da-ord, .da-dish, .da-tile, .card, .card-body, .card-banner > div:last-child { min-width: 0; max-width: 100%; }
+    .ds-row { flex-wrap: wrap; align-items: baseline; }
+    .da-dish { flex-wrap: wrap; }
+    .du-cart { flex-wrap: wrap; }
+    .buy-dock { width: calc(100% - 16px); }
+    @media (max-width: 360px) {
+      .du-grid { gap: 7px; padding: 9px; }
+      .du-dname { font-size: 12px; }
+      .btn-open, .btn-buy { font-size: 12px; padding: 0 8px; }
+    }
+
   </style>
 </head>
 <body>
